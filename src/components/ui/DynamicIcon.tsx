@@ -1,0 +1,88 @@
+import React from 'react';
+import {
+  AlignLeft,
+  Type,
+  Link,
+  BookOpen,
+  GitCompare,
+  Code2,
+  ListFilter,
+  Search,
+  Braces,
+  Binary,
+  Globe,
+  Key,
+  Fingerprint,
+  Hash,
+  Layers,
+  CodeSquare,
+  Palette,
+  QrCode,
+  Minimize2,
+  FileType,
+  Sparkles,
+  Percent,
+  Maximize,
+  Clock,
+  Scale,
+  Calendar,
+  Lock,
+  Monitor,
+  Network,
+  Share2,
+  FileText,
+  Code,
+  Image,
+  Calculator,
+  ShieldCheck,
+  Wrench,
+  LucideProps,
+} from 'lucide-react';
+
+const iconMap: Record<string, React.ComponentType<LucideProps>> = {
+  AlignLeft,
+  Type,
+  Link,
+  BookOpen,
+  GitCompare,
+  Code2,
+  ListFilter,
+  Search,
+  Braces,
+  Binary,
+  Globe,
+  Key,
+  Fingerprint,
+  Hash,
+  Layers,
+  CodeSquare,
+  Palette,
+  QrCode,
+  Minimize2,
+  FileType,
+  Sparkles,
+  Percent,
+  Maximize,
+  Clock,
+  Scale,
+  Calendar,
+  Lock,
+  Monitor,
+  Network,
+  Share2,
+  FileText,
+  Code,
+  Image,
+  Calculator,
+  ShieldCheck,
+};
+
+interface DynamicIconProps extends LucideProps {
+  name: string;
+}
+
+export function DynamicIcon({ name, ...props }: DynamicIconProps) {
+  const IconComponent = iconMap[name] || Wrench;
+  return <IconComponent {...props} />;
+}
+
