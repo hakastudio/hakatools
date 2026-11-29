@@ -274,24 +274,28 @@ export function QrCodeGenerator() {
         </div>
 
         {/* Live QR Preview & Download */}
-        <div className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-4 sm:space-y-5">
-          <div className="w-full max-w-[260px] sm:max-w-[300px] p-3 sm:p-4 bg-white rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-center mx-auto overflow-hidden">
-            <canvas ref={canvasRef} className="max-w-full h-auto aspect-square rounded-lg object-contain block" />
+        <div className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-3 sm:space-y-4">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Pratinjau QR Code
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full max-w-xs">
+          <div className="w-[170px] sm:w-[220px] h-[170px] sm:h-[220px] p-2.5 sm:p-3.5 bg-white rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-center mx-auto overflow-hidden">
+            <canvas ref={canvasRef} className="max-w-full max-h-full aspect-square rounded-lg object-contain block mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 w-full max-w-[220px] sm:max-w-[240px] pt-1">
             <button
               onClick={handleDownloadPng}
-              className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-xs"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-3.5 h-3.5" />
               Unduh PNG
             </button>
             <button
               onClick={handleDownloadSvg}
-              className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              className="py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-3.5 h-3.5" />
               Unduh SVG
             </button>
           </div>

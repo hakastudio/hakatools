@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 import {
   FileText,
   Plus,
@@ -13,6 +14,8 @@ import {
   CreditCard,
   DollarSign,
   Calendar,
+  Image as ImageIcon,
+  Loader2,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { useToast } from '@/components/ui/Toast';
@@ -27,6 +30,9 @@ interface InvoiceItem {
 export function InvoiceGenerator() {
   const { lang } = useLanguage();
   const { showToast } = useToast();
+
+  const [isExportingJpg, setIsExportingJpg] = useState(false);
+  const invoicePaperRef = useRef<HTMLDivElement>(null);
 
   const [invoiceNumber, setInvoiceNumber] = useState('INV-2026-001');
   const [invoiceDate, setInvoiceDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -82,6 +88,30 @@ export function InvoiceGenerator() {
       return;
     }
     setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleDownloadJpg = async () => {
+    if (!invoicePaperRef.current) return;
+    try {
+      setIsExportingJpg(true);
+      const canvas = await (html2canvas as any)(invoicePaperRef.current, {
+        scale: 2, // 2x sharp Retina quality
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        logging: false,
+      });
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+      const link = document.createElement('a');
+      link.href = imgData;
+      link.download = `Invoice-${invoiceNumber}.jpg`;
+      link.click();
+      showToast(lang === 'en' ? 'Invoice JPG image downloaded!' : 'Gambar Invoice JPG berhasil diunduh!');
+    } catch (err) {
+      console.error(err);
+      showToast(lang === 'en' ? 'Failed to export JPG' : 'Gagal mengunduh gambar JPG');
+    } finally {
+      setIsExportingJpg(false);
+    }
   };
 
   const handlePrint = () => {
@@ -241,7 +271,16 @@ export function InvoiceGenerator() {
             {lang === 'en' ? 'Invoice & Receipt Maker' : 'Generator Invoice & Nota Kasir'}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadJpg}
+            disabled={isExportingJpg}
+            className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors flex items-center gap-1.5 disabled:opacity-50"
+          >
+            {isExportingJpg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5 text-orange-600" />}
+            {lang === 'en' ? 'Download JPG' : 'Unduh Gambar JPG'}
+          </button>
           <button
             type="button"
             onClick={handlePrint}
@@ -490,8 +529,8 @@ export function InvoiceGenerator() {
         </div>
 
         {/* Live Preview Paper Card (Mobile Adaptive) */}
-        <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white text-zinc-900 shadow-lg overflow-hidden text-xs">
+        <div className="lg:col-span-5 flex flex-col items-center space-y-3">
+          <div ref={invoicePaperRef} className="w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white text-zinc-900 shadow-lg overflow-hidden text-xs">
             {/* Top Brand Bar */}
             <div className="bg-orange-600 p-4 text-white flex items-center justify-between">
               <div>
@@ -576,6 +615,27 @@ export function InvoiceGenerator() {
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Mobile Quick Action Buttons below preview */}
+          <div className="w-full max-w-md grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              onClick={handleDownloadJpg}
+              disabled={isExportingJpg}
+              className="py-2.5 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-850 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200 flex items-center justify-center gap-1.5 shadow-2xs transition-colors"
+            >
+              {isExportingJpg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5 text-orange-600" />}
+              {lang === 'en' ? 'Download JPG' : 'Unduh JPG'}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
+              className="py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 shadow-2xs transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {lang === 'en' ? 'Download PDF' : 'Unduh PDF'}
+            </button>
           </div>
         </div>
       </div>
