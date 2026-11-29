@@ -113,45 +113,7 @@ export function UrlShortener() {
       return;
     }
 
-    // Option B: Super Short Direct Redirect via da.gd (CORS: *, Instant 302 redirect, ZERO preview page)
-    try {
-      let endpoint = `https://da.gd/s?url=${encodeURIComponent(url)}`;
-      if (alias.trim()) {
-        endpoint += `&shorturl=${encodeURIComponent(alias.trim())}`;
-      }
-
-      const res = await fetch(endpoint);
-      const text = (await res.text()).trim();
-
-      if (res.ok && text.startsWith('http')) {
-        setShortUrl(text);
-        saveToHistory(url, text, 'da.gd (Direct)');
-        showToast(lang === 'en' ? 'URL shortened! (Direct redirect)' : 'URL berhasil diperpendek! (Pengalihan langsung)', 'success');
-        setIsLoading(false);
-        return;
-      } else if (text.toLowerCase().includes('already taken')) {
-        showToast(
-          lang === 'en'
-            ? `Alias "${alias}" is already taken, generating automatic short link...`
-            : `Alias "${alias}" sudah terpakai, membuat tautan acak otomatis...`,
-          'info'
-        );
-        // Retry without alias
-        const retryRes = await fetch(`https://da.gd/s?url=${encodeURIComponent(url)}`);
-        const retryText = (await retryRes.text()).trim();
-        if (retryRes.ok && retryText.startsWith('http')) {
-          setShortUrl(retryText);
-          saveToHistory(url, retryText, 'da.gd (Direct)');
-          showToast(lang === 'en' ? 'URL shortened successfully!' : 'URL berhasil diperpendek!', 'success');
-          setIsLoading(false);
-          return;
-        }
-      }
-    } catch {
-      // Fallback to provider 2
-    }
-
-    // Fallback 2: clck.ru (CORS: *, Direct 302 redirect)
+    // Option B: Super Short Direct Instant Redirect via clck.ru (CORS: *, 100% Direct 302, ZERO warning/preview page)
     try {
       const clckRes = await fetch(`https://clck.ru/--?url=${encodeURIComponent(url)}`);
       if (clckRes.ok) {
@@ -159,21 +121,21 @@ export function UrlShortener() {
         if (text && text.startsWith('http')) {
           setShortUrl(text);
           saveToHistory(url, text, 'clck.ru (Direct)');
-          showToast(lang === 'en' ? 'URL shortened! (Direct redirect)' : 'URL berhasil diperpendek!', 'success');
+          showToast(lang === 'en' ? 'Direct short link created! (Instant redirect)' : 'Tautan singkat langsung berhasil dibuat! (Pengalihan instan)', 'success');
           setIsLoading(false);
           return;
         }
       }
     } catch {
-      // Fallback to domain redirect
+      // Fallback
     }
 
-    // Fallback 3: Branded HakaTools safe redirect
+    // Fallback: Branded HakaTools instant direct redirect (zero preview page, 100% uptime)
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hakatools.net';
     const fallbackLink = `${origin}/r?to=${encodeURIComponent(url)}`;
     setShortUrl(fallbackLink);
-    saveToHistory(url, fallbackLink, 'HakaTools Safe');
-    showToast(lang === 'en' ? 'Short redirect link generated!' : 'Tautan singkat berhasil dibuat!', 'success');
+    saveToHistory(url, fallbackLink, 'HakaTools Direct');
+    showToast(lang === 'en' ? 'Direct redirect link generated!' : 'Tautan pengalihan instan berhasil dibuat!', 'success');
     setIsLoading(false);
   };
 

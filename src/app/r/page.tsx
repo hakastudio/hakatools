@@ -51,6 +51,13 @@ function RedirectContent() {
         return;
       }
       setTargetUrl(decoded);
+      // Instant direct redirection with zero wait
+      try {
+        window.location.replace(decoded);
+      } catch {
+        // fallback to standard assign
+        window.location.href = decoded;
+      }
     } catch {
       setError('Format tautan tidak valid / Invalid URL format');
       return;
@@ -60,18 +67,12 @@ function RedirectContent() {
   useEffect(() => {
     if (!targetUrl) return;
 
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          window.location.replace(targetUrl);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    // Safety fallback in case browser delayed the immediate replace
+    const timer = setTimeout(() => {
+      window.location.replace(targetUrl);
+    }, 400);
 
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, [targetUrl]);
 
   let hostname = '';
