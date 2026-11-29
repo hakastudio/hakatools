@@ -656,6 +656,168 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
       },
     ],
   },
+  'barcode-generator': {
+    features: [
+      'Supports Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14, and Pharmacode',
+      'Download sharp vector SVG or high-resolution PNG',
+      'Full responsive display optimized for both mobile smartphones and desktop screens',
+      'Custom bar colors, background colors, height, and display text toggle',
+      '100% Client-side — private and secure',
+    ],
+    howToUse: [
+      'Enter the product code, number, or inventory text.',
+      'Choose the desired barcode symbology standard.',
+      'Adjust height, bar width, and colors as needed.',
+      'Click "Download High-Res PNG" or "SVG Vector" to save for printing.',
+    ],
+    faqs: [
+      {
+        q: 'Can physical barcode scanners read these barcodes?',
+        a: 'Yes, all generated barcodes strictly conform to official ISO/IEC symbology standards and can be scanned by laser, CCD, and smartphone camera scanners.',
+      },
+    ],
+  },
+  'invoice-generator': {
+    features: [
+      'Clean, watermark-free professional invoice layout',
+      'Automatic calculations for subtotal, tiered discounts, taxes, and grand totals',
+      'Supports multiple currencies: USD ($), EUR (€), IDR (Rp), SGD (S$), GBP (£)',
+      'Direct A4 PDF download or browser print mode',
+      'Runs completely client-side in your browser for absolute privacy',
+    ],
+    howToUse: [
+      'Enter invoice number, issue date, and due date.',
+      'Fill in your business details and the client contact information.',
+      'Add items, descriptions, quantity, and unit price.',
+      'Set tax rate or discount percentage if applicable.',
+      'Click "Download PDF" to generate and save your official invoice.',
+    ],
+    faqs: [
+      {
+        q: 'Is there any limit to how many invoices I can create?',
+        a: 'No, you can create unlimited invoices completely free with no registration required.',
+      },
+    ],
+  },
+  'discount-calculator': {
+    features: [
+      'Calculate multi-tier compounded discounts (e.g. 50% + 20%)',
+      'Flat voucher coupon deduction and tax/VAT calculation',
+      'Summary of total savings and effective real discount percentage',
+      'Profit margin & selling price markup calculator based on cost (COGS)',
+    ],
+    howToUse: [
+      'Select between "Discounts & Promo" or "Profit Margin & Markup" tabs.',
+      'Enter the base retail price or your product cost.',
+      'Set discount tiers or target profit margins.',
+      'Review the final net payable amount and detailed step-by-step breakdown.',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between Margin and Markup?',
+        a: 'Markup is the percentage added on top of your cost price, whereas Margin is the percentage of profit earned from the final selling price.',
+      },
+    ],
+  },
+  'pdf-merger': {
+    features: [
+      'Combine multiple PDF documents into one single file',
+      'Easily reorder files up or down before merging',
+      'Split & extract specific pages or custom ranges (e.g. 1-3, 5, 8)',
+      '100% processed in browser with zero server uploads',
+    ],
+    howToUse: [
+      'Choose whether to "Merge PDFs" or "Split / Extract".',
+      'Upload your PDF documents from your device.',
+      'Reorder documents or input page numbers to extract.',
+      'Click the action button to process and download your new PDF.',
+    ],
+    faqs: [
+      {
+        q: 'Is my private document safe?',
+        a: 'Yes, your files never leave your device. All processing happens entirely inside your browser memory using WebAssembly.',
+      },
+    ],
+  },
+  'webp-converter': {
+    features: [
+      'Bidirectional conversion: WebP to PNG/JPG and PNG/JPG to WebP',
+      'Batch conversion of multiple image files at once',
+      'Compression quality slider to reduce file sizes up to 80%',
+      'Download individual images or batch download all converted files',
+    ],
+    howToUse: [
+      'Select your desired output format (WebP, PNG, or JPG).',
+      'Adjust the image quality slider.',
+      'Upload or drag and drop your image files.',
+      'Download your converted optimized images.',
+    ],
+    faqs: [
+      {
+        q: 'Why should I convert to WebP?',
+        a: 'WebP provides superior lossless and lossy compression for web images, saving bandwidth while maintaining crisp visual quality.',
+      },
+    ],
+  },
+  'css-gradient': {
+    features: [
+      'Linear (0-360 degree angle) and Radial gradient modes',
+      'Up to 3 color stops with precise color pickers',
+      'Glassmorphism frosted glass overlay with blur, opacity, and glow border',
+      'Curated modern color presets and random palette generator',
+      'One-click CSS code copy for immediate use in stylesheets',
+    ],
+    howToUse: [
+      'Select Linear or Radial gradient and set the direction angle.',
+      'Customize color stops or click a preset.',
+      'Toggle Glassmorphism if you want a frosted glass card effect.',
+      'Click "Copy CSS Code" to paste directly into your project.',
+    ],
+    faqs: [
+      {
+        q: 'Is Glassmorphism supported on all browsers?',
+        a: 'Yes, the generated CSS includes both backdrop-filter and -webkit-backdrop-filter for universal support across Chrome, Safari, and Firefox.',
+      },
+    ],
+  },
+  'json-to-csv': {
+    features: [
+      'Two-way conversion: JSON to CSV and CSV to JSON',
+      'Automatic column discovery for complex nested object arrays',
+      'Interactive preview table displaying row counts and structured columns',
+      'Direct file export as .csv or .json',
+    ],
+    howToUse: [
+      'Paste your JSON array or CSV text into the editor.',
+      'Review the real-time conversion and interactive table preview.',
+      'Click "Copy" or "Download File" to save your data.',
+    ],
+    faqs: [
+      {
+        q: 'Can I open the generated CSV in Microsoft Excel?',
+        a: 'Yes, the CSV output follows standard comma-separated formatting with UTF-8 encoding compatible with Excel, Google Sheets, and LibreOffice.',
+      },
+    ],
+  },
+  'cron-builder': {
+    features: [
+      'Visual editor for 5 standard cron parameters: Minute, Hour, Day, Month, Weekday',
+      'Instant human-readable English and Indonesian schedule description',
+      'Common cron presets (Every minute, Every 15 min, Midnight, Weekly, Monthly)',
+      'One-click copy to crontab, GitHub Actions, or cloud schedulers',
+    ],
+    howToUse: [
+      'Select a quick preset or adjust individual time sliders.',
+      'Read the clear natural language schedule explanation.',
+      'Click "Copy Syntax" to paste into your server configuration.',
+    ],
+    faqs: [
+      {
+        q: 'Which cron standards are supported?',
+        a: 'This tool generates universal 5-field cron syntax compatible with Linux crontab, AWS EventBridge, GCP Cloud Scheduler, and Kubernetes CronJobs.',
+      },
+    ],
+  },
 };
 
 export function getLocalizedToolFeatures(toolId: string, defaultFeatures: string[], lang: 'id' | 'en'): string[] {

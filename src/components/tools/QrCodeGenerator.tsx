@@ -274,22 +274,22 @@ export function QrCodeGenerator() {
         </div>
 
         {/* Live QR Preview & Download */}
-        <div className="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-5">
-          <div className="p-4 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center">
-            <canvas ref={canvasRef} className="max-w-full rounded-lg" />
+        <div className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-4 sm:space-y-5">
+          <div className="w-full max-w-[260px] sm:max-w-[300px] p-3 sm:p-4 bg-white rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-center mx-auto overflow-hidden">
+            <canvas ref={canvasRef} className="max-w-full h-auto aspect-square rounded-lg object-contain block" />
           </div>
 
-          <div className="flex items-center gap-3 w-full max-w-xs">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full max-w-xs">
             <button
               onClick={handleDownloadPng}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <Download className="w-4 h-4" />
               Unduh PNG
             </button>
             <button
               onClick={handleDownloadSvg}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+              className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             >
               <Download className="w-4 h-4" />
               Unduh SVG

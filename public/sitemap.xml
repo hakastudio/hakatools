@@ -106,4 +106,14 @@
   <url><loc>https://hakatools.net/tools/subnet-calculator</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://hakatools.net/tools/meta-tag-generator</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.88</priority></url>
 
+  <!-- New High-Traffic Micro Tools -->
+  <url><loc>https://hakatools.net/tools/barcode-generator</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://hakatools.net/tools/invoice-generator</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://hakatools.net/tools/discount-calculator</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.92</priority></url>
+  <url><loc>https://hakatools.net/tools/pdf-merger</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>
+  <url><loc>https://hakatools.net/tools/webp-converter</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.92</priority></url>
+  <url><loc>https://hakatools.net/tools/css-gradient</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://hakatools.net/tools/json-to-csv</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://hakatools.net/tools/cron-builder</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+
 </urlset>

@@ -40,6 +40,15 @@ import { DeviceInspector } from './DeviceInspector';
 import { SubnetCalculator } from './SubnetCalculator';
 import { MetaTagGenerator } from './MetaTagGenerator';
 
+import { BarcodeGenerator } from './BarcodeGenerator';
+import { InvoiceGenerator } from './InvoiceGenerator';
+import { DiscountCalculator } from './DiscountCalculator';
+import { PdfMerger } from './PdfMerger';
+import { WebpConverter } from './WebpConverter';
+import { CssGradientGenerator } from './CssGradientGenerator';
+import { JsonToCsvConverter } from './JsonToCsvConverter';
+import { CronBuilder } from './CronBuilder';
+
 interface ToolRendererProps {
   slug: string;
 }
@@ -118,6 +127,23 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
       return <SubnetCalculator />;
     case 'meta-tag-generator':
       return <MetaTagGenerator />;
+
+    case 'barcode-generator':
+      return <BarcodeGenerator />;
+    case 'invoice-generator':
+      return <InvoiceGenerator />;
+    case 'discount-calculator':
+      return <DiscountCalculator />;
+    case 'pdf-merger':
+      return <PdfMerger />;
+    case 'webp-converter':
+      return <WebpConverter />;
+    case 'css-gradient':
+      return <CssGradientGenerator />;
+    case 'json-to-csv':
+      return <JsonToCsvConverter />;
+    case 'cron-builder':
+      return <CronBuilder />;
 
     default:
       return (

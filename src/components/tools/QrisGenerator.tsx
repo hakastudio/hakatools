@@ -489,8 +489,8 @@ export function QrisGenerator() {
             </div>
 
             {/* QR Canvas */}
-            <div className="p-4 flex items-center justify-center bg-white">
-              <canvas ref={canvasRef} className="rounded-xl shadow-2xs" />
+            <div className="p-3 sm:p-5 flex items-center justify-center bg-white overflow-hidden">
+              <canvas ref={canvasRef} className="rounded-xl shadow-2xs max-w-[220px] sm:max-w-[280px] w-full h-auto aspect-square object-contain block mx-auto" />
             </div>
 
             {/* Dynamic Nominal Footer */}

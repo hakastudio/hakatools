@@ -36,6 +36,14 @@ import {
   Calculator,
   ShieldCheck,
   Wrench,
+  Barcode,
+  Receipt,
+  Combine,
+  FileSpreadsheet,
+  Terminal,
+  Tag,
+  Scissors,
+  TrendingUp,
   LucideProps,
 } from 'lucide-react';
 
@@ -75,6 +83,14 @@ const iconMap: Record<string, React.ComponentType<LucideProps>> = {
   Image,
   Calculator,
   ShieldCheck,
+  Barcode,
+  Receipt,
+  Combine,
+  FileSpreadsheet,
+  Terminal,
+  Tag,
+  Scissors,
+  TrendingUp,
 };
 
 interface DynamicIconProps extends LucideProps {
