@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Globe,
   Tag,
+  Zap,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { useLanguage } from '@/lib/i18n';
@@ -101,7 +102,7 @@ export function UrlShortener() {
     setIsLoading(true);
     setShortUrl('');
 
-    // If user explicitly chose Branded HakaTools link
+    // Option A: User explicitly chose Branded HakaTools Link
     if (shortType === 'branded') {
       const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hakatools.net';
       const brandedUrl = `${origin}/r?to=${encodeURIComponent(url)}`;
@@ -112,84 +113,62 @@ export function UrlShortener() {
       return;
     }
 
-    // Provider 1: v.gd (Supports CORS: *, format=json, optional custom alias)
+    // Option B: Super Short Direct Redirect via da.gd (CORS: *, Instant 302 redirect, ZERO preview page)
     try {
-      let vgdUrl = `https://v.gd/create.php?format=json&url=${encodeURIComponent(url)}`;
+      let endpoint = `https://da.gd/s?url=${encodeURIComponent(url)}`;
       if (alias.trim()) {
-        vgdUrl += `&shorturl=${encodeURIComponent(alias.trim())}`;
+        endpoint += `&shorturl=${encodeURIComponent(alias.trim())}`;
       }
 
-      const res = await fetch(vgdUrl);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.shorturl) {
-          setShortUrl(data.shorturl);
-          saveToHistory(url, data.shorturl, 'v.gd');
+      const res = await fetch(endpoint);
+      const text = (await res.text()).trim();
+
+      if (res.ok && text.startsWith('http')) {
+        setShortUrl(text);
+        saveToHistory(url, text, 'da.gd (Direct)');
+        showToast(lang === 'en' ? 'URL shortened! (Direct redirect)' : 'URL berhasil diperpendek! (Pengalihan langsung)', 'success');
+        setIsLoading(false);
+        return;
+      } else if (text.toLowerCase().includes('already taken')) {
+        showToast(
+          lang === 'en'
+            ? `Alias "${alias}" is already taken, generating automatic short link...`
+            : `Alias "${alias}" sudah terpakai, membuat tautan acak otomatis...`,
+          'info'
+        );
+        // Retry without alias
+        const retryRes = await fetch(`https://da.gd/s?url=${encodeURIComponent(url)}`);
+        const retryText = (await retryRes.text()).trim();
+        if (retryRes.ok && retryText.startsWith('http')) {
+          setShortUrl(retryText);
+          saveToHistory(url, retryText, 'da.gd (Direct)');
           showToast(lang === 'en' ? 'URL shortened successfully!' : 'URL berhasil diperpendek!', 'success');
           setIsLoading(false);
           return;
-        } else if (data.errorcode === 2) {
-          showToast(
-            lang === 'en'
-              ? 'Custom alias is already taken, generating automatic short link...'
-              : 'Alias kustom sudah terpakai, membuat tautan acak otomatis...',
-            'info'
-          );
-          // Retry without alias
-          const retryRes = await fetch(`https://v.gd/create.php?format=json&url=${encodeURIComponent(url)}`);
-          if (retryRes.ok) {
-            const retryData = await retryRes.json();
-            if (retryData.shorturl) {
-              setShortUrl(retryData.shorturl);
-              saveToHistory(url, retryData.shorturl, 'v.gd');
-              showToast(lang === 'en' ? 'URL shortened successfully!' : 'URL berhasil diperpendek!', 'success');
-              setIsLoading(false);
-              return;
-            }
-          }
         }
       }
     } catch {
-      // Proceed to fallback
+      // Fallback to provider 2
     }
 
-    // Provider 2: clck.ru (Supports CORS: *, fast global redirect)
+    // Fallback 2: clck.ru (CORS: *, Direct 302 redirect)
     try {
       const clckRes = await fetch(`https://clck.ru/--?url=${encodeURIComponent(url)}`);
       if (clckRes.ok) {
-        const text = await clckRes.text();
+        const text = (await clckRes.text()).trim();
         if (text && text.startsWith('http')) {
-          const finalShort = text.trim();
-          setShortUrl(finalShort);
-          saveToHistory(url, finalShort, 'clck.ru');
-          showToast(lang === 'en' ? 'URL shortened successfully!' : 'URL berhasil diperpendek!', 'success');
+          setShortUrl(text);
+          saveToHistory(url, text, 'clck.ru (Direct)');
+          showToast(lang === 'en' ? 'URL shortened! (Direct redirect)' : 'URL berhasil diperpendek!', 'success');
           setIsLoading(false);
           return;
         }
       }
     } catch {
-      // Proceed to fallback
+      // Fallback to domain redirect
     }
 
-    // Provider 3: da.gd (Supports CORS: *)
-    try {
-      const dagdRes = await fetch(`https://da.gd/s?url=${encodeURIComponent(url)}`);
-      if (dagdRes.ok) {
-        const text = await dagdRes.text();
-        if (text && text.startsWith('http')) {
-          const finalShort = text.trim();
-          setShortUrl(finalShort);
-          saveToHistory(url, finalShort, 'da.gd');
-          showToast(lang === 'en' ? 'URL shortened successfully!' : 'URL berhasil diperpendek!', 'success');
-          setIsLoading(false);
-          return;
-        }
-      }
-    } catch {
-      // Proceed to fallback
-    }
-
-    // Provider 4: Direct HakaTools Safe Redirect (Always succeeds 100%)
+    // Fallback 3: Branded HakaTools safe redirect
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hakatools.net';
     const fallbackLink = `${origin}/r?to=${encodeURIComponent(url)}`;
     setShortUrl(fallbackLink);
@@ -283,14 +262,19 @@ export function UrlShortener() {
                 ? 'bg-orange-600 text-white'
                 : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300'
             }`}>
-              <Globe className="w-4 h-4" />
+              <Zap className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                {lang === 'en' ? 'Super Short Global Link' : 'Tautan Super Pendek (v.gd)'}
+              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                <span>{lang === 'en' ? 'Direct Short Link (Instant)' : 'Tautan Pendek Langsung (Instan)'}</span>
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400 font-semibold">
+                  100% Direct
+                </span>
               </div>
               <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                {lang === 'en' ? 'Compact ~15 chars link (e.g. v.gd/xyz). Perfect for SMS, WhatsApp & bio.' : 'Tautan sangat ringkas ~15 karakter. Cocok untuk SMS, WhatsApp & bio sosmed.'}
+                {lang === 'en'
+                  ? 'Ultra-short link (~15 chars). Directly opens destination URL without any intermediate warning page.'
+                  : 'Tautan super ringkas (~15 karakter). Langsung membuka web tujuan seketika tanpa halaman perantara.'}
               </div>
             </div>
           </button>
@@ -316,7 +300,7 @@ export function UrlShortener() {
                 {lang === 'en' ? 'HakaTools Branded Link' : 'Tautan Resmi HakaTools.net'}
               </div>
               <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                {lang === 'en' ? 'Uses hakatools.net/r?to=... with verified safe redirect.' : 'Menggunakan domain hakatools.net/r dengan halaman pengalihan aman.'}
+                {lang === 'en' ? 'Uses hakatools.net/r?to=... with verified safe redirect.' : 'Menggunakan domain hakatools.net/r dengan pengalihan otomatis.'}
               </div>
             </div>
           </button>
@@ -366,9 +350,14 @@ export function UrlShortener() {
         <div className="p-6 sm:p-8 rounded-3xl border border-orange-500/30 bg-orange-500/[0.03] dark:bg-orange-500/[0.05] space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1 max-w-full overflow-hidden">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
-                {lang === 'en' ? 'Short Link Ready' : 'Tautan Singkat Anda'}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                  {lang === 'en' ? 'Short Link Ready' : 'Tautan Singkat Anda'}
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                  ✓ {lang === 'en' ? 'Direct Redirect (No Warning)' : 'Langsung Buka Web Tujuan'}
+                </span>
+              </div>
               <div className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white break-all font-mono">
                 {shortUrl}
               </div>
@@ -427,7 +416,7 @@ export function UrlShortener() {
 
             <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 bg-white/60 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800">
               <ShieldCheck className="w-4 h-4 text-teal-500 shrink-0" />
-              <span>{lang === 'en' ? 'Zero pop-up ads, permanent & private' : 'Bebas iklan pop-up, permanen & aman'}</span>
+              <span>{lang === 'en' ? 'Zero pop-up ads, permanent & direct' : 'Bebas iklan pop-up, permanen & pengalihan langsung'}</span>
             </div>
           </div>
         </div>
