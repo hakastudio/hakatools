@@ -100,6 +100,16 @@ export const metadata: Metadata = {
     // Replace with your actual Google Search Console verification code
     google: 'REPLACE_WITH_GOOGLE_SITE_VERIFICATION',
   },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/apple-icon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: ['/favicon.svg'],
+  },
 };
 
 export default function RootLayout({
