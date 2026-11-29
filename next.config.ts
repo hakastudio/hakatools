@@ -1,19 +1,10 @@
 import type { NextConfig } from "next";
 
-const isExport = process.env.OUTPUT_EXPORT === "true";
-
 const nextConfig: NextConfig = {
-  ...(isExport
-    ? {
-        output: "export",
-        images: {
-          unoptimized: true,
-        },
-      }
-    : {
-        cacheComponents: true,
-        partialPrefetching: true,
-      }),
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
