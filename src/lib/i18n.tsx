@@ -97,6 +97,24 @@ const translations: Record<Language, Record<string, string>> = {
     'detail.how_to_use': 'Panduan Cara Pakai',
     'detail.faq_title': 'FAQ Seputar',
 
+    // Blog
+    'blog.title': 'Blog & Panduan',
+    'blog.title_accent': 'Produktivitas Digital',
+    'blog.subtitle':
+      'Panduan mendalam yang ditulis oleh tim kami seputar pengolahan dokumen aman, integrasi QRIS, keamanan siber, dan optimasi alur kerja digital sehari-hari.',
+    'blog.badge': 'Artikel Edukatif & Riset Praktis',
+    'blog.read_more': 'Baca Selengkapnya',
+    'blog.all_articles': 'Semua Artikel',
+    'blog.related_tool': 'Tool Terkait',
+    'blog.open_tool': 'Buka Tool Ini Sekarang',
+    'blog.client_safe': '100% diproses di browser tanpa upload data.',
+    'blog.other_articles': 'Artikel Menarik Lainnya',
+    'blog.related_topics': 'Topik Terkait:',
+    'blog.home': 'Beranda',
+    'blog.cta_title': 'Coba 42+ Micro-Tools Gratis di Browser Anda',
+    'blog.cta_desc': 'Semua perkakas berjalan 100% di memori browser Anda tanpa perantara server luar.',
+    'blog.cta_btn': 'Jelajahi Semua Tools',
+
     // Footer
     'footer.privacy_guarantee': 'Privasi 100% Terjamin (Zero Server Upload)',
     'footer.privacy_desc':
@@ -278,6 +296,24 @@ const translations: Record<Language, Record<string, string>> = {
     'detail.features': 'Key Features',
     'detail.how_to_use': 'How to Use Guide',
     'detail.faq_title': 'FAQ about',
+
+    // Blog
+    'blog.title': 'Blog & Practical Guides',
+    'blog.title_accent': 'Digital Productivity',
+    'blog.subtitle':
+      'In-depth guides crafted by our team covering secure document handling, QRIS merchant integration, cybersecurity, and practical daily digital workflows.',
+    'blog.badge': 'Educational Guides & Technical Research',
+    'blog.read_more': 'Read Full Article',
+    'blog.all_articles': 'All Articles',
+    'blog.related_tool': 'Featured Tool',
+    'blog.open_tool': 'Open This Tool Now',
+    'blog.client_safe': '100% processed locally in your browser memory.',
+    'blog.other_articles': 'Other Recommended Guides',
+    'blog.related_topics': 'Related Topics:',
+    'blog.home': 'Home',
+    'blog.cta_title': 'Try 42+ Free Micro-Tools Directly in Your Browser',
+    'blog.cta_desc': 'All utilities run 100% client-side inside browser memory without uploading any files to remote servers.',
+    'blog.cta_btn': 'Explore All Tools',
 
     // Footer
     'footer.privacy_guarantee': '100% Privacy Guaranteed (Zero Server Upload)',
