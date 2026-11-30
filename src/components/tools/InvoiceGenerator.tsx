@@ -91,20 +91,207 @@ export function InvoiceGenerator() {
   };
 
   const handleDownloadJpg = async () => {
-    if (!invoicePaperRef.current) return;
     try {
       setIsExportingJpg(true);
-      const canvas = await (html2canvas as any)(invoicePaperRef.current, {
-        scale: 2, // 2x sharp Retina quality
-        backgroundColor: '#ffffff',
-        useCORS: true,
-        logging: false,
+
+      const width = 1240;
+      const height = Math.max(1754, 900 + items.length * 90);
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas context unavailable');
+
+      // White background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
+      // Top accent bar
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(0, 0, width, 16);
+
+      const padX = 80;
+      let y = 90;
+
+      // Header: Sender & INVOICE title
+      ctx.fillStyle = '#18181b';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(senderName || 'Your Company', padX, y);
+
+      ctx.fillStyle = '#ea580c';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('INVOICE', width - padX, y);
+      ctx.textAlign = 'left';
+
+      y += 38;
+      ctx.fillStyle = '#71717a';
+      ctx.font = '22px sans-serif';
+      const senderLines = (senderAddress || '').split('\n').slice(0, 3);
+      senderLines.forEach((line) => {
+        ctx.fillText(line, padX, y);
+        y += 28;
       });
+      if (senderContact) {
+        ctx.fillText(senderContact, padX, y);
+        y += 28;
+      }
+
+      // Invoice meta on right
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#3f3f46';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(`#${invoiceNumber}`, width - padX, 128);
+      ctx.font = '20px sans-serif';
+      ctx.fillStyle = '#71717a';
+      ctx.fillText(`${lang === 'en' ? 'Date' : 'Tanggal'}: ${invoiceDate}`, width - padX, 160);
+      ctx.fillText(`${lang === 'en' ? 'Due' : 'Jatuh Tempo'}: ${dueDate}`, width - padX, 190);
+      ctx.textAlign = 'left';
+
+      y = Math.max(y + 30, 250);
+
+      // Divider
+      ctx.strokeStyle = '#e4e4e7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padX, y);
+      ctx.lineTo(width - padX, y);
+      ctx.stroke();
+
+      y += 45;
+
+      // Bill To
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(lang === 'en' ? 'BILL TO:' : 'TAGIHAN UNTUK:', padX, y);
+      y += 32;
+      ctx.fillStyle = '#18181b';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(clientName || '-', padX, y);
+      y += 30;
+      ctx.fillStyle = '#71717a';
+      ctx.font = '20px sans-serif';
+      (clientAddress || '').split('\n').slice(0, 2).forEach((line) => {
+        ctx.fillText(line, padX, y);
+        y += 26;
+      });
+      if (clientContact) {
+        ctx.fillText(clientContact, padX, y);
+        y += 26;
+      }
+
+      y += 40;
+
+      // Table Header
+      ctx.fillStyle = '#f4f4f5';
+      ctx.fillRect(padX, y, width - padX * 2, 52);
+      ctx.fillStyle = '#3f3f46';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(lang === 'en' ? 'DESCRIPTION' : 'DESKRIPSI', padX + 20, y + 33);
+      ctx.textAlign = 'right';
+      ctx.fillText('QTY', width - 420, y + 33);
+      ctx.fillText(lang === 'en' ? 'PRICE' : 'HARGA', width - 240, y + 33);
+      ctx.fillText('TOTAL', width - padX - 20, y + 33);
+      ctx.textAlign = 'left';
+
+      y += 52;
+
+      // Table Rows
+      items.forEach((item) => {
+        y += 44;
+        ctx.fillStyle = '#18181b';
+        ctx.font = '22px sans-serif';
+        const desc = (item.description || '-').slice(0, 48);
+        ctx.fillText(desc, padX + 20, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#52525b';
+        ctx.fillText(String(item.quantity), width - 420, y);
+        ctx.fillText(formatMoney(item.price), width - 240, y);
+        ctx.fillStyle = '#18181b';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(formatMoney(item.quantity * item.price), width - padX - 20, y);
+        ctx.textAlign = 'left';
+
+        y += 22;
+        ctx.strokeStyle = '#f4f4f5';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(width - padX, y);
+        ctx.stroke();
+      });
+
+      y += 50;
+
+      // Totals Box
+      const totalsX = width - padX - 420;
+      ctx.font = '22px sans-serif';
+      ctx.fillStyle = '#71717a';
+      ctx.fillText('Subtotal', totalsX, y);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#18181b';
+      ctx.fillText(formatMoney(subtotal), width - padX - 20, y);
+      ctx.textAlign = 'left';
+
+      if (discountAmount > 0) {
+        y += 38;
+        ctx.fillStyle = '#71717a';
+        ctx.fillText(lang === 'en' ? 'Discount' : 'Diskon', totalsX, y);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#16a34a';
+        ctx.fillText(`-${formatMoney(discountAmount)}`, width - padX - 20, y);
+        ctx.textAlign = 'left';
+      }
+
+      if (taxPercent > 0) {
+        y += 38;
+        ctx.fillStyle = '#71717a';
+        ctx.fillText(`${lang === 'en' ? 'Tax' : 'Pajak'} (${taxPercent}%)`, totalsX, y);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#18181b';
+        ctx.fillText(formatMoney(taxAmount), width - padX - 20, y);
+        ctx.textAlign = 'left';
+      }
+
+      y += 25;
+      ctx.strokeStyle = '#e4e4e7';
+      ctx.beginPath();
+      ctx.moveTo(totalsX, y);
+      ctx.lineTo(width - padX, y);
+      ctx.stroke();
+
+      y += 45;
+      ctx.fillStyle = '#ea580c';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('TOTAL', totalsX, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(formatMoney(grandTotal), width - padX - 20, y);
+      ctx.textAlign = 'left';
+
+      // Notes
+      if (notes) {
+        y += 70;
+        ctx.fillStyle = '#71717a';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText(lang === 'en' ? 'NOTES:' : 'CATATAN:', padX, y);
+        y += 28;
+        ctx.font = '20px sans-serif';
+        notes.split('\n').slice(0, 4).forEach((line) => {
+          ctx.fillText(line, padX, y);
+          y += 26;
+        });
+      }
+
+      // Export JPG
       const imgData = canvas.toDataURL('image/jpeg', 0.95);
       const link = document.createElement('a');
       link.href = imgData;
       link.download = `Invoice-${invoiceNumber}.jpg`;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
+
       showToast(lang === 'en' ? 'Invoice JPG image downloaded!' : 'Gambar Invoice JPG berhasil diunduh!');
     } catch (err) {
       console.error(err);
