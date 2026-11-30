@@ -68,11 +68,19 @@ export const TOOLS_LIST: ToolItem[] = [
     faqs: [
       {
         q: 'Apakah teks yang saya masukkan disimpan di server?',
-        a: 'Tidak sama sekali. Semua proses penghitungan berlangsung langsung di memori browser Anda menggunakan JavaScript.',
+        a: 'Tidak sama sekali. Semua proses penghitungan berlangsung langsung di memori browser Anda menggunakan JavaScript lokal.',
       },
       {
-        q: 'Bagaimana estimasi waktu baca dihitung?',
-        a: 'Waktu membaca dihitung berdasarkan standar kecepatan membaca rata-rata manusia yaitu 200 kata per menit (WPM).',
+        q: 'Bagaimana estimasi waktu baca (Reading Time) dihitung?',
+        a: 'Waktu membaca dihitung berdasarkan kecepatan membaca rata-rata manusia, yaitu 200 hingga 250 kata per menit (WPM).',
+      },
+      {
+        q: 'Apakah penghitung ini membedakan karakter dengan dan tanpa spasi?',
+        a: 'Ya, alat ini menampilkan metrik terpisah untuk jumlah karakter termasuk spasi dan karakter murni tanpa spasi.',
+      },
+      {
+        q: 'Berapa batas maksimal kata atau karakter yang bisa dihitung?',
+        a: 'Tidak ada batasan kuota. Anda bisa menempelkan ribuan hingga puluhan ribu kata sekaligus tanpa penurunan performa.',
       },
     ],
   },
@@ -103,7 +111,19 @@ export const TOOLS_LIST: ToolItem[] = [
     faqs: [
       {
         q: 'Apa perbedaan camelCase dan PascalCase?',
-        a: 'camelCase diawali huruf kecil pada kata pertama (contoh: namaDepan), sedangkan PascalCase mengawali setiap kata dengan huruf besar (contoh: NamaDepan).',
+        a: 'camelCase diawali huruf kecil pada kata pertama (contoh: namaDepan), sedangkan PascalCase mengawali setiap kata dengan huruf kapital (contoh: NamaDepan).',
+      },
+      {
+        q: 'Kapan sebaiknya saya menggunakan kebab-case atau snake_case?',
+        a: 'kebab-case (kata-kunci) umum dipakai pada URL slug dan CSS class, sedangkan snake_case (kata_kunci) umum di database SQL dan bahasa Python.',
+      },
+      {
+        q: 'Apakah format spasi dan baris baru teks saya akan rusak?',
+        a: 'Tidak, konverter menjaga pemisah kata dan struktur paragraf asli Anda dengan rapi tanpa merusak tata letak.',
+      },
+      {
+        q: 'Bisakah saya mengubah huruf ribuan baris teks sekaligus?',
+        a: 'Tentu saja, pemrosesan instan di browser mampu menangani teks panjang dalam hitungan milidetik.',
       },
     ],
   },
@@ -132,8 +152,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Mengapa URL slug penting untuk SEO?',
-        a: 'URL yang bersih dan deskriptif membantu mesin pencari seperti Google memahami topik konten dan mempermudah pengunjung membaca tautan.',
+        q: 'Mengapa URL slug penting untuk SEO website?',
+        a: 'Slug yang bersih dan mengandung kata kunci utama memudahkan mesin pencari seperti Google memahami isi konten halaman Anda.',
+      },
+      {
+        q: 'Bagaimana cara alat ini menangani karakter khusus dan simbol?',
+        a: 'Karakter khusus seperti tanda tanya, persen, dan simbol tanda baca dihapus otomatis dan spasi diganti dengan tanda hubung (-).',
+      },
+      {
+        q: 'Apakah huruf besar otomatis diubah menjadi huruf kecil?',
+        a: 'Ya, semua huruf otomatis dijadikan huruf kecil (lowercase) sesuai standar URL web internasional.',
+      },
+      {
+        q: 'Bisakah saya memilih tanda pemisah selain tanda hubung (-)?',
+        a: 'Anda dapat menyesuaikan pemisah, namun tanda minus (-) adalah standar yang paling direkomendasikan Google.',
       },
     ],
   },
@@ -163,7 +195,19 @@ export const TOOLS_LIST: ToolItem[] = [
     faqs: [
       {
         q: 'Dari mana asal teks Lorem Ipsum?',
-        a: 'Lorem Ipsum berasal dari literatur Latin klasik karya Cicero tahun 45 SM ("De Finibus Bonorum et Malorum").',
+        a: 'Lorem Ipsum berasal dari literatur Latin klasik karya Cicero tahun 45 SM berjudul "De Finibus Bonorum et Malorum".',
+      },
+      {
+        q: 'Mengapa desainer dan developer menggunakan teks placeholder ini?',
+        a: 'Agar klien atau penguji fokus pada tata letak, tipografi, dan komposisi desain tanpa terdistraksi oleh makna teks.',
+      },
+      {
+        q: 'Bisakah saya menyalin teks lengkap dengan tag HTML <p>?',
+        a: 'Ya, tersedia opsi untuk menyalin sebagai teks biasa atau dibungkus dalam tag HTML untuk web developer.',
+      },
+      {
+        q: 'Berapa maksimal paragraf yang bisa dibuat dalam satu klik?',
+        a: 'Anda dapat menghasilkan hingga puluhan paragraf sekaligus sesuai kebutuhan mockup antarmuka Anda.',
       },
     ],
   },
@@ -193,8 +237,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah Diff Checker ini mendukung kode sumber pemrograman?',
-        a: 'Ya, Anda dapat membandingkan JSON, JavaScript, HTML, CSS, atau teks polos apa pun.',
+        q: 'Apa keuntungan membandingkan teks secara visual dengan tool ini?',
+        a: 'Anda dapat melihat kata atau kalimat mana yang ditambahkan (warna hijau) atau dihapus (warna merah) secara seketika.',
+      },
+      {
+        q: 'Apakah perbandingan dilakukan baris demi baris atau kata demi kata?',
+        a: 'Alat ini mendukung deteksi perbedaan hingga tingkat kata dan karakter untuk akurasi maksimal.',
+      },
+      {
+        q: 'Apakah dokumen rahasia saya aman saat dibandingkan di sini?',
+        a: '100% aman karena komparasi dieksekusi di memori browser lokal tanpa dikirim ke server cloud mana pun.',
+      },
+      {
+        q: 'Apakah alat ini cocok untuk mengecek perubahan source code?',
+        a: 'Sangat cocok untuk kode HTML, CSS, JavaScript, JSON, konfigurasi server, maupun draft artikel.',
       },
     ],
   },
@@ -224,7 +280,19 @@ export const TOOLS_LIST: ToolItem[] = [
     faqs: [
       {
         q: 'Apakah editor ini mendukung GitHub Flavored Markdown (GFM)?',
-        a: 'Ya, tabel, task checklist, dan fenced code blocks didukung dengan rapi.',
+        a: 'Ya, tabel, task checklist, coretan kata (strikethrough), dan fenced code blocks didukung penuh.',
+      },
+      {
+        q: 'Bisakah saya mengonversi dan menyalin hasil render ke HTML murni?',
+        a: 'Ya, Anda dapat menyalin teks Markdown asli maupun kode HTML yang sudah ter-compile dengan 1 klik.',
+      },
+      {
+        q: 'Apakah pratinjau (preview) diperbarui secara real-time saat mengetik?',
+        a: 'Pratinjau dirender seketika saat Anda mengetik tanpa jeda atau tombol render manual.',
+      },
+      {
+        q: 'Apakah file Markdown saya tersimpan saat tab browser tertutup?',
+        a: 'Teks Anda diproses di memori browser. Sangat disarankan menyalin atau menyimpan file sebelum menutup tab.',
       },
     ],
   },
@@ -254,8 +322,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Berapa banyak baris yang bisa diproses?',
-        a: 'Dapat memproses puluhan ribu baris dengan cepat karena dieksekusi langsung di mesin JavaScript browser Anda.',
+        q: 'Berapa banyak baris teks yang bisa diurutkan sekaligus?',
+        a: 'Puluhan ribu baris dapat diproses dalam hitungan milidetik karena eksekusi murni via JavaScript lokal.',
+      },
+      {
+        q: 'Bagaimana cara menghapus baris duplikat yang teracak?',
+        a: 'Cukup klik tombol "Hapus Duplikat", sistem akan menyaring data unik secara case-sensitive atau case-insensitive.',
+      },
+      {
+        q: 'Bisakah saya mengurutkan berdasarkan panjang karakter baris?',
+        a: 'Ya, tersedia opsi urut abjad (A-Z / Z-A) dan urut berdasarkan panjang karakter terpendek ke terpanjang.',
+      },
+      {
+        q: 'Apakah baris kosong (blank lines) bisa dibersihkan otomatis?',
+        a: 'Ya, ada opsi sekali klik untuk menghapus seluruh baris kosong dan merapikan spasi di awal dan akhir baris.',
       },
     ],
   },
@@ -285,8 +365,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah mendukung pencarian format tanggal atau angka dengan Regex?',
-        a: 'Ya, cukup aktifkan opsi Regular Expression dan gunakan sintaks Regex standar JavaScript.',
+        q: 'Apakah alat Cari & Ganti ini mendukung Regular Expression (RegEx)?',
+        a: 'Ya, Anda bisa mengaktifkan mode RegEx untuk pencarian pola kompleks seperti nomor telepon, email, atau tag HTML.',
+      },
+      {
+        q: 'Apakah pencarian bersifat Case-Sensitive (membedakan huruf besar/kecil)?',
+        a: 'Anda dapat mengaktifkan atau menonaktifkan tombol pembeda huruf besar/kecil sesuai kebutuhan.',
+      },
+      {
+        q: 'Bisakah saya melihat jumlah kecocokan sebelum melakukan penggantian?',
+        a: 'Ya, jumlah kemunculan kata atau pola yang cocok ditampilkan secara real-time.',
+      },
+      {
+        q: 'Apakah data teks saya tersimpan di server saat proses replace?',
+        a: 'Tidak sama sekali, seluruh operasi replace berlangsung di memori RAM perangkat Anda.',
       },
     ],
   },
@@ -318,8 +410,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah data API sensitif aman dimasukkan ke sini?',
-        a: 'Sangat aman. Pemformatan dijalankan murni di browser Anda (client-side), tidak ada data yang dikirim ke server mana pun.',
+        q: 'Apa yang terjadi jika struktur data JSON yang saya masukkan ada kesalahan sintaks?',
+        a: 'Sistem validator akan langsung menunjukkan letak baris dan posisi karakter yang error secara spesifik.',
+      },
+      {
+        q: 'Bisakah alat ini mengubah JSON menjadi versi Minified (satu baris)?',
+        a: 'Ya, tersedia opsi Minify untuk mengompres ukuran file JSON sebelum deployment produksi.',
+      },
+      {
+        q: 'Apakah saya bisa mengatur ukuran spasi indentasi (2 spasi vs 4 spasi)?',
+        a: 'Ya, Anda bebas memilih indentasi 2 spasi atau 4 spasi sesuai standar coding tim Anda.',
+      },
+      {
+        q: 'Apakah aman memformat JSON yang memuat kredensial atau API key rahasia di sini?',
+        a: '100% aman karena parsing menggunakan JSON.parse bawaan browser tanpa transmisi jaringan.',
       },
     ],
   },
@@ -348,8 +452,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Kapan Base64 biasanya digunakan?',
-        a: 'Base64 sering digunakan untuk menyisipkan ikon kecil langsung ke CSS/HTML tanpa request HTTP tambahan, atau untuk transmisi data API.',
+        q: 'Apa itu encoding Base64 dan kapan saya membutuhkannya?',
+        a: 'Base64 adalah teknik mengonversi data biner atau teks menjadi karakter ASCII aman untuk transmisi via email atau HTTP header.',
+      },
+      {
+        q: 'Apakah Base64 termasuk metode enkripsi keamanan?',
+        a: 'Bukan. Base64 adalah skema encoding (pengkodean) dua arah untuk kompatibilitas data, bukan enkripsi perlindungan sandi.',
+      },
+      {
+        q: 'Apakah alat ini mendukung karakter UTF-8 khusus seperti emoji dan aksen bahasa?',
+        a: 'Ya, implementasi UTF-8 modern memastikan emoji dan karakter non-ASCII terenkode dan terdekode sempurna.',
+      },
+      {
+        q: 'Bisakah saya mengonversi gambar atau file kecil menjadi string data Base64?',
+        a: 'Ya, alat ini dapat membaca file dan menghasilkan data URI Base64 yang siap disematkan ke kode HTML/CSS.',
       },
     ],
   },
@@ -378,8 +494,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Mengapa URL perlu di-encode?',
-        a: 'Karakter seperti spasi, tanda tanya, atau ampersand (&) memiliki arti khusus dalam protokol HTTP dan dapat merusak query string jika tidak di-encode.',
+        q: 'Kapan saya harus menggunakan URL Encode (Percent-Encoding)?',
+        a: 'Saat URL memuat spasi, tanda pagar (#), ampersand (&), atau karakter non-ASCII di dalam parameter query string.',
+      },
+      {
+        q: 'Apa perbedaan encodeURI dan encodeURIComponent?',
+        a: 'encodeURI mempertahankan simbol struktur URL seperti / dan :, sedangkan encodeURIComponent menyandikan seluruh karakter khusus.',
+      },
+      {
+        q: 'Apakah aman mendecode URL yang sangat panjang?',
+        a: 'Sangat aman dan cepat karena diproses langsung oleh JavaScript bawaan peramban Anda.',
+      },
+      {
+        q: 'Mengapa spasi terkadang disandikan sebagai %20 atau tanda tambah +?',
+        a: '%20 adalah standar resmi RFC 3986 untuk URL path, sedangkan + kerap dipakai pada formulir data application/x-www-form-urlencoded.',
       },
     ],
   },
@@ -409,8 +537,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah alat ini memverifikasi signature JWT?',
-        a: 'Alat ini bertindak sebagai decoder payload client-side. Verifikasi signature kriptografi memerlukan kunci rahasia (Secret Key) yang tidak boleh dimasukkan di browser.',
+        q: 'Apakah decoder ini mengirimkan token JWT saya ke server?',
+        a: 'Tidak sama sekali. Token didekode 100% di browser Anda menggunakan manipulasi string Base64Url lokal.',
+      },
+      {
+        q: 'Bisakah saya melihat tanggal kadaluarsa (exp) token dalam waktu manusia?',
+        a: 'Ya, timestamp Unix pada payload exp dan iat otomatis dikonversi ke tanggal dan jam lokal yang mudah dibaca.',
+      },
+      {
+        q: 'Apakah alat ini dapat memverifikasi tanda tangan kriptografis token?',
+        a: 'Alat ini berfungsi sebagai decoder dan inspektur payload/header. Untuk verifikasi signature dibutuhkan secret key rahasia di server Anda.',
+      },
+      {
+        q: 'Apa saja 3 bagian utama dalam struktur token JWT?',
+        a: 'JWT terdiri dari Header (algoritma), Payload (klaim data pengguna), dan Signature (tanda tangan keamanan), dipisahkan tanda titik.',
       },
     ],
   },
@@ -440,8 +580,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah UUID v4 dijamin unik?',
-        a: 'Secara matematis, probabilitas terjadinya duplikasi UUID v4 begitu kecil hingga mendekati mustahil (1 banding miliaran kemungkinan).',
+        q: 'Apa itu UUID versi 4 (v4)?',
+        a: 'UUID v4 adalah pengidentifikasi unik universal 128-bit yang dihasilkan menggunakan bilangan acak kriptografis (cryptographically secure pseudorandom).',
+      },
+      {
+        q: 'Seberapa kecil kemungkinan terjadinya duplikasi (tabrakan) UUID v4?',
+        a: 'Secara matematis peluang tabrakan praktis nol (kurang dari 1 banding miliaran triliun), sangat aman untuk primary key database.',
+      },
+      {
+        q: 'Bisakah saya menghasilkan banyak UUID sekaligus dalam satu klik?',
+        a: 'Ya, Anda dapat menghasilkan hingga 100 UUID sekaligus dalam format standar dengan tanda hubung atau tanpa tanda hubung.',
+      },
+      {
+        q: 'Apakah generator ini menggunakan modul acak aman?',
+        a: 'Ya, generator menggunakan crypto.getRandomValues() bawaan browser yang teruji standar keamanan industri.',
       },
     ],
   },
@@ -470,8 +622,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Dapatkah hash diubah kembali menjadi teks aslinya?',
-        a: 'Tidak. Algoritma hash kriptografi bersifat satu arah (one-way function) dan dirancang untuk tidak dapat didekripsi kembali.',
+        q: 'Algoritma hash apa saja yang didukung oleh alat ini?',
+        a: 'Mendukung algoritma populer: MD5, SHA-1, SHA-256, dan SHA-512.',
+      },
+      {
+        q: 'Bisakah nilai hash dikembalikan (didekripsi) ke teks asli?',
+        a: 'Tidak. Fungsi hash bersifat satu arah (one-way function) dan dirancang matematis agar tidak dapat dibalik.',
+      },
+      {
+        q: 'Mengapa SHA-256 lebih disarankan daripada MD5 untuk keamanan password?',
+        a: 'MD5 sudah usang dan rentan terhadap serangan tabrakan (collision attack), sedangkan SHA-256 masih sangat aman.',
+      },
+      {
+        q: 'Apakah teks masukan saya dikirim ke server saat hashing?',
+        a: 'Tidak. Seluruh kalkulasi hash dieksekusi secara lokal di dalam browser menggunakan Web Cryptography API.',
       },
     ],
   },
@@ -502,8 +666,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah kode CSS yang dihasilkan kompatibel dengan semua browser?',
-        a: 'Ya, properti standard `box-shadow` didukung penuh di semua browser modern tanpa memerlukan vendor prefix.',
+        q: 'Parameter apa saja yang dapat saya atur pada generator bayangan ini?',
+        a: 'Offset horizontal (X), offset vertikal (Y), blur radius, spread radius, warna bayangan, serta opsi bayangan dalam (inset).',
+      },
+      {
+        q: 'Bisakah saya menambahkan beberapa lapisan bayangan (multiple shadows)?',
+        a: 'Ya, Anda dapat membuat efek bayangan bertumpuk berlapis untuk menghasilkan efek visual yang lembut dan realistis.',
+      },
+      {
+        q: 'Apakah kode CSS yang dihasilkan kompatibel dengan semua browser modern?',
+        a: 'Ya, sintaks CSS box-shadow standar ini didukung 100% oleh semua peramban desktop dan ponsel.',
+      },
+      {
+        q: 'Bagaimana cara menyalin kode CSS bayangan ke proyek saya?',
+        a: 'Cukup klik tombol "Salin CSS" dan tempelkan langsung ke stylesheet atau class Tailwind CSS Anda.',
       },
     ],
   },
@@ -532,8 +708,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Mengapa entitas HTML diperlukan?',
-        a: 'Jika Anda ingin menampilkan kode HTML di halaman web tanpa dieksekusi oleh browser, karakter seperti < dan > harus diubah menjadi &lt; dan &gt;.',
+        q: 'Apa itu entitas HTML (HTML Entity) dan mengapa wajib digunakan?',
+        a: 'Entitas HTML digunakan untuk menampilkan karakter khusus seperti < (&lt;) dan > (&gt;) agar tidak disalahartikan sebagai tag kode.',
+      },
+      {
+        q: 'Apakah mengonversi karakter ke entitas HTML dapat mencegah serangan XSS?',
+        a: 'Ya, menyandikan karakter <, >, ", dan & adalah salah satu mitigasi utama terhadap Cross-Site Scripting (XSS).',
+      },
+      {
+        q: 'Bisakah saya mendecode kembali entitas HTML menjadi teks biasa?',
+        a: 'Tentu saja, Anda dapat beralih antara mode Encode (ke entitas) dan Decode (kembali ke karakter asli).',
+      },
+      {
+        q: 'Apakah entitas berbasis nama (&amp;) dan angka (&#38;) keduanya didukung?',
+        a: 'Ya, alat ini dapat membaca dan mengenali kedua format entitas standar HTML5.',
       },
     ],
   },
@@ -563,8 +751,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apa itu rasio kontras WCAG?',
-        a: 'WCAG adalah panduan aksesibilitas web. Rasio kontras minimal 4.5:1 memastikan teks mudah dibaca oleh semua orang termasuk pengguna dengan keterbatasan penglihatan.',
+        q: 'Format warna apa saja yang dapat dikonversi secara timbal balik?',
+        a: 'Mendukung konversi instan antara HEX (#ffffff), RGB (255, 255, 255), dan HSL (0, 0%, 100%).',
+      },
+      {
+        q: 'Apakah alat ini mendukung kanal transparansi (Alpha / HEX8 / RGBA)?',
+        a: 'Ya, Anda dapat mengatur transparansi warna dan melihat hasil nilai RGBA atau kode 8-digit HEX.',
+      },
+      {
+        q: 'Bisakah saya memilih warna langsung menggunakan color picker visual?',
+        a: 'Ya, tersedia color picker interaktif untuk memilih warna secara visual dengan palet lengkap.',
+      },
+      {
+        q: 'Apakah ada rekomendasi kode warna kontras untuk aksesibilitas teks?',
+        a: 'Alat ini menampilkan pratinjau warna teks kontras (putih vs hitam) di atas latar belakang yang dipilih.',
       },
     ],
   },
@@ -598,8 +798,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah QR Code yang dibuat memiliki masa kedaluwarsa?',
-        a: 'Tidak. Kode QR yang dihasilkan adalah Static QR Code murni yang mengkodekan data langsung, sehingga tidak akan pernah kedaluwarsa selamanya.',
+        q: 'Apakah QR code yang dibuat memiliki masa kadaluarsa?',
+        a: 'Tidak. QR code statis berlaku selamanya dan tidak akan kadaluarsa karena data tersimpan langsung di dalam pola visualnya.',
+      },
+      {
+        q: 'Format unduhan apa yang tersedia untuk hasil QR code?',
+        a: 'Anda dapat mengunduh gambar beresolusi tinggi dalam format PNG (untuk web) atau vektor SVG (untuk cetak besar).',
+      },
+      {
+        q: 'Apa fungsi pengaturan Error Correction Level (Koreksi Kesalahan)?',
+        a: 'Error correction memungkinkan QR code tetap dapat dipindai meskipun sebagian kodenya kotor, tergores, atau tertutup logo.',
+      },
+      {
+        q: 'Bisakah saya membuat QR code untuk koneksi Wi-Fi atau teks biasa?',
+        a: 'Ya, alat ini mendukung URL website, teks bebas, nomor WhatsApp, email, hingga kredensial Wi-Fi.',
       },
     ],
   },
@@ -630,8 +842,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah ada batasan jumlah foto yang dapat digabungkan ke PDF?',
-        a: 'Tidak ada batasan buatan. Karena diproses langsung di memori perangkat Anda, Anda dapat menggabungkan puluhan gambar secara cepat.',
+        q: 'Format gambar apa saja yang bisa digabungkan menjadi dokumen PDF?',
+        a: 'Mendukung format gambar umum seperti JPG, JPEG, PNG, dan WebP.',
+      },
+      {
+        q: 'Apakah ada batasan jumlah foto yang bisa dikonversi?',
+        a: 'Anda bisa menambahkan puluhan foto sekaligus dalam satu dokumen PDF sesuai kapasitas memori browser Anda.',
+      },
+      {
+        q: 'Apakah foto dokumen KTP atau ijazah saya aman saat dikonversi di sini?',
+        a: 'Sangat aman. Dokumen Anda tidak pernah diunggah ke internet; file diproses 100% lokal di browser Anda.',
+      },
+      {
+        q: 'Bisakah saya mengatur orientasi halaman PDF (Potret atau Lanskap)?',
+        a: 'Ya, Anda dapat memilih orientasi Potret, Lanskap, atau otomatis mengikuti orientasi foto asli.',
       },
     ],
   },
@@ -662,8 +886,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah dokumen kantor rahasia saya aman di sini?',
-        a: 'Sangat aman. Parsing file Word menggunakan JavaScript lokal di browser Anda. Tidak ada satu baris kalimat pun yang dikirim ke internet.',
+        q: 'Format file Word apa yang didukung oleh konverter ini?',
+        a: 'Mendukung file Microsoft Word modern berformat .docx.',
+      },
+      {
+        q: 'Apakah konversi memerlukan software Microsoft Office terinstal di komputer?',
+        a: 'Tidak perlu. Konverter menggunakan engine parser web lokal tanpa butuh software tambahan.',
+      },
+      {
+        q: 'Mengapa format tabel atau font tertentu terkadang sedikit bergeser?',
+        a: 'Tata letak dokumen disesuaikan berdasarkan engine rendering HTML standar. Gunakan format dokumen standar untuk hasil paling rapi.',
+      },
+      {
+        q: 'Apakah file Word yang saya masukkan diunggah ke server lain?',
+        a: 'Tidak, seluruh parsing dokumen DOCX dieksekusi murni di dalam memori browser Anda.',
       },
     ],
   },
@@ -695,8 +931,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah foto pribadi saya aman?',
-        a: 'Sangat aman. Seluruh kompresi diproses oleh mesin browser di perangkat Anda sendiri tanpa server perantara.',
+        q: 'Bagaimana cara kompresor ini memperkecil ukuran file gambar?',
+        a: 'Menggunakan algoritma kompresi cerdas pada HTML5 Canvas yang mengoptimalkan kerapatan piksel tanpa merusak ketajaman visual.',
+      },
+      {
+        q: 'Berapa persentase penghematan ukuran file yang bisa dicapai?',
+        a: 'Rata-rata pengurangan ukuran file mencapai 50% hingga 85% tergantung kualitas yang Anda pilih.',
+      },
+      {
+        q: 'Apakah resolusi dimensi (lebar dan tinggi) foto akan menyusut?',
+        a: 'Dimensi asli tetap dipertahankan kecuali jika Anda memilih opsi resize lebar/tinggi secara manual.',
+      },
+      {
+        q: 'Apakah file foto asli saya akan tertimpa saat mengunduh?',
+        a: 'Tidak, file hasil kompresi diunduh sebagai file baru sehingga file asli Anda di komputer tetap aman.',
       },
     ],
   },
@@ -725,8 +973,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Mengapa gambar PNG hasil render tetap jernih?',
-        a: 'Karena SVG adalah vektor matematis, kami merendernya ulang pada kanvas beresolusi tinggi sebelum disimpan ke format PNG.',
+        q: 'Mengapa saya perlu mengonversi file vektor SVG ke gambar PNG?',
+        a: 'Gambar PNG lebih mudah disematkan pada dokumen Word, presentasi PowerPoint, media sosial, atau aplikasi yang belum mendukung SVG.',
+      },
+      {
+        q: 'Bisakah saya memilih ukuran resolusi PNG yang lebih tinggi agar tidak pecah?',
+        a: 'Ya, Anda dapat menentukan skala pembesaran (1x, 2x, 4x) untuk menghasilkan gambar PNG beresolusi super tajam.',
+      },
+      {
+        q: 'Apakah latar belakang transparan pada file SVG akan tetap transparan di PNG?',
+        a: 'Ya, kanal transparansi (alpha channel) dipertahankan sepenuhnya dalam format PNG output.',
+      },
+      {
+        q: 'Apakah proses konversi vektor ini membutuhkan koneksi internet kencang?',
+        a: 'Tidak, konversi dihitung oleh mesin raster grafis browser Anda sehingga bekerja secara instan bahkan saat offline.',
       },
     ],
   },
@@ -756,8 +1016,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Dapatkah saya menggunakan gambar placeholder ini untuk keperluan komersial?',
-        a: 'Ya, gambar yang dihasilkan bebas royalti dan dapat digunakan di project pribadi maupun komersial.',
+        q: 'Untuk apa gambar placeholder dummy ini biasanya digunakan?',
+        a: 'Untuk prototipe website, wireframe aplikasi mobile, dan mock-up layout sebelum aset grafis final tersedia.',
+      },
+      {
+        q: 'Bisakah saya menyesuaikan teks, warna latar, dan warna font pada gambar?',
+        a: 'Ya, Anda bebas mengubah teks label, warna background, warna font, dan ukuran dimensi (misal: 300x250, 1200x630).',
+      },
+      {
+        q: 'Format apa saja yang bisa diunduh untuk gambar placeholder?',
+        a: 'Anda dapat mengunduh gambar dalam format PNG atau menyalin tautan Data URI Base64 untuk disematkan langsung.',
+      },
+      {
+        q: 'Apakah ada ukuran standar banner iklan yang disediakan?',
+        a: 'Ya, tersedia preset ukuran populer seperti Medium Rectangle (300x250), Leaderboard (728x90), dan Banner Medsos.',
       },
     ],
   },
@@ -789,8 +1061,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Bagaimana rumus menghitung persentase diskon belanja?',
-        a: 'Potongan = Harga Awal x (Diskon / 100). Harga Akhir = Harga Awal - Potongan.',
+        q: 'Jenis perhitungan persentase apa saja yang didukung?',
+        a: 'Menghitung persentase dari nilai tertentu, persentase kenaikan/penurunan (growth), dan mencari nilai awal dari diskon.',
+      },
+      {
+        q: 'Bagaimana rumus menghitung kenaikan persentase?',
+        a: 'Rumusnya adalah: ((Nilai Akhir - Nilai Awal) / Nilai Awal) * 100%.',
+      },
+      {
+        q: 'Bisakah kalkulator ini menghitung persentase bernilai desimal?',
+        a: 'Ya, kalkulator mendukung angka pecahan desimal dengan tingkat presisi tinggi.',
+      },
+      {
+        q: 'Apakah ada riwayat perhitungan yang tersimpan?',
+        a: 'Perhitungan terjadi instan saat Anda mengetik dan hasil dapat disalin ke clipboard dengan 1 klik.',
       },
     ],
   },
@@ -819,8 +1103,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Rasio apa yang cocok untuk video YouTube dan smartphone?',
-        a: '16:9 adalah standar emas untuk video landscape monitor/YouTube, sedangkan 9:16 adalah standar vertikal untuk TikTok, Instagram Reels, dan YouTube Shorts.',
+        q: 'Apa itu rasio aspek (Aspect Ratio) pada gambar dan video?',
+        a: 'Perbandingan proporsional antara lebar (width) dan tinggi (height) suatu layar atau media visual (contoh: 16:9, 4:3, 1:1).',
+      },
+      {
+        q: 'Kapan saya harus menggunakan rasio 16:9 vs 9:16?',
+        a: '16:9 adalah standar video horizontal (YouTube, TV, laptop), sedangkan 9:16 adalah rasio video vertikal (TikTok, Instagram Reels, Shorts).',
+      },
+      {
+        q: 'Bagaimana cara menghitung tinggi gambar baru jika lebarnya saya ubah?',
+        a: 'Cukup masukkan rasio awal dan lebar baru Anda, kalkulator akan otomatis menghitung tinggi yang proporsional tanpa membuat gambar gepeng.',
+      },
+      {
+        q: 'Apakah ada preset rasio layar populer yang siap pakai?',
+        a: 'Ya, tersedia preset 16:9 (HD/4K), 4:3 (Klasik), 1:1 (Square Instagram), 21:9 (Ultrawide), dan 9:16 (Story/Reels).',
       },
     ],
   },
@@ -848,8 +1144,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apa itu Unix Timestamp?',
-        a: 'Unix Timestamp adalah jumlah total detik yang telah berlalu sejak tanggal 1 Januari 1970 00:00:00 UTC (dikenal sebagai Unix Epoch).',
+        q: 'Apa itu Unix Timestamp (Epoch Time)?',
+        a: 'Jumlah detik yang telah berlalu sejak tanggal 1 Januari 1970 pukul 00:00:00 UTC (dikenal sebagai Unix Epoch).',
+      },
+      {
+        q: 'Apakah converter ini mendukung timestamp dalam satuan detik dan milidetik?',
+        a: 'Ya, alat otomatis mendeteksi apakah angka yang dimasukkan berupa detik (10 digit) atau milidetik (13 digit).',
+      },
+      {
+        q: 'Bagaimana cara konversi waktu UTC ke zona waktu lokal saya (WIB/WITA/WIT)?',
+        a: 'Alat otomatis menampilkan waktu dalam UTC sekaligus waktu lokal perangkat komputer Anda secara jelas.',
+      },
+      {
+        q: 'Apakah ada tombol untuk mendapatkan timestamp detik ini sekarang?',
+        a: 'Ya, ada tombol "Saat Ini" yang langsung menampilkan timestamp waktu nyata yang sedang berjalan.',
       },
     ],
   },
@@ -879,8 +1187,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah konverter data menggunakan kelipatan 1000 atau 1024?',
-        a: 'Secara default mengacu pada standar biner komputer (1 KB = 1024 Bytes).',
+        q: 'Kategori satuan apa saja yang dapat dikonversi di alat ini?',
+        a: 'Mendukung konversi satuan Panjang (meter, km, inch, foot, mil), Berat (kg, gram, pound, ounce), dan Suhu (Celsius, Fahrenheit, Kelvin).',
+      },
+      {
+        q: 'Bagaimana cara mengonversi suhu dari Celsius ke Fahrenheit?',
+        a: 'Rumusnya adalah (Celsius * 9/5) + 32. Kalkulator ini menghitungnya secara instan dan presisi.',
+      },
+      {
+        q: 'Apakah konversi satuan metrik ke imperial akurat?',
+        a: 'Menggunakan konstanta konversi resmi internasional (NIST) sehingga hasil sangat presisi hingga beberapa desimal.',
+      },
+      {
+        q: 'Bisakah saya membalikkan arah konversi dengan cepat?',
+        a: 'Ya, tersedia tombol tukar (Swap) untuk membalikkan satuan asal dan satuan tujuan secara instan.',
       },
     ],
   },
@@ -908,8 +1228,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah kalkulator ini memperhitungkan tahun kabisat (leap year)?',
-        a: 'Ya, perhitungan tanggal memanfaatkan objek kalender JavaScript terstandarisasi yang menangani tahun kabisat secara presisi.',
+        q: 'Untuk apa kalkulator selisih tanggal biasanya digunakan?',
+        a: 'Menghitung usia tepat (tahun, bulan, hari), menghitung durasi masa kerja, hitung mundur proyek, atau jeda waktu antar acara.',
+      },
+      {
+        q: 'Apakah perhitungan memperhitungkan tahun kabisat (Leap Year)?',
+        a: 'Ya, perhitungan kalender akurat secara astronomis dan memperhitungkan tahun kabisat (29 Februari).',
+      },
+      {
+        q: 'Bisakah saya melihat total selisih hanya dalam hari, minggu, atau bulan?',
+        a: 'Ya, alat menampilkan rincian gabungan (X tahun Y bulan Z hari) sekaligus total hari murni.',
+      },
+      {
+        q: 'Bisakah saya menghitung tanggal masa depan dengan menambah hari tertentu?',
+        a: 'Ya, Anda bisa menentukan tanggal mulai dan melihat tanggal berapa setelah ditambah durasi tertentu.',
       },
     ],
   },
@@ -943,8 +1275,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah generator ini aman untuk akun penting?',
-        a: 'Sangat aman. Pembuatan karakter acak menggunakan `crypto.getRandomValues()`, standar industri kriptografi di browser.',
+        q: 'Bagaimana cara generator ini memastikan kata sandi yang dibuat benar-benar acak?',
+        a: 'Menggunakan fungsi crypto.getRandomValues() bawaan browser yang menghasilkan entropi kriptografi tingkat tinggi, bukan fungsi acak biasa.',
+      },
+      {
+        q: 'Berapa panjang kata sandi yang disarankan untuk akun penting?',
+        a: 'Para pakar keamanan siber menyarankan panjang minimal 14 hingga 16 karakter dengan kombinasi huruf besar, kecil, angka, dan simbol.',
+      },
+      {
+        q: 'Apakah kata sandi yang baru saja saya buat disimpan di database website ini?',
+        a: 'Tidak pernah. Generator bekerja 100% di memori browser lokal dan langsung hilang saat tab ditutup.',
+      },
+      {
+        q: 'Mengapa sebaiknya saya menghindari karakter ambigu (seperti 0, O, l, 1)?',
+        a: 'Karakter ambigu mudah salah ketik saat dibaca di layar atau kertas. Alat ini menyediakan opsi untuk mengecualikannya.',
       },
     ],
   },
@@ -973,8 +1317,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah ada data pribadi seperti riwayat browsing yang dibaca?',
-        a: 'Tidak sama sekali. Hanya parameter lingkungan umum yang disediakan secara terbuka oleh browser untuk rendering web.',
+        q: 'Informasi apa saja yang dapat dideteksi oleh Device Inspector?',
+        a: 'Resolusi layar (viewport & screen), kedalaman warna, sistem operasi, nama peramban (browser), status koneksi online, dan orientasi layar.',
+      },
+      {
+        q: 'Apakah alat ini dapat mendeteksi apakah perangkat memiliki layar sentuh (Touchscreen)?',
+        a: 'Ya, alat memeriksa titik sentuh maksimum (maxTouchPoints) untuk mendeteksi kapabilitas layar sentuh.',
+      },
+      {
+        q: 'Mengapa resolusi jendela browser berbeda dengan resolusi layar fisik laptop?',
+        a: 'Karena jendela browser dikurangi area taskbar sistem operasi, address bar, dan rasio penskalaan DPI (Device Pixel Ratio).',
+      },
+      {
+        q: 'Apakah data spesifikasi perangkat saya dikirim ke pihak ketiga?',
+        a: 'Tidak. Seluruh informasi dibaca langsung dari objek JavaScript navigator dan window lokal tanpa pelacak.',
       },
     ],
   },
@@ -1004,8 +1360,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Berapa banyak host yang tersedia pada subnet /24?',
-        a: 'Subnet /24 memiliki total 256 alamat IP, dengan 254 host yang dapat digunakan (2 alamat dipesan untuk network dan broadcast).',
+        q: 'Apa itu notasi CIDR (Classless Inter-Domain Routing)?',
+        a: 'Notasi ringkas alamat IP yang diikuti tanda garis miring dan panjang prefix bit subnet mask (contoh: 192.168.1.0/24).',
+      },
+      {
+        q: 'Informasi apa saja yang dihasilkan oleh kalkulator subnet ini?',
+        a: 'Network Address, Broadcast Address, Subnet Mask desimal, rentang IP Host yang dapat digunakan, dan total jumlah host valid.',
+      },
+      {
+        q: 'Berapa jumlah host yang dapat digunakan pada subnet mask /24?',
+        a: 'Subnet /24 memiliki total 256 alamat IP, dengan 254 host valid (karena 1 untuk network address dan 1 untuk broadcast address).',
+      },
+      {
+        q: 'Apakah kalkulator ini mendukung subnetting kelas A, B, dan C privat?',
+        a: 'Ya, mendukung seluruh prefix CIDR dari /0 hingga /32 untuk alamat IPv4 publik maupun privat.',
       },
     ],
   },
@@ -1036,8 +1404,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Berapa panjang ideal untuk meta description SEO?',
-        a: 'Panjang ideal berkisar antara 120 hingga 160 karakter agar tidak terpotong di halaman hasil pencarian Google.',
+        q: 'Mengapa meta tag penting untuk visibilitas website di Google dan media sosial?',
+        a: 'Meta tag memberi tahu mesin pencari judul dan deskripsi yang harus ditampilkan pada hasil pencarian, serta thumbnail saat link dibagikan di medsos.',
+      },
+      {
+        q: 'Apa perbedaan meta tag standar SEO dan Open Graph (OG)?',
+        a: 'Meta tag standar dibaca oleh search engine seperti Google, sedangkan Open Graph dibaca oleh platform sosial seperti Facebook, WhatsApp, LinkedIn, dan Twitter.',
+      },
+      {
+        q: 'Berapa ukuran ideal gambar Open Graph (og:image)?',
+        a: 'Ukuran yang paling direkomendasikan adalah 1200 x 630 piksel dengan rasio aspek 1.91:1 agar tidak terpotong saat dibagikan.',
+      },
+      {
+        q: 'Bagaimana cara memasang kode meta tag yang sudah dihasilkan?',
+        a: 'Salin kode HTML yang dibuat dan tempelkan ke dalam bagian <head> ... </head> pada dokumen website Anda.',
       },
     ],
   },
@@ -1070,8 +1450,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah QRIS dinamis yang dihasilkan di sini dapat discan oleh aplikasi mobile banking?',
-        a: 'Ya. Selama string QRIS asli Anda valid, algoritma kami mengikuti standar resmi EMVCo Merchant-Presented Mode dan memperbarui checksum CRC16 sehingga dapat dipindai oleh BCA Mobile, Livin Mandiri, GoPay, OVO, DANA, ShopeePay, dan aplikasi bank lainnya.',
+        q: 'Apa perbedaan QRIS statis dan QRIS dinamis yang dihasilkan tool ini?',
+        a: 'QRIS statis mengharuskan pembeli mengetik nominal sendiri, sedangkan QRIS dinamis sudah mengunci nominal pembayaran otomatis di aplikasi perbankan.',
+      },
+      {
+        q: 'Apakah modifikasi QRIS dinamis ini resmi dan aman digunakan?',
+        a: 'Ya, format mengikuti spesifikasi resmi EMVCo Tag 54 dan Tag 63 (CRC-16), asalkan merchant name dan NMID tetap milik rekening resmi Anda.',
+      },
+      {
+        q: 'Mengapa aplikasi kasir atau toko online lebih menyukai QRIS dinamis?',
+        a: 'Meniadakan salah transfer, mencegah kurang bayar dari pelanggan, dan mempercepat rekonsiliasi kasir.',
+      },
+      {
+        q: 'Bagaimana cara menggunakan kode QRIS yang sudah dibuat?',
+        a: 'Tampilkan kode QR di layar kasir, kirim sebagai gambar via WhatsApp, atau sematkan ke file struk/invoice PDF tagihan Anda.',
       },
     ],
   },
@@ -1104,8 +1496,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah link yang diperpendek akan kedaluwarsa?',
-        a: 'Tidak. Tautan yang diperpendek akan aktif secara permanen dan dapat langsung diarahkan ke halaman tujuan Anda.',
+        q: 'Mengapa link pendek lebih disukai daripada URL panjang?',
+        a: 'Link pendek lebih rapi saat dibagikan di media sosial, bio profil, brosur cetak, dan pesan SMS.',
+      },
+      {
+        q: 'Apakah link pendek yang dihasilkan memiliki masa aktif terbatas?',
+        a: 'Link pendek publik berlaku secara permanen selama domain penyedia pemendek tautan tetap aktif.',
+      },
+      {
+        q: 'Apakah tautan saya akan diarahkan langsung ke halaman tujuan tanpa halaman iklan perantara?',
+        a: 'Ya, tautan langsung mengarahkan pengunjung via redirect 302/301 tanpa jeda iklan yang mengganggu.',
+      },
+      {
+        q: 'Bisakah saya memendekkan tautan WhatsApp dengan pesan otomatis?',
+        a: 'Tentu saja, masukkan link https://wa.me/... lengkap dengan parameter teksnya, sistem akan memendekkannya dengan rapi.',
       },
     ],
   },
@@ -1137,12 +1541,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah barcode ini dapat dipindai oleh mesin scanner fisik barcode?',
-        a: 'Ya, seluruh output barcode mengikuti standar internasional dan dapat dipindai oleh scanner laser, kamera smartphone, maupun aplikasi kasir POS.',
+        q: 'Format barcode apa saja yang dapat dihasilkan?',
+        a: 'Mendukung Code 128 (alfanumerik), EAN-13 & EAN-8 (produk retail), UPC-A (standar AS), Code 39, ITF-14, dan Pharmacode.',
       },
       {
-        q: 'Berapa digit angka yang dibutuhkan untuk barcode EAN-13?',
-        a: 'Format EAN-13 membutuhkan 12 atau 13 digit angka standar retail internasional.',
+        q: 'Format barcode mana yang paling cocok untuk inventaris barang gudang?',
+        a: 'Code 128 adalah pilihan paling fleksibel karena mendukung kombinasi huruf kapital, huruf kecil, dan angka.',
+      },
+      {
+        q: 'Mengapa format EAN-13 mewajibkan tepat 12 atau 13 digit angka?',
+        a: 'EAN-13 adalah standar retail global di mana digit ke-13 merupakan angka checksum verifikasi resmi.',
+      },
+      {
+        q: 'Format unduhan apa yang tersedia untuk mencetak barcode?',
+        a: 'Anda dapat mengunduh gambar PNG berkualitas tajam atau SVG vektor agar hasil cetak tidak buram saat di-print pada label stiker.',
       },
     ],
   },
@@ -1175,8 +1587,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah ada batasan jumlah invoice yang bisa dibuat?',
-        a: 'Tidak ada batasan. Anda dapat membuat invoice sebanyak mungkin secara gratis tanpa perlu membuat akun atau mendaftar.',
+        q: 'Apakah data invoice dan detail keuangan bisnis saya diunggah ke server?',
+        a: 'Tidak sama sekali. Seluruh proses pembuatan invoice diproses 100% lokal di memori browser Anda demi privasi finansial.',
+      },
+      {
+        q: 'Format ekspor apa saja yang didukung untuk menyimpan invoice?',
+        a: 'Anda dapat mengunduh invoice dalam format dokumen PDF profesional atau file gambar JPG beresolusi tinggi (1240px).',
+      },
+      {
+        q: 'Bisakah saya menambahkan komponen pajak (PPN) dan potongan diskon?',
+        a: 'Ya, Anda dapat menentukan persentase pajak dan nominal potongan diskon yang otomatis dikalkulasi ke total akhir.',
+      },
+      {
+        q: 'Mata uang apa saja yang didukung dalam invoice?',
+        a: 'Mendukung Rupiah (Rp), Dolar ($), Euro (€), Poundsterling (£), dan berbagai simbol mata uang global lainnya.',
       },
     ],
   },
@@ -1207,8 +1631,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apa perbedaan antara Margin Laba dan Markup?',
-        a: 'Markup adalah persentase kenaikan harga dari modal beli (HPP), sedangkan Margin adalah persentase keuntungan yang didapat dari harga jual akhir.',
+        q: 'Apakah kalkulator ini mendukung perhitungan diskon bertingkat (misal: Diskon 50% + 20%)?',
+        a: 'Ya, alat dapat menghitung diskon ganda bertingkat secara akurat sesuai standar ritel modern.',
+      },
+      {
+        q: 'Bagaimana cara menghitung harga sebelum diskon jika saya hanya tahu harga akhirnya?',
+        a: 'Gunakan mode perhitungan balik (Reverse Discount) untuk mencari harga asli dari harga yang sudah terpotong.',
+      },
+      {
+        q: 'Apa perbedaan Margin dan Markup pada perhitungan harga jual?',
+        a: 'Markup adalah persentase keuntungan di atas harga modal, sedangkan Margin adalah persentase keuntungan dari total harga jual.',
+      },
+      {
+        q: 'Bisakah saya menghitung jumlah hemat yang didapatkan pembeli?',
+        a: 'Ya, kalkulator langsung menampilkan nominal uang yang dihemat pembeli secara terpisah dari total harga bayar.',
       },
     ],
   },
@@ -1239,8 +1675,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah dokumen penting saya aman diunggah ke sini?',
-        a: 'Sangat aman! Pemrosesan PDF berlangsung 100% di dalam RAM browser lokal Anda menggunakan library pdf-lib. File Anda tidak pernah dikirimkan ke server kami.',
+        q: 'Berapa banyak file PDF yang bisa digabungkan sekaligus?',
+        a: 'Anda dapat menggabungkan puluhan file PDF sekaligus sesuai kapasitas RAM dan peramban komputer Anda.',
+      },
+      {
+        q: 'Apakah dokumen rahasia saya aman saat digabung di sini?',
+        a: 'Sangat aman. File PDF diproses 100% di memori browser Anda menggunakan WebAssembly lokal tanpa upload ke server.',
+      },
+      {
+        q: 'Bisakah saya memisahkan (split) halaman tertentu dari satu file PDF?',
+        a: 'Ya, tersedia mode Split untuk mengekstrak rentang halaman tertentu (misalnya halaman 1-5 atau halaman ganjil).',
+      },
+      {
+        q: 'Apakah urutan halaman dokumen bisa diatur sebelum digabungkan?',
+        a: 'Ya, Anda dapat menaikkan, menurunkan, atau menghapus urutan file sebelum menekan tombol gabungkan.',
       },
     ],
   },
@@ -1271,8 +1719,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Mengapa format WebP lebih disarankan untuk website?',
-        a: 'Format WebP memberikan kualitas visual yang setara dengan JPG/PNG namun dengan ukuran file rata-rata 30% hingga 80% lebih kecil.',
+        q: 'Apa keuntungan utama mengubah gambar JPG atau PNG ke format WebP?',
+        a: 'Format WebP menghasilkan ukuran file 25% hingga 35% lebih kecil dengan kualitas visual yang tetap jernih dan tajam.',
+      },
+      {
+        q: 'Apakah browser modern sudah mendukung format WebP secara universal?',
+        a: 'Ya, lebih dari 97% peramban global (Chrome, Safari, Firefox, Edge, Opera) sudah mendukung WebP sepenuhnya.',
+      },
+      {
+        q: 'Bisakah saya mengonversi banyak gambar sekaligus (Batch Convert)?',
+        a: 'Ya, Anda dapat mengunggah banyak file gambar sekaligus dan mengunduhnya secara bersamaan.',
+      },
+      {
+        q: 'Apakah kanal transparansi pada file PNG tetap dipertahankan saat diubah ke WebP?',
+        a: 'Ya, format WebP mendukung kanal transparansi penuh (alpha channel) sama seperti PNG.',
       },
     ],
   },
@@ -1304,8 +1764,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah efek Glassmorphism didukung di semua peramban?',
-        a: 'Ya, kode yang dihasilkan menyertakan properti standar backdrop-filter serta prefix -webkit-backdrop-filter untuk kompatibilitas penuh di Safari dan iOS.',
+        q: 'Jenis gradient apa saja yang dapat dibuat dengan generator ini?',
+        a: 'Mendukung Linear Gradient (garis lurus dengan sudut derajat kustom) dan Radial Gradient (lingkaran memusat).',
+      },
+      {
+        q: 'Apakah ada preset efek Glassmorphism modern?',
+        a: 'Ya, tersedia preset efek kaca buram (glassmorphism) lengkap dengan konfigurasi backdrop-filter: blur().',
+      },
+      {
+        q: 'Bisakah saya menambahkan lebih dari dua titik warna (color stops)?',
+        a: 'Ya, Anda bebas menambah, menggeser posisi persentase, dan menghapus titik warna sesuai kreasi desain.',
+      },
+      {
+        q: 'Bagaimana cara menyalin kode gradient ke proyek Tailwind CSS?',
+        a: 'Anda dapat menyalin kode CSS murni (background: linear-gradient(...)) atau utility class Tailwind yang siap pakai.',
       },
     ],
   },
@@ -1335,8 +1807,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Apakah bisa membuka file CSV hasil konversi di Microsoft Excel?',
-        a: 'Tentu saja. File CSV diformat dengan standar pembatas koma internasional yang langsung dapat dibuka oleh Microsoft Excel, LibreOffice, atau Google Sheets.',
+        q: 'Apakah alat ini mendukung konversi dua arah (JSON ke CSV dan CSV ke JSON)?',
+        a: 'Ya, Anda dapat mengonversi data JSON array menjadi file tabel CSV, atau sebaliknya dari CSV ke JSON terformat.',
+      },
+      {
+        q: 'Bagaimana alat ini menangani data bertingkat (nested objects)?',
+        a: 'Objek bertingkat diratakan (flattened) menggunakan notasi titik pada header kolom untuk menjaga keterbacaan data tabel.',
+      },
+      {
+        q: 'Bisakah hasil konversi langsung diunduh sebagai file .csv?',
+        a: 'Ya, Anda dapat menyalin teks hasil konversi ke clipboard atau mengunduhnya langsung sebagai file .csv atau .json.',
+      },
+      {
+        q: 'Apakah data bisnis sensitif yang saya masukkan aman dari kebocoran?',
+        a: '100% aman karena parsing dan pembentukan tabel dikerjakan sepenuhnya di browser tanpa request ke server.',
       },
     ],
   },
@@ -1366,8 +1850,20 @@ export const TOOLS_LIST: ToolItem[] = [
     ],
     faqs: [
       {
-        q: 'Format cron apa yang digunakan oleh alat ini?',
-        a: 'Alat ini menggunakan standar universal 5-field cron (menit, jam, tanggal, bulan, hari dalam minggu) yang didukung oleh Linux crontab, AWS EventBridge, dan GitHub Actions.',
+        q: 'Standar cron apa saja yang didukung oleh pembuat jadwal ini?',
+        a: 'Menghasilkan format 5 kolom standar Linux crontab (Menit, Jam, Hari, Bulan, Hari dalam Minggu) yang kompatibel secara universal.',
+      },
+      {
+        q: 'Apakah ekspresi cron diterjemahkan ke dalam bahasa manusia yang mudah dipahami?',
+        a: 'Ya, setiap perubahan ekspresi langsung dijelaskan dalam kalimat bahasa Indonesia dan Inggris secara real-time.',
+      },
+      {
+        q: 'Bisakah jadwal yang dibuat digunakan pada GitHub Actions atau AWS EventBridge?',
+        a: 'Ya, sintaks 5-field ini kompatibel dengan GitHub Actions, AWS EventBridge, GCP Cloud Scheduler, dan Kubernetes CronJob.',
+      },
+      {
+        q: 'Apakah ada preset jadwal populer seperti tengah malam atau mingguan?',
+        a: 'Ya, tersedia preset sekali klik seperti "Setiap 15 Menit", "Setiap Jam", "Tengah Malam Setiap Hari", dan "Setiap Minggu".',
       },
     ],
   },

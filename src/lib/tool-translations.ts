@@ -22,8 +22,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'How many lines can this tool process?',
-        a: 'It can process tens of thousands of lines in milliseconds because it executes purely inside your browser JavaScript engine.',
+        q: 'How many lines can this tool sort and clean at once?',
+        a: 'Tens of thousands of lines can be sorted in milliseconds using high-performance local array processing.',
+      },
+      {
+        q: 'How does duplicate line removal work?',
+        a: 'Click "Remove Duplicates" to filter unique lines, with options for case-sensitive or case-insensitive matching.',
+      },
+      {
+        q: 'Can I sort lines by character length?',
+        a: 'Yes, you can sort alphabetically (A-Z / Z-A) or by string length from shortest to longest.',
+      },
+      {
+        q: 'Can blank or whitespace-only lines be removed automatically?',
+        a: 'Yes, one click eliminates all empty rows and trims excessive trailing whitespace.',
       },
     ],
   },
@@ -42,8 +54,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is my text safe and private?',
-        a: 'Yes, your text never leaves your browser memory. No server communication is involved.',
+        q: 'Is my text saved on any remote server?',
+        a: 'No. All calculations happen entirely within your local browser memory using client-side JavaScript.',
+      },
+      {
+        q: 'How is the estimated reading time calculated?',
+        a: 'It is calculated using the average human silent reading speed of 200 to 250 words per minute (WPM).',
+      },
+      {
+        q: 'Does this counter differentiate characters with and without spaces?',
+        a: 'Yes, distinct metrics are reported for total characters including and excluding whitespace.',
+      },
+      {
+        q: 'Is there any character or word length limit?',
+        a: 'No limits. You can paste and inspect thousands of paragraphs instantly with zero lag.',
       },
     ],
   },
@@ -61,8 +85,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it support special accented characters?',
-        a: 'Yes, standard Unicode UTF-8 accents and multilingual letters are fully supported.',
+        q: 'What is the difference between camelCase and PascalCase?',
+        a: 'camelCase starts with a lowercase letter (e.g., firstName), whereas PascalCase capitalizes every word (e.g., FirstName).',
+      },
+      {
+        q: 'When should I use kebab-case versus snake_case?',
+        a: 'kebab-case is standard for web URLs and CSS class names, while snake_case is widely favored in Python and database schema naming.',
+      },
+      {
+        q: 'Will converting cases destroy my paragraph line breaks?',
+        a: 'No, original line breaks and structural whitespace are safely preserved.',
+      },
+      {
+        q: 'Can I transform bulk text with thousands of lines at once?',
+        a: 'Absolutely, in-browser processing handles large blocks of text in a few milliseconds.',
       },
     ],
   },
@@ -80,8 +116,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does this strip emojis and symbols?',
-        a: 'Yes, punctuation, emojis, and non-URL characters are sanitized automatically.',
+        q: 'Why are clean URL slugs important for search engine optimization?',
+        a: 'Readable slugs containing target keywords help search engine crawlers and users understand the page subject instantly.',
+      },
+      {
+        q: 'How does this generator handle special symbols and accents?',
+        a: 'Accents are normalized, punctuation and special symbols are stripped, and whitespace is replaced by hyphens.',
+      },
+      {
+        q: 'Does the slug generator convert uppercase to lowercase?',
+        a: 'Yes, all text is automatically lowercased following RFC web standards.',
+      },
+      {
+        q: 'Can I use custom separators like underscores instead of hyphens?',
+        a: 'Yes, although hyphens (-) are officially recommended by Google Search guidelines.',
       },
     ],
   },
@@ -99,8 +147,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can I include HTML paragraph tags directly?',
-        a: 'Yes, enable the HTML format toggle to wrap output in <p> tags for quick web mockup use.',
+        q: 'Where does Lorem Ipsum text originate from?',
+        a: 'It comes from classical Latin literature written by Cicero in 45 BC ("De Finibus Bonorum et Malorum").',
+      },
+      {
+        q: 'Why do designers and developers rely on placeholder text?',
+        a: 'It prevents viewers from getting distracted by real copy, keeping focus on layout hierarchy and typography.',
+      },
+      {
+        q: 'Can I copy the generated text wrapped in HTML <p> tags?',
+        a: 'Yes, you can toggle between plain text and formatted HTML markup for direct paste into code.',
+      },
+      {
+        q: 'How many paragraphs can I generate at once?',
+        a: 'You can generate up to dozens of paragraphs or thousands of words tailored to your mockup requirements.',
       },
     ],
   },
@@ -118,8 +178,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is there a limit on text length?',
-        a: 'It handles large articles and code files smoothly within browser memory limits.',
+        q: 'What are the key benefits of this visual text diff checker?',
+        a: 'It highlights additions (in green) and deletions (in red) side by side for instant revision tracking.',
+      },
+      {
+        q: 'Does it compare line-by-line or word-by-word?',
+        a: 'It supports granular comparison down to word and character levels for pinpoint accuracy.',
+      },
+      {
+        q: 'Is my confidential text or code kept private?',
+        a: '100% safe. The diff algorithm runs strictly inside your local browser memory with zero network uploads.',
+      },
+      {
+        q: 'Can I use this to inspect source code revisions?',
+        a: 'Yes, it is ideal for comparing changes in HTML, CSS, JavaScript, JSON configurations, or article drafts.',
       },
     ],
   },
@@ -137,8 +209,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it support tables and task lists?',
-        a: 'Yes, full GitHub Flavored Markdown syntax including tables and checkboxes is supported.',
+        q: 'Does this editor support GitHub Flavored Markdown (GFM)?',
+        a: 'Yes, tables, task checklists, strikethrough, and fenced code blocks with language tags are fully supported.',
+      },
+      {
+        q: 'Can I export or copy the compiled HTML output?',
+        a: 'Yes, you can copy the raw Markdown source or the rendered HTML markup with one click.',
+      },
+      {
+        q: 'Does the preview update in real-time as I type?',
+        a: 'Yes, rendering happens instantaneously with zero debounce lag or manual refresh needed.',
+      },
+      {
+        q: 'Is my Markdown content saved if I close the browser tab?',
+        a: 'Content is held in volatile browser memory. We recommend copying or saving your notes before closing.',
       },
     ],
   },
@@ -156,8 +240,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can I use Regular Expressions?',
-        a: 'Yes, check the RegEx toggle to use full JavaScript regular expression patterns.',
+        q: 'Does this Find & Replace tool support Regular Expressions (RegEx)?',
+        a: 'Yes, toggle the RegEx switch to match advanced patterns like emails, phone numbers, or code tags.',
+      },
+      {
+        q: 'Is matching case-sensitive?',
+        a: 'You can toggle case sensitivity on or off depending on your editing precision needs.',
+      },
+      {
+        q: 'Can I preview the number of matches found before replacing?',
+        a: 'Yes, real-time match counters display exactly how many occurrences exist in your document.',
+      },
+      {
+        q: 'Is my text data uploaded to a server during batch replacement?',
+        a: 'Not at all. Replacements execute purely in your local browser memory.',
       },
     ],
   },
@@ -175,8 +271,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is it safe to format sensitive API responses?',
-        a: 'Absolutely. HakaTools runs 100% client-side; zero data is transmitted over the internet.',
+        q: 'What happens if my JSON payload contains syntax errors?',
+        a: 'The real-time validator highlights the exact line and character position of the syntax violation.',
+      },
+      {
+        q: 'Can I minify JSON into a single compact string?',
+        a: 'Yes, click Minify to strip unnecessary whitespace and shrink payloads for network efficiency.',
+      },
+      {
+        q: 'Can I toggle indentation width between 2 and 4 spaces?',
+        a: 'Yes, choose 2 spaces or 4 spaces to match your engineering team\'s style guide.',
+      },
+      {
+        q: 'Is it safe to format JSON containing API tokens or sensitive customer records?',
+        a: '100% secure. Parsing runs locally via native browser engines with zero cloud telemetry.',
       },
     ],
   },
@@ -194,8 +302,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it support UTF-8 non-ASCII characters?',
-        a: 'Yes, emojis and international characters are properly handled using modern Web APIs.',
+        q: 'What is Base64 encoding and when is it required?',
+        a: 'Base64 converts binary or textual data into safe ASCII characters for reliable HTTP header and email transmissions.',
+      },
+      {
+        q: 'Is Base64 a form of cryptographic encryption?',
+        a: 'No. Base64 is an open encoding scheme for data transport compatibility, not a secret cipher or password protection.',
+      },
+      {
+        q: 'Does this tool support UTF-8 characters like emojis and non-Latin alphabets?',
+        a: 'Yes, modern UTF-8 buffer handling ensures special symbols, accents, and emojis encode accurately.',
+      },
+      {
+        q: 'Can I encode small images or files into Base64 Data URIs?',
+        a: 'Yes, upload small files to generate valid Data URI strings ready for embedding in HTML or CSS.',
       },
     ],
   },
@@ -213,8 +333,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'When should I URL encode query parameters?',
-        a: 'Whenever your parameters contain spaces, ampersands, or question marks that could break query parsing.',
+        q: 'When is URL Percent-Encoding required?',
+        a: 'Whenever query parameters contain spaces, ampersands (&), hashes (#), or non-ASCII characters that break browser address parsing.',
+      },
+      {
+        q: 'What is the difference between encodeURI and encodeURIComponent?',
+        a: 'encodeURI preserves structural symbols like slashes and colons, while encodeURIComponent escapes all punctuation delimiters.',
+      },
+      {
+        q: 'Is it safe to decode lengthy URLs with deep query strings?',
+        a: 'Yes, decoding handles deeply nested query strings instantly without any truncation.',
+      },
+      {
+        q: 'Why do spaces encode as %20 or +?',
+        a: '%20 is the canonical RFC 3986 standard for URL paths, while + is historical form data encoding convention.',
       },
     ],
   },
@@ -232,8 +364,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is my secret key needed to decode?',
-        a: 'No. Base64URL claims can be decoded without the signature secret key, entirely in your browser.',
+        q: 'Does this JWT decoder transmit my access token to any cloud server?',
+        a: 'No. Decoding executes 100% client-side by unpacking the Base64Url string in your browser.',
+      },
+      {
+        q: 'Can I inspect the token expiration timestamp in readable human time?',
+        a: 'Yes, Unix epoch timestamps in exp and iat claims are converted to your local timezone automatically.',
+      },
+      {
+        q: 'Can this tool verify cryptographic token signatures?',
+        a: 'This is an inspection decoder. Cryptographic verification requires your private server signing secret.',
+      },
+      {
+        q: 'What are the three distinct sections of a JSON Web Token?',
+        a: 'A JWT consists of a Header (algorithm), a Payload (user claims), and a Signature, separated by dots.',
       },
     ],
   },
@@ -251,8 +395,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Are these UUIDs cryptographically secure?',
-        a: 'Yes, generated using the native crypto.getRandomValues Web API.',
+        q: 'What is a Version 4 (v4) UUID?',
+        a: 'A UUID v4 is a 128-bit universally unique identifier generated using cryptographically secure pseudorandom numbers.',
+      },
+      {
+        q: 'How likely is a UUID v4 collision in production systems?',
+        a: 'The mathematical probability of collision is practically zero, making it universally reliable for distributed database keys.',
+      },
+      {
+        q: 'Can I generate batch UUIDs simultaneously?',
+        a: 'Yes, generate up to 100 unique UUIDs at once with or without standard hyphens and uppercase toggles.',
+      },
+      {
+        q: 'Does this generator use a cryptographically strong entropy source?',
+        a: 'Yes, it leverages the browser\'s native crypto.getRandomValues() API for maximum cryptographic randomness.',
       },
     ],
   },
@@ -270,8 +426,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can this hash passwords safely?',
-        a: 'Hashes are calculated client-side for checksums and verification. For production auth, use salted Argon2/bcrypt.',
+        q: 'Which cryptographic hash algorithms are supported?',
+        a: 'It supports MD5, SHA-1, SHA-256, and SHA-512 hashes in real-time.',
+      },
+      {
+        q: 'Can a generated hash string be decrypted back into plain text?',
+        a: 'No. Cryptographic hash functions are strictly one-way mathematical operations that cannot be inverted.',
+      },
+      {
+        q: 'Why is SHA-256 preferred over MD5 for security verifications?',
+        a: 'MD5 is cryptographically broken due to collision vulnerabilities, while SHA-256 provides modern collision resistance.',
+      },
+      {
+        q: 'Is plain text uploaded to any server during hashing?',
+        a: 'No. All hash computations run on your CPU using browser-native Web Cryptography implementations.',
       },
     ],
   },
@@ -289,8 +457,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is the generated CSS compatible with all browsers?',
-        a: 'Yes, uses the standard W3C box-shadow CSS3 property supported across all modern browsers.',
+        q: 'What properties can be adjusted on this shadow generator?',
+        a: 'Horizontal offset (X), vertical offset (Y), blur radius, spread radius, shadow color/opacity, and inset mode.',
+      },
+      {
+        q: 'Can I stack multiple shadow layers for a realistic effect?',
+        a: 'Yes, stacking subtle layered shadows produces modern, high-end soft elevation aesthetics.',
+      },
+      {
+        q: 'Is the generated CSS code universally compatible with all browsers?',
+        a: 'Yes, standard CSS box-shadow syntax works natively across all modern desktop and mobile browsers.',
+      },
+      {
+        q: 'How do I apply the generated code into my styling sheet?',
+        a: 'Click "Copy CSS" and paste the rule directly into your stylesheet, inline styles, or Tailwind config.',
       },
     ],
   },
@@ -308,8 +488,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Why should I encode HTML entities?',
-        a: 'To safely display user content on web pages without triggering browser script execution.',
+        q: 'What is an HTML entity and why is it essential for web pages?',
+        a: 'HTML entities represent reserved characters like < (&lt;) and > (&gt;) so browsers don\'t parse them as code tags.',
+      },
+      {
+        q: 'Does escaping HTML entities protect against Cross-Site Scripting (XSS)?',
+        a: 'Yes, escaping <, >, ", \', & is a fundamental defense against reflective and stored XSS vulnerabilities.',
+      },
+      {
+        q: 'Can I decode existing entities back into readable plain characters?',
+        a: 'Yes, switch seamlessly between Encode mode and Decode mode with a single click.',
+      },
+      {
+        q: 'Are named entities (&copy;) and numeric entities (&#169;) supported?',
+        a: 'Yes, both named and numeric standard HTML5 entities are recognized accurately.',
       },
     ],
   },
@@ -327,8 +519,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it calculate WCAG readability contrast?',
-        a: 'Yes, contrast against black and white backgrounds is computed in real time.',
+        q: 'Which color models are supported for cross-conversion?',
+        a: 'It supports real-time two-way conversion between HEX, RGB, and HSL color models.',
+      },
+      {
+        q: 'Does this converter handle opacity and alpha transparency channels?',
+        a: 'Yes, adjust alpha sliders to produce accurate RGBA, HSLA, or 8-digit HEX color codes.',
+      },
+      {
+        q: 'Can I choose colors using an interactive visual picker?',
+        a: 'Yes, utilize the integrated system color picker or input direct numeric codes into any field.',
+      },
+      {
+        q: 'Does it display text contrast recommendations?',
+        a: 'The preview box automatically renders black and white text over your selected color to verify readability.',
       },
     ],
   },
@@ -346,8 +550,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Will this QR code ever expire?',
-        a: 'No, static QR codes contain data directly in the pattern and never expire.',
+        q: 'Do static QR codes generated by this tool ever expire?',
+        a: 'No. Static QR codes encode destination data directly into the matrix pattern and work permanently without expiration.',
+      },
+      {
+        q: 'Which download formats are available for the QR code?',
+        a: 'You can export crisp high-resolution PNG images for screens or scalable vector SVG files for billboard printing.',
+      },
+      {
+        q: 'What does Error Correction Level accomplish?',
+        a: 'It embeds redundant parity data allowing QR codes to be read even if up to 30% of the surface is damaged or obscured.',
+      },
+      {
+        q: 'Can I create QR codes for Wi-Fi access or plain text?',
+        a: 'Yes, it supports web links, phone numbers, WhatsApp links, email templates, and Wi-Fi credentials.',
       },
     ],
   },
@@ -366,8 +582,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is there a limit on how many images I can merge?',
-        a: 'No artificial limits. Because processing runs in your device memory, you can merge dozens of photos quickly.',
+        q: 'Which image file formats are accepted for PDF conversion?',
+        a: 'JPG, JPEG, PNG, and WebP raster images are all supported natively.',
+      },
+      {
+        q: 'Is there a cap on the number of photos I can combine?',
+        a: 'You can merge dozens of images into a single structured PDF bounded only by your browser\'s RAM.',
+      },
+      {
+        q: 'Are sensitive documents like passports or IDs safe from leaks?',
+        a: 'Absolutely. Processing runs 100% client-side with zero cloud transmission or storage.',
+      },
+      {
+        q: 'Can I choose page orientation between Portrait and Landscape?',
+        a: 'Yes, toggle Portrait, Landscape, or automatic orientation matching each photo\'s aspect ratio.',
       },
     ],
   },
@@ -385,8 +613,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Are my confidential documents uploaded to a cloud server?',
-        a: 'No. The DOCX XML structure is parsed locally using mammoth.js in your browser memory.',
+        q: 'Which Word file extensions are supported for conversion?',
+        a: 'Modern Microsoft Word files with .docx format are supported.',
+      },
+      {
+        q: 'Do I need Microsoft Office or Word installed on my system?',
+        a: 'No. Processing runs entirely via local web parser libraries without third-party software dependencies.',
+      },
+      {
+        q: 'Why do complex custom fonts or table margins occasionally shift?',
+        a: 'Documents are converted via standard web rendering. Clean standard typography yields optimal layout fidelity.',
+      },
+      {
+        q: 'Is my private Word document uploaded to external cloud servers?',
+        a: 'No. All parsing and PDF rendering happen strictly inside your browser environment.',
       },
     ],
   },
@@ -404,8 +644,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does compression happen on a remote server?',
-        a: 'No, compression is executed using the HTML5 Canvas API in your browser.',
+        q: 'How does this compressor reduce file size without losing quality?',
+        a: 'It utilizes browser-native Canvas compression matrices, removing redundant color data while retaining visual sharpness.',
+      },
+      {
+        q: 'What percentage of size reduction can I expect?',
+        a: 'Typically between 50% and 85% compression efficiency depending on selected quality levels.',
+      },
+      {
+        q: 'Are the original pixel dimensions (width & height) preserved?',
+        a: 'Yes, original pixel dimensions remain identical unless you explicitly choose to resize them.',
+      },
+      {
+        q: 'Will my original file be overwritten upon download?',
+        a: 'No, compressed images download as distinct new files, leaving your source assets untouched.',
       },
     ],
   },
@@ -423,8 +675,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can I export transparent PNGs?',
-        a: 'Yes, leave the background transparent to preserve alpha channels.',
+        q: 'Why should I convert vector SVG files into raster PNGs?',
+        a: 'PNGs provide universal compatibility for PowerPoint decks, Word docs, email signatures, and platforms without SVG support.',
+      },
+      {
+        q: 'Can I render high-DPI output to avoid pixelation on large prints?',
+        a: 'Yes, choose scale multipliers (1x, 2x, 4x) to export ultra-sharp high-resolution raster images.',
+      },
+      {
+        q: 'Is transparent background transparency preserved in the output PNG?',
+        a: 'Yes, full alpha channel transparency from the vector source is strictly preserved.',
+      },
+      {
+        q: 'Does this vector rasterization require an active internet connection?',
+        a: 'No, rendering is performed natively on your GPU/CPU via browser graphics APIs with instant offline support.',
       },
     ],
   },
@@ -442,8 +706,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can I use these placeholders for client wireframes?',
-        a: 'Yes, they are 100% free and open for personal and commercial projects.',
+        q: 'What are placeholder dummy images typically used for?',
+        a: 'For UI prototypes, mobile wireframes, and responsive layout templates before production photography is finalized.',
+      },
+      {
+        q: 'Can I customize dimensions, label text, and background palettes?',
+        a: 'Yes, customize dimensions (e.g., 300x250, 1200x630), custom text labels, background colors, and typography.',
+      },
+      {
+        q: 'Which download and export formats are supported?',
+        a: 'Download standard raster PNG files or copy Base64 Data URIs directly into your HTML/CSS code.',
+      },
+      {
+        q: 'Are standard advertising and social media aspect ratios included?',
+        a: 'Yes, popular presets like Leaderboard (728x90), Medium Rectangle (300x250), and OpenGraph banners (1200x630) are preconfigured.',
       },
     ],
   },
@@ -461,8 +737,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can this calculate shopping retail discounts?',
-        a: 'Yes, use the Discount calculator mode to find exact savings and final prices.',
+        q: 'Which percentage calculation formulas are included?',
+        a: 'Percentage of a total, percentage change (increase/decrease), and reverse percentage calculations.',
+      },
+      {
+        q: 'What is the standard formula for percentage increase?',
+        a: 'Formula: ((Final Value - Initial Value) / Initial Value) * 100%.',
+      },
+      {
+        q: 'Does the calculator accept floating-point decimal numbers?',
+        a: 'Yes, high-precision decimal numbers and fractional percentages are supported seamlessly.',
+      },
+      {
+        q: 'How do I copy my percentage calculation results?',
+        a: 'Results update in real-time as you type, and single-click copy buttons let you grab answers instantly.',
       },
     ],
   },
@@ -480,8 +768,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'What is standard YouTube and widescreen video ratio?',
-        a: '16:9 is the universal widescreen standard (e.g. 1920x1080 or 1280x720).',
+        q: 'What does Aspect Ratio represent in digital screens and media?',
+        a: 'It is the proportional relationship between the width and height of an image or display canvas (e.g., 16:9, 4:3, 1:1).',
+      },
+      {
+        q: 'When should I pick 16:9 versus 9:16 aspect ratios?',
+        a: '16:9 is standard for widescreen monitors and YouTube, while 9:16 is optimized for vertical TikTok, Reels, and Shorts videos.',
+      },
+      {
+        q: 'How do I calculate proportional height when resizing images?',
+        a: 'Enter the target width; the calculator computes the exact proportional height preventing image distortion.',
+      },
+      {
+        q: 'Are industry-standard screen presets available?',
+        a: 'Yes, standard presets including 16:9 (HD/4K), 4:3 (Traditional), 1:1 (Square), 21:9 (Cinematic Ultrawide), and 9:16 (Stories) are included.',
       },
     ],
   },
@@ -499,8 +799,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it support 10-digit (seconds) and 13-digit (milliseconds) timestamps?',
-        a: 'Yes, the converter auto-detects seconds vs milliseconds.',
+        q: 'What is a Unix Epoch Timestamp?',
+        a: 'It represents the total count of elapsed seconds since January 1, 1970 at 00:00:00 UTC, the universal timestamp benchmark.',
+      },
+      {
+        q: 'Does this tool support both seconds and milliseconds?',
+        a: 'Yes, it automatically parses whether your input is 10 digits (seconds) or 13 digits (milliseconds).',
+      },
+      {
+        q: 'How does it convert UTC timestamps to local device timezones?',
+        a: 'It calculates and displays both the global UTC time and your localized system time simultaneously.',
+      },
+      {
+        q: 'Can I grab the current live Unix timestamp with one click?',
+        a: 'Yes, a dedicated "Current Time" button generates live updating epoch timestamps instantly.',
       },
     ],
   },
@@ -518,8 +830,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Are digital data conversions based on 1024 or 1000?',
-        a: 'Uses standard binary factors (1 KB = 1024 Bytes).',
+        q: 'Which measurement categories are supported?',
+        a: 'Length (meters, km, inches, feet, miles), Mass/Weight (kg, grams, pounds, ounces), and Temperature (Celsius, Fahrenheit, Kelvin).',
+      },
+      {
+        q: 'What is the standard formula to convert Celsius to Fahrenheit?',
+        a: 'Formula: (Celsius * 9/5) + 32. The converter calculates this instantly with decimal accuracy.',
+      },
+      {
+        q: 'Are metric-to-imperial conversion ratios scientifically accurate?',
+        a: 'Yes, calculations rely on official NIST international conversion constants for exact precision.',
+      },
+      {
+        q: 'Can I swap input and output units with a single shortcut?',
+        a: 'Yes, click the Swap button to reverse conversion directions instantly.',
       },
     ],
   },
@@ -537,8 +861,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Does it account for leap years?',
-        a: 'Yes, full calendar leap years are computed accurately.',
+        q: 'What are common practical uses for date difference calculators?',
+        a: 'Calculating precise age (years, months, days), employment tenure, project deadlines, or countdown intervals.',
+      },
+      {
+        q: 'Does the calculation account for leap years and month lengths?',
+        a: 'Yes, calendar calculations strictly account for leap years (February 29) and variable month lengths.',
+      },
+      {
+        q: 'Can I view total duration purely in days or weeks?',
+        a: 'Yes, it provides both a decomposed summary (X years, Y months, Z days) and total cumulative days.',
+      },
+      {
+        q: 'Can I project a future date by adding a specific number of days?',
+        a: 'Yes, enter an origin date and add or subtract day offsets to find the exact target calendar date.',
       },
     ],
   },
@@ -556,8 +892,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Are generated passwords ever logged?',
-        a: 'Never. Passwords are generated strictly in memory using window.crypto.getRandomValues.',
+        q: 'How does this generator guarantee true cryptographic randomness?',
+        a: 'It utilizes crypto.getRandomValues() from the browser Web Cryptography API rather than weak Math.random().',
+      },
+      {
+        q: 'What is the recommended minimum password length for secure accounts?',
+        a: 'Cybersecurity authorities recommend at least 14 to 16 characters mixing uppercase, lowercase, numbers, and symbols.',
+      },
+      {
+        q: 'Are generated passwords saved, cached, or transmitted to any database?',
+        a: 'Never. Passwords exist purely in transient browser memory and vanish as soon as the tab is closed.',
+      },
+      {
+        q: 'Why should I exclude ambiguous characters like 0, O, l, and 1?',
+        a: 'Ambiguous characters are easily misread on mobile screens or paper notes. A dedicated toggle removes them safely.',
       },
     ],
   },
@@ -575,8 +923,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can this help debug responsive design issues?',
-        a: 'Yes, it displays exact CSS viewport pixels vs physical device pixels.',
+        q: 'What hardware and software properties are detected?',
+        a: 'Screen resolution (viewport and native), device pixel ratio, color depth, OS family, browser agent, network status, and orientation.',
+      },
+      {
+        q: 'Can this tool detect whether my laptop or monitor has touchscreen capabilities?',
+        a: 'Yes, it queries navigator.maxTouchPoints to verify hardware touchscreen and stylus support.',
+      },
+      {
+        q: 'Why does the browser viewport resolution differ from physical monitor specs?',
+        a: 'Viewport dimensions account for browser toolbars, OS taskbars, and high-DPI scaling multipliers.',
+      },
+      {
+        q: 'Is my hardware telemetry transmitted to any analytics network?',
+        a: 'No. All hardware data is queried directly from local client-side window and navigator DOM APIs.',
       },
     ],
   },
@@ -594,8 +954,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'What is a /24 subnet capacity?',
-        a: 'A /24 subnet has 256 total addresses, with 254 usable host addresses.',
+        q: 'What does CIDR notation represent in computer networking?',
+        a: 'It denotes an IP address accompanied by a slash and the subnet prefix bit length (e.g., 192.168.1.0/24).',
+      },
+      {
+        q: 'What network parameters does this calculator compute?',
+        a: 'Network address, broadcast address, dotted-decimal subnet mask, usable host range, and total allocatable hosts.',
+      },
+      {
+        q: 'How many usable hosts exist in a standard /24 subnet?',
+        a: 'A /24 subnet contains 256 addresses with 254 usable host IPs (allocating 1 for network ID and 1 for broadcast).',
+      },
+      {
+        q: 'Does it support full Class A, B, and C private IPv4 ranges?',
+        a: 'Yes, it supports the entire CIDR range from /0 through /32 across all IPv4 allocations.',
       },
     ],
   },
@@ -613,8 +985,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Will these tags help my Google search ranking?',
-        a: 'Yes, meta descriptions and Open Graph tags improve search snippet presentation and click-through rates.',
+        q: 'Why are meta tags crucial for SEO and social media previews?',
+        a: 'They specify title snippets, search descriptions for Google, and rich image preview cards when shared on social networks.',
+      },
+      {
+        q: 'What is the difference between standard SEO tags and Open Graph (OG)?',
+        a: 'Standard meta tags serve search engine crawlers, while Open Graph tags define card previews for WhatsApp, Facebook, LinkedIn, and Twitter.',
+      },
+      {
+        q: 'What is the recommended pixel resolution for Open Graph images (og:image)?',
+        a: 'The industry standard is 1200 x 630 pixels (1.91:1 aspect ratio) for crisp display across all social feeds.',
+      },
+      {
+        q: 'Where should I paste the generated snippet in my website source?',
+        a: 'Copy the generated HTML tags and paste them directly into the <head> block of your HTML or layout component.',
       },
     ],
   },
@@ -632,8 +1016,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is this QRIS code valid for BCA, GoPay, OVO, and Dana?',
-        a: 'Yes, standard EMVCo Merchant-Presented QRIS is compatible with all Indonesian banks and e-wallets.',
+        q: 'What is the difference between static QRIS and this dynamic QRIS generator?',
+        a: 'Static QRIS requires customers to manually type the transfer amount, while dynamic QRIS locks the exact amount automatically.',
+      },
+      {
+        q: 'Is modifying payload tags compliant with payment standards?',
+        a: 'Yes, it strictly adheres to the official EMVCo Tag 54 specification and recalculates Tag 63 CRC-16 checksums faithfully.',
+      },
+      {
+        q: 'Why do online stores and cashier points prefer dynamic QRIS?',
+        a: 'It eliminates payment typos, underpayments, and speeds up daily transaction reconciliation.',
+      },
+      {
+        q: 'How can I deliver the generated QRIS to my customers?',
+        a: 'Display the code at checkout counters, share it as a high-res image via messaging apps, or embed it on invoices.',
       },
     ],
   },
@@ -651,8 +1047,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Are shortened links permanent?',
-        a: 'Yes, shortened links are hosted on high-availability global shortener infrastructure.',
+        q: 'Why are shortened links preferable to lengthy URLs?',
+        a: 'Short links look clean in social media bios, print collateral, SMS campaigns, and messaging chats.',
+      },
+      {
+        q: 'Do shortened links created here have an expiration date?',
+        a: 'No, shortened URLs remain active indefinitely as long as public domain shortener backbones operate.',
+      },
+      {
+        q: 'Does the shortened link redirect directly without landing ads?',
+        a: 'Yes, redirection uses direct 301/302 redirects sending users straight to your destination without interstitial ads.',
+      },
+      {
+        q: 'Can I shorten WhatsApp click-to-chat links containing prefilled messages?',
+        a: 'Yes, paste any full https://wa.me/... URL with encoded parameters to generate a clean short link.',
       },
     ],
   },
@@ -672,8 +1080,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can physical barcode scanners read these barcodes?',
-        a: 'Yes, all generated barcodes strictly conform to official ISO/IEC symbology standards and can be scanned by laser, CCD, and smartphone camera scanners.',
+        q: 'Which barcode formats are supported by this generator?',
+        a: 'Code 128 (alphanumeric), EAN-13 & EAN-8 (retail goods), UPC-A (US standard), Code 39, ITF-14, and Pharmacode.',
+      },
+      {
+        q: 'Which barcode symbology is best for warehouse inventory?',
+        a: 'Code 128 is widely favored for enterprise inventory because it encodes letters, numbers, and symbols compactly.',
+      },
+      {
+        q: 'Why does EAN-13 strictly require 12 or 13 digits?',
+        a: 'EAN-13 is an international retail standard where the 13th digit is a mathematically calculated check digit.',
+      },
+      {
+        q: 'What download formats are provided for barcode printing?',
+        a: 'You can export crisp PNG bitmaps or resolution-independent SVG vector files for high-DPI label printers.',
       },
     ],
   },
@@ -694,8 +1114,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is there any limit to how many invoices I can create?',
-        a: 'No, you can create unlimited invoices completely free with no registration required.',
+        q: 'Is my financial or customer invoicing data stored on external servers?',
+        a: 'No. All invoice creation and calculations run purely inside your browser memory for total business confidentiality.',
+      },
+      {
+        q: 'Which export formats are available for completed invoices?',
+        a: 'You can export print-ready PDF documents or sharp high-resolution JPG images (1240px width).',
+      },
+      {
+        q: 'Can I configure tax rates and discount subtotals?',
+        a: 'Yes, enter tax percentages and discount values to have grand totals computed automatically.',
+      },
+      {
+        q: 'Which global currency symbols can be selected?',
+        a: 'It supports Indonesian Rupiah (Rp), US Dollar ($), Euro (€), British Pound (£), and other major global currencies.',
       },
     ],
   },
@@ -714,8 +1146,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'What is the difference between Margin and Markup?',
-        a: 'Markup is the percentage added on top of your cost price, whereas Margin is the percentage of profit earned from the final selling price.',
+        q: 'Does this calculator support tiered multi-stage discounts (e.g., 50% + 20%)?',
+        a: 'Yes, it computes compound tiered retail discounts accurately without manual multi-step calculations.',
+      },
+      {
+        q: 'Can I calculate original prices from a discounted tag (Reverse Discount)?',
+        a: 'Yes, input the final discounted price and discount percentage to find the original pre-sale figure.',
+      },
+      {
+        q: 'What is the fundamental difference between Margin and Markup?',
+        a: 'Markup is profit percentage added over cost, while Margin is profit percentage relative to total selling price.',
+      },
+      {
+        q: 'Does it display the exact monetary savings amount?',
+        a: 'Yes, the tool calculates both the final payable price and the exact cash amount saved.',
       },
     ],
   },
@@ -734,8 +1178,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is my private document safe?',
-        a: 'Yes, your files never leave your device. All processing happens entirely inside your browser memory using WebAssembly.',
+        q: 'How many PDF files can be merged into a single document?',
+        a: 'You can combine dozens of PDFs simultaneously bounded only by your local browser memory limits.',
+      },
+      {
+        q: 'Are private financial or legal PDF files kept confidential?',
+        a: '100% private. File merging executes purely on your CPU via local WebAssembly without uploading files anywhere.',
+      },
+      {
+        q: 'Can I split or extract specific pages from a master PDF?',
+        a: 'Yes, the Split feature lets you extract custom page ranges (e.g., pages 1-5 or individual pages) cleanly.',
+      },
+      {
+        q: 'Can I reorder PDF files before initiating the merge process?',
+        a: 'Yes, arrange, reorder, or remove files in your queue easily before compiling the final document.',
       },
     ],
   },
@@ -754,8 +1210,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Why should I convert to WebP?',
-        a: 'WebP provides superior lossless and lossy compression for web images, saving bandwidth while maintaining crisp visual quality.',
+        q: 'What are the primary benefits of converting JPG and PNG images to WebP?',
+        a: 'WebP delivers 25% to 35% smaller file sizes while preserving crisp visual clarity for faster web page loads.',
+      },
+      {
+        q: 'Do modern web browsers natively support the WebP image format?',
+        a: 'Yes, over 97% of modern browsers worldwide (Chrome, Safari, Edge, Firefox, mobile browsers) fully support WebP.',
+      },
+      {
+        q: 'Can I batch convert multiple images at the same time?',
+        a: 'Yes, upload multiple images together and batch convert them instantly with one click.',
+      },
+      {
+        q: 'Is alpha transparency preserved when converting transparent PNGs to WebP?',
+        a: 'Yes, WebP includes lossless alpha channel support, keeping transparent backgrounds intact.',
       },
     ],
   },
@@ -775,8 +1243,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Is Glassmorphism supported on all browsers?',
-        a: 'Yes, the generated CSS includes both backdrop-filter and -webkit-backdrop-filter for universal support across Chrome, Safari, and Firefox.',
+        q: 'Which CSS gradient types can be generated?',
+        a: 'It supports Linear Gradients (with custom degree angles) and Radial Gradients (circular spreading).',
+      },
+      {
+        q: 'Does it include modern Glassmorphism presets?',
+        a: 'Yes, preset blurred glass effects with CSS backdrop-filter: blur() configurations are built-in.',
+      },
+      {
+        q: 'Can I add multiple color stops to create complex palettes?',
+        a: 'Yes, add, slide, and remove color stops freely to design rich multi-tone gradients.',
+      },
+      {
+        q: 'How do I apply the generated gradient into my Tailwind CSS project?',
+        a: 'Copy standard CSS rules or grab preformatted inline styles and Tailwind utility classes directly.',
       },
     ],
   },
@@ -794,8 +1274,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Can I open the generated CSV in Microsoft Excel?',
-        a: 'Yes, the CSV output follows standard comma-separated formatting with UTF-8 encoding compatible with Excel, Google Sheets, and LibreOffice.',
+        q: 'Does this tool support two-way conversion between JSON and CSV?',
+        a: 'Yes, seamlessly convert JSON arrays into CSV spreadsheets or parse raw CSV back into formatted JSON.',
+      },
+      {
+        q: 'How does the converter handle nested JSON objects?',
+        a: 'Nested fields are intelligently flattened using dot notation in headers to preserve table column clarity.',
+      },
+      {
+        q: 'Can I export the output directly as a downloadable .csv file?',
+        a: 'Yes, copy the output to your clipboard or download it directly as an Excel-compatible .csv file.',
+      },
+      {
+        q: 'Is confidential corporate tabular data safe from leaks?',
+        a: '100% secure. Parsing and table rendering run in browser memory without sending data to external APIs.',
       },
     ],
   },
@@ -813,8 +1305,20 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
     ],
     faqs: [
       {
-        q: 'Which cron standards are supported?',
-        a: 'This tool generates universal 5-field cron syntax compatible with Linux crontab, AWS EventBridge, GCP Cloud Scheduler, and Kubernetes CronJobs.',
+        q: 'Which cron standards are supported by this builder?',
+        a: 'It produces standard universal 5-field Linux crontab syntax (Minute, Hour, Day, Month, Day of Week).',
+      },
+      {
+        q: 'Does it translate complex cron syntax into human-readable text?',
+        a: 'Yes, real-time natural language explanations in both English and Indonesian describe the exact schedule.',
+      },
+      {
+        q: 'Can the generated expressions be deployed in GitHub Actions or AWS EventBridge?',
+        a: 'Yes, standard 5-field cron syntax is compatible with GitHub Actions, AWS, GCP, and Kubernetes CronJobs.',
+      },
+      {
+        q: 'Are common recurring presets included for rapid scheduling?',
+        a: 'Yes, one-click presets like "Every 15 Minutes", "Hourly", "Midnight Daily", and "Weekly Rotation" are preconfigured.',
       },
     ],
   },
