@@ -97,8 +97,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    // Replace with your actual Google Search Console verification code
-    google: 'REPLACE_WITH_GOOGLE_SITE_VERIFICATION',
+    google: 'cK5mlejEd6abQo11cIDGCBFzFUKBTdFiPgz8Mkuf69o',
   },
   icons: {
     icon: [
