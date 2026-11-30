@@ -144,6 +144,12 @@ export default function RootLayout({
   return (
     <html lang="id" className={fontSans.variable} suppressHydrationWarning>
       <head>
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3599368269397782"
+          crossOrigin="anonymous"
+        />
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
@@ -162,14 +168,6 @@ export default function RootLayout({
             <BackToTop />
           </ToastProvider>
         </LanguageProvider>
-
-        {/* Google AdSense Auto Ads */}
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3599368269397782"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );
