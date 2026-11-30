@@ -116,4 +116,12 @@
   <url><loc>https://hakatools.net/tools/json-to-csv</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
   <url><loc>https://hakatools.net/tools/cron-builder</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
 
+  <!-- Educational Blog & Guides (SEO & AdSense Authority) -->
+  <url><loc>https://hakatools.net/blog</loc><lastmod>2026-11-30</lastmod><changefreq>daily</changefreq><priority>0.90</priority></url>
+  <url><loc>https://hakatools.net/blog/panduan-menggabungkan-mengecilkan-pdf-aman</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://hakatools.net/blog/cara-membuat-qris-dinamis-nominal-otomatis</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://hakatools.net/blog/kenapa-gambar-webp-lebih-cepat-dibanding-jpg-png</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://hakatools.net/blog/memahami-format-dan-sintaks-cron-job</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://hakatools.net/blog/alasan-jangan-pakai-satu-password-sama</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
 </urlset>

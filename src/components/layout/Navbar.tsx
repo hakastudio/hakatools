@@ -18,6 +18,7 @@ import {
   Command,
   Sparkles,
   Globe,
+  BookOpen,
 } from 'lucide-react';
 import { TOOLS_LIST, CATEGORIES } from '@/lib/tools-data';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
@@ -161,6 +162,14 @@ export function Navbar() {
               }`}
             >
               {t('nav.tools')}
+            </Link>
+            <Link
+              href="/blog"
+              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
+                pathname.startsWith('/blog') ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
+              }`}
+            >
+              {t('nav.blog')}
             </Link>
             <Link
               href="/about"
@@ -322,6 +331,14 @@ export function Navbar() {
               >
                 <FolderKanban className="w-4 h-4 text-orange-500 shrink-0" />
                 <span>{t('nav.tools')}</span>
+              </Link>
+              <Link
+                href="/blog"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors font-medium text-orange-600 dark:text-orange-400"
+              >
+                <BookOpen className="w-4 h-4 text-orange-500 shrink-0" />
+                <span>{t('nav.blog')}</span>
               </Link>
               <Link
                 href="/about"

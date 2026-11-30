@@ -163,10 +163,10 @@ export default function RootLayout({
           </ToastProvider>
         </LanguageProvider>
 
-        {/* Google AdSense Auto Ads — Replace pub-XXXXXXXXXXXXXXXXX with your Publisher ID */}
+        {/* Google AdSense Auto Ads */}
         <Script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXXX"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3599368269397782"
           crossOrigin="anonymous"
           strategy="lazyOnload"
         />

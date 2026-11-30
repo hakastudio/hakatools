@@ -14,6 +14,7 @@ const translations: Record<Language, Record<string, string>> = {
   id: {
     // Navbar
     'nav.tools': 'Semua Tools',
+    'nav.blog': 'Blog',
     'nav.faq': 'FAQ',
     'nav.privacy': 'Privasi',
     'nav.contact': 'Kontak',
@@ -110,6 +111,7 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.terms_link': 'Syarat & Ketentuan',
     'footer.cookies_link': 'Kebijakan Cookie',
     'footer.disclaimer_link': 'Penafian (Disclaimer)',
+    'footer.blog_link': 'Blog & Panduan',
     'footer.contact_link': 'Pusat Kontak',
     'footer.rights': 'Hak Cipta Dilindungi.',
 
@@ -194,6 +196,7 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navbar
     'nav.tools': 'All Tools',
+    'nav.blog': 'Blog',
     'nav.faq': 'FAQ',
     'nav.privacy': 'Privacy',
     'nav.contact': 'Contact',
@@ -290,6 +293,7 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.terms_link': 'Terms of Service',
     'footer.cookies_link': 'Cookie Policy',
     'footer.disclaimer_link': 'Disclaimer',
+    'footer.blog_link': 'Blog & Guides',
     'footer.contact_link': 'Contact Us',
     'footer.rights': 'All rights reserved.',
 

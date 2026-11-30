@@ -130,6 +130,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors font-medium text-orange-600 dark:text-orange-400">
+                  {t('footer.blog_link')}
+                </Link>
+              </li>
+              <li>
                 <Link href="/faq" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
                   {t('nav.faq')}
                 </Link>
@@ -157,6 +162,10 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link href="/about" className="hover:underline">
               {t('nav.about')}
+            </Link>
+            <span>•</span>
+            <Link href="/blog" className="hover:underline font-medium text-orange-600 dark:text-orange-400">
+              {t('nav.blog')}
             </Link>
             <span>•</span>
             <Link href="/privacy" className="hover:underline">
