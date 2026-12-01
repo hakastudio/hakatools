@@ -9,14 +9,13 @@ import { useToast } from '@/components/ui/Toast';
 type BarcodeFormat = 'CODE128' | 'EAN13' | 'EAN8' | 'UPC' | 'CODE39' | 'ITF14' | 'pharmacode';
 
 const PRESETS = [
-  { label: 'Produk Retail (EAN-13)', format: 'EAN13' as BarcodeFormat, value: '8991234567891' },
-  { label: 'Inventaris / Logistik (Code 128)', format: 'CODE128' as BarcodeFormat, value: 'HAKA-INV-2026' },
-  { label: 'Kode Buku / Toko (Code 39)', format: 'CODE39' as BarcodeFormat, value: 'BOOK8829' },
-  { label: 'EAN-8 Ringkas', format: 'EAN8' as BarcodeFormat, value: '96385074' },
+  { label: 'Retail Product (EAN-13)', format: 'EAN13' as BarcodeFormat, value: '8991234567891' },
+  { label: 'Inventory / Logistics (Code 128)', format: 'CODE128' as BarcodeFormat, value: 'HAKA-INV-2026' },
+  { label: 'Book / Store Code (Code 39)', format: 'CODE39' as BarcodeFormat, value: 'BOOK8829' },
+  { label: 'Compact EAN-8', format: 'EAN8' as BarcodeFormat, value: '96385074' },
 ];
 
 export function BarcodeGenerator() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [value, setValue] = useState('HAKA-2026-X8');
@@ -49,11 +48,7 @@ export function BarcodeGenerator() {
         margin: 12,
         valid: (valid) => {
           if (!valid) {
-            setError(
-              lang === 'en'
-                ? `Invalid data for ${format}. Please check required digits/format.`
-                : `Data tidak valid untuk format ${format}. Periksa jumlah angka atau format yang sesuai.`
-            );
+            setError(`Invalid data for ${format}. Please check required digits/format.`);
           }
         },
       });
@@ -61,7 +56,7 @@ export function BarcodeGenerator() {
       const msg = err instanceof Error ? err.message : String(err);
       setError(msg);
     }
-  }, [value, format, lineColor, background, width, height, displayValue, fontSize, lang]);
+  }, [value, format, lineColor, background, width, height, displayValue, fontSize]);
 
   const handleDownloadSvg = () => {
     if (!svgRef.current) return;
@@ -73,7 +68,7 @@ export function BarcodeGenerator() {
     link.download = `barcode-${format.toLowerCase()}-${Date.now()}.svg`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast(lang === 'en' ? 'Barcode SVG downloaded!' : 'Barcode SVG berhasil diunduh!');
+    showToast('Barcode SVG downloaded!');
   };
 
   const handleDownloadPng = () => {
@@ -104,7 +99,7 @@ export function BarcodeGenerator() {
       link.download = `barcode-${format.toLowerCase()}-${Date.now()}.png`;
       link.click();
       URLObject.revokeObjectURL(blobURL);
-      showToast(lang === 'en' ? 'High-resolution PNG downloaded!' : 'Gambar Barcode PNG resolusi tinggi berhasil diunduh!');
+      showToast('High-resolution PNG downloaded!');
     };
     img.src = blobURL;
   };
@@ -114,7 +109,7 @@ export function BarcodeGenerator() {
     const svgData = new XMLSerializer().serializeToString(svgRef.current);
     await navigator.clipboard.writeText(svgData);
     setCopied(true);
-    showToast(lang === 'en' ? 'Barcode SVG XML copied!' : 'Kode SVG Barcode disalin ke clipboard!');
+    showToast('Barcode SVG XML copied!');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -142,30 +137,30 @@ export function BarcodeGenerator() {
           <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
             <div>
               <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                {lang === 'en' ? 'Barcode Value / Text' : 'Teks atau Nilai Barcode'}
+                Barcode Value / Text
               </label>
               <input
                 type="text"
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
-                placeholder="Contoh: HAKA-2026-X8"
+                placeholder="e.g. HAKA-2026-X8"
                 className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
               />
               <p className="text-[11px] text-zinc-400 mt-1">
                 {format === 'EAN13'
-                  ? 'Format EAN-13 memerlukan 12 atau 13 digit angka standar retail.'
+                  ? 'EAN-13 requires 12 or 13 numeric digits for retail standards.'
                   : format === 'EAN8'
-                  ? 'Format EAN-8 memerlukan 7 atau 8 digit angka.'
+                  ? 'EAN-8 requires 7 or 8 numeric digits.'
                   : format === 'UPC'
-                  ? 'Format UPC-A memerlukan 11 atau 12 digit angka.'
-                  : 'Code 128 mendukung angka, huruf alfabet besar/kecil, dan simbol.'}
+                  ? 'UPC-A requires 11 or 12 numeric digits.'
+                  : 'Code 128 supports numbers, upper/lowercase letters, and symbols.'}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  {lang === 'en' ? 'Barcode Symbology' : 'Standar Format'}
+                  Barcode Symbology
                 </label>
                 <select
                   value={format}
@@ -173,18 +168,18 @@ export function BarcodeGenerator() {
                   className="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-500"
                 >
                   <option value="CODE128">Code 128 (Universal)</option>
-                  <option value="EAN13">EAN-13 (Produk Supermarket)</option>
-                  <option value="EAN8">EAN-8 (Kemasan Kecil)</option>
-                  <option value="UPC">UPC-A (Standar USA/Global)</option>
-                  <option value="CODE39">Code 39 (Gudang & Industri)</option>
-                  <option value="ITF14">ITF-14 (Kardus Pengiriman)</option>
-                  <option value="pharmacode">Pharmacode (Farmasi)</option>
+                  <option value="EAN13">EAN-13 (Retail Products)</option>
+                  <option value="EAN8">EAN-8 (Small Packaging)</option>
+                  <option value="UPC">UPC-A (US/Global Standard)</option>
+                  <option value="CODE39">Code 39 (Warehouse &amp; Industrial)</option>
+                  <option value="ITF14">ITF-14 (Shipping Cartons)</option>
+                  <option value="pharmacode">Pharmacode (Pharmaceutical)</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  {lang === 'en' ? 'Bar Height' : 'Tinggi Barcode (px)'}
+                  Bar Height
                 </label>
                 <input
                   type="range"
@@ -201,7 +196,7 @@ export function BarcodeGenerator() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50">
                 <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                  {lang === 'en' ? 'Bar Width' : 'Ketebalan Garis'}
+                  Bar Width
                 </span>
                 <div className="flex items-center gap-1.5">
                   {[1, 2, 3, 4].map((w) => (
@@ -223,7 +218,7 @@ export function BarcodeGenerator() {
 
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50">
                 <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                  {lang === 'en' ? 'Show Human Text' : 'Teks Nilai Bawah'}
+                  Show Human Text
                 </span>
                 <input
                   type="checkbox"
@@ -243,7 +238,7 @@ export function BarcodeGenerator() {
                   className="w-8 h-8 rounded border-0 cursor-pointer bg-transparent"
                 />
                 <div className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
-                  {lang === 'en' ? 'Bar Color' : 'Warna Barcode'}
+                  Bar Color
                 </div>
               </div>
               <div className="flex items-center gap-2 p-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/50">
@@ -254,7 +249,7 @@ export function BarcodeGenerator() {
                   className="w-8 h-8 rounded border-0 cursor-pointer bg-transparent"
                 />
                 <div className="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
-                  {lang === 'en' ? 'Background' : 'Latar Belakang'}
+                  Background
                 </div>
               </div>
             </div>
@@ -302,7 +297,7 @@ export function BarcodeGenerator() {
                 className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
                 <Download className="w-4 h-4" />
-                {lang === 'en' ? 'Download High-Res PNG' : 'Unduh Gambar PNG'}
+                Download High-Res PNG
               </button>
 
               <div className="grid grid-cols-2 gap-2">
@@ -322,7 +317,7 @@ export function BarcodeGenerator() {
                   className="py-2 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? (lang === 'en' ? 'Copied' : 'Tersalin') : (lang === 'en' ? 'Copy SVG' : 'Salin SVG')}
+                  {copied ? 'Copied' : 'Copy SVG'}
                 </button>
               </div>
             </div>

@@ -12,14 +12,11 @@ import {
   Trash2,
   Clock,
   Sparkles,
-  ArrowRight,
   ShieldCheck,
-  Globe,
   Tag,
   Zap,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
-import { useLanguage } from '@/lib/i18n';
 
 interface ShortenedItem {
   id: string;
@@ -30,7 +27,6 @@ interface ShortenedItem {
 }
 
 export function UrlShortener() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [longUrl, setLongUrl] = useState('');
@@ -65,7 +61,7 @@ export function UrlShortener() {
         originalUrl: original,
         shortUrl: shortened,
         service: service,
-        createdAt: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'id-ID', {
+        createdAt: new Date().toLocaleDateString('en-US', {
           day: 'numeric',
           month: 'short',
           hour: '2-digit',
@@ -84,7 +80,7 @@ export function UrlShortener() {
     e.preventDefault();
     let url = longUrl.trim();
     if (!url) {
-      showToast(lang === 'en' ? 'Please enter a valid URL' : 'Harap masukkan tautan URL yang valid', 'error');
+      showToast('Please enter a valid URL', 'error');
       return;
     }
 
@@ -95,7 +91,7 @@ export function UrlShortener() {
     try {
       new URL(url);
     } catch {
-      showToast(lang === 'en' ? 'Invalid URL format' : 'Format URL tidak valid', 'error');
+      showToast('Invalid URL format', 'error');
       return;
     }
 
@@ -108,7 +104,7 @@ export function UrlShortener() {
       const brandedUrl = `${origin}/r?to=${encodeURIComponent(url)}`;
       setShortUrl(brandedUrl);
       saveToHistory(url, brandedUrl, 'HakaTools Branded');
-      showToast(lang === 'en' ? 'Branded short link generated!' : 'Tautan HakaTools berhasil dibuat!', 'success');
+      showToast('Branded short link generated!', 'success');
       setIsLoading(false);
       return;
     }
@@ -121,7 +117,7 @@ export function UrlShortener() {
         if (text && text.startsWith('http')) {
           setShortUrl(text);
           saveToHistory(url, text, 'clck.ru (Direct)');
-          showToast(lang === 'en' ? 'Direct short link created! (Instant redirect)' : 'Tautan singkat langsung berhasil dibuat! (Pengalihan instan)', 'success');
+          showToast('Direct short link created! (Instant redirect)', 'success');
           setIsLoading(false);
           return;
         }
@@ -135,7 +131,7 @@ export function UrlShortener() {
     const fallbackLink = `${origin}/r?to=${encodeURIComponent(url)}`;
     setShortUrl(fallbackLink);
     saveToHistory(url, fallbackLink, 'HakaTools Direct');
-    showToast(lang === 'en' ? 'Direct redirect link generated!' : 'Tautan pengalihan instan berhasil dibuat!', 'success');
+    showToast('Direct redirect link generated!', 'success');
     setIsLoading(false);
   };
 
@@ -164,7 +160,7 @@ export function UrlShortener() {
     if (!target) return;
     navigator.clipboard.writeText(target);
     setCopied(true);
-    showToast(lang === 'en' ? 'Link copied to clipboard!' : 'Tautan berhasil disalin!', 'success');
+    showToast('Link copied to clipboard!', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -174,7 +170,7 @@ export function UrlShortener() {
     link.download = `QR-${shortUrl.replace(/https?:\/\//, '').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
     link.href = canvasRef.current.toDataURL('image/png');
     link.click();
-    showToast(lang === 'en' ? 'QR Code downloaded!' : 'QR Code berhasil diunduh!', 'success');
+    showToast('QR Code downloaded!', 'success');
   };
 
   const clearHistory = () => {
@@ -184,7 +180,7 @@ export function UrlShortener() {
     } catch {
       // ignore
     }
-    showToast(lang === 'en' ? 'History cleared' : 'Riwayat tautan dibersihkan', 'info');
+    showToast('History cleared', 'info');
   };
 
   return (
@@ -193,7 +189,7 @@ export function UrlShortener() {
       <form onSubmit={handleShorten} className="p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-2xs space-y-5">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2">
-            {lang === 'en' ? 'Enter Long Destination URL' : 'Masukkan Tautan URL Asli (Panjang)'}
+            Enter Long Destination URL
           </label>
           <div className="relative">
             <Link2 className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -228,15 +224,13 @@ export function UrlShortener() {
             </div>
             <div>
               <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                <span>{lang === 'en' ? 'Direct Short Link (Instant)' : 'Tautan Pendek Langsung (Instan)'}</span>
+                <span>Direct Short Link (Instant)</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400 font-semibold">
                   100% Direct
                 </span>
               </div>
               <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                {lang === 'en'
-                  ? 'Ultra-short link (~15 chars). Directly opens destination URL without any intermediate warning page.'
-                  : 'Tautan super ringkas (~15 karakter). Langsung membuka web tujuan seketika tanpa halaman perantara.'}
+                Ultra-short link (~15 chars). Directly opens destination URL without any intermediate warning page.
               </div>
             </div>
           </button>
@@ -259,10 +253,10 @@ export function UrlShortener() {
             </div>
             <div>
               <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                {lang === 'en' ? 'HakaTools Branded Link' : 'Tautan Resmi HakaTools.net'}
+                HakaTools Branded Link
               </div>
               <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                {lang === 'en' ? 'Uses hakatools.net/r?to=... with verified safe redirect.' : 'Menggunakan domain hakatools.net/r dengan pengalihan otomatis.'}
+                Uses hakatools.net/r?to=... with verified safe redirect.
               </div>
             </div>
           </button>
@@ -273,20 +267,20 @@ export function UrlShortener() {
           {shortType === 'global' ? (
             <div className="flex items-center gap-2">
               <span className="text-xs text-zinc-500 font-medium whitespace-nowrap">
-                {lang === 'en' ? 'Custom Alias (Optional):' : 'Kustom Alias (Opsional):'}
+                Custom Alias (Optional):
               </span>
               <input
                 type="text"
                 value={alias}
                 onChange={(e) => setAlias(e.target.value.replace(/[^a-zA-Z0-9-_]/g, ''))}
-                placeholder="nama-tautan"
+                placeholder="custom-alias"
                 className="px-3 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-500 font-mono w-36"
               />
             </div>
           ) : (
             <div className="text-xs text-zinc-400 flex items-center gap-1.5">
               <Tag className="w-3.5 h-3.5 text-orange-500" />
-              <span>{lang === 'en' ? 'Direct branded redirect on your domain' : 'Pengalihan langsung di domain hakatools.net'}</span>
+              <span>Direct branded redirect on your domain</span>
             </div>
           )}
 
@@ -296,11 +290,11 @@ export function UrlShortener() {
             className="py-3 px-6 rounded-xl bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer min-h-[44px]"
           >
             {isLoading ? (
-              <span>{lang === 'en' ? 'Shortening...' : 'Memperpendek...'}</span>
+              <span>Shortening...</span>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                <span>{lang === 'en' ? 'Shorten URL Now' : 'Perpendek Tautan Sekarang'}</span>
+                <span>Shorten URL Now</span>
               </>
             )}
           </button>
@@ -314,10 +308,10 @@ export function UrlShortener() {
             <div className="space-y-1 max-w-full overflow-hidden">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
-                  {lang === 'en' ? 'Short Link Ready' : 'Tautan Singkat Anda'}
+                  Short Link Ready
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-                  ✓ {lang === 'en' ? 'Direct Redirect (No Warning)' : 'Langsung Buka Web Tujuan'}
+                  ✓ Direct Redirect (No Warning)
                 </span>
               </div>
               <div className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-white break-all font-mono">
@@ -332,7 +326,7 @@ export function UrlShortener() {
                 className="py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? (lang === 'en' ? 'Copied!' : 'Tersalin!') : (lang === 'en' ? 'Copy Link' : 'Salin Tautan')}</span>
+                <span>{copied ? 'Copied!' : 'Copy Link'}</span>
               </button>
 
               <a
@@ -341,7 +335,7 @@ export function UrlShortener() {
                 rel="noopener noreferrer"
                 className="py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-750 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
               >
-                <span>{lang === 'en' ? 'Test Link' : 'Buka Tautan'}</span>
+                <span>Test Link</span>
                 <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
               </a>
             </div>
@@ -356,12 +350,10 @@ export function UrlShortener() {
               <div className="space-y-1">
                 <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5 justify-center sm:justify-start">
                   <QrCode className="w-4 h-4 text-orange-500" />
-                  <span>{lang === 'en' ? 'Downloadable QR Code' : 'Kode QR Siap Pakai'}</span>
+                  <span>Downloadable QR Code</span>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-xs leading-relaxed">
-                  {lang === 'en'
-                    ? 'Anyone who scans this QR code will be redirected to your destination link directly.'
-                    : 'Siapa pun yang memindai QR code ini akan langsung diarahkan ke tautan tujuan Anda.'}
+                  Anyone who scans this QR code will be redirected to your destination link directly.
                 </p>
                 <div className="pt-1">
                   <button
@@ -370,7 +362,7 @@ export function UrlShortener() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-orange-500" />
-                    <span>{lang === 'en' ? 'Download QR (.PNG)' : 'Unduh QR (.PNG)'}</span>
+                    <span>Download QR (.PNG)</span>
                   </button>
                 </div>
               </div>
@@ -378,7 +370,7 @@ export function UrlShortener() {
 
             <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 bg-white/60 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/80 dark:border-zinc-800">
               <ShieldCheck className="w-4 h-4 text-teal-500 shrink-0" />
-              <span>{lang === 'en' ? 'Zero pop-up ads, permanent & direct' : 'Bebas iklan pop-up, permanen & pengalihan langsung'}</span>
+              <span>Zero pop-up ads, permanent &amp; direct</span>
             </div>
           </div>
         </div>
@@ -391,7 +383,7 @@ export function UrlShortener() {
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-orange-500" />
               <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                {lang === 'en' ? 'Recent Shortened Links' : 'Riwayat Tautan Terakhir'}
+                Recent Shortened Links
               </h3>
             </div>
             <button
@@ -400,7 +392,7 @@ export function UrlShortener() {
               className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-rose-500 transition-colors cursor-pointer"
             >
               <Trash2 className="w-3 h-3" />
-              <span>{lang === 'en' ? 'Clear history' : 'Bersihkan riwayat'}</span>
+              <span>Clear history</span>
             </button>
           </div>
 
@@ -429,7 +421,7 @@ export function UrlShortener() {
                     type="button"
                     onClick={() => handleCopy(item.shortUrl)}
                     className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                    title={lang === 'en' ? 'Copy link' : 'Salin tautan'}
+                    title="Copy link"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -438,7 +430,7 @@ export function UrlShortener() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-1.5 rounded-lg text-zinc-400 hover:text-orange-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    title={lang === 'en' ? 'Open link' : 'Buka tautan'}
+                    title="Open link"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>

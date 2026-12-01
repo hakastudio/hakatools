@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${tool.englishName} (${tool.name}) — HakaTools.net`,
-    description: tool.description,
+    title: `${tool.englishName} — Free Online Tool | HakaTools.net`,
+    description: tool.englishDescription || tool.description,
     keywords: tool.keywords,
     openGraph: {
       title: `${tool.englishName} — HakaTools.net`,

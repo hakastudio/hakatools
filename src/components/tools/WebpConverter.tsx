@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Upload, Download, RefreshCw, Image as ImageIcon, Trash2, CheckCircle2, ArrowRight } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { Upload, Download, Trash2, ArrowRight } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 
 interface ConvertedFile {
@@ -16,7 +15,6 @@ interface ConvertedFile {
 }
 
 export function WebpConverter() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [targetFormat, setTargetFormat] = useState<'webp' | 'png' | 'jpeg'>('webp');
@@ -101,11 +99,7 @@ export function WebpConverter() {
 
     setFiles((prev) => [...prev, ...convertedList]);
     setIsProcessing(false);
-    showToast(
-      lang === 'en'
-        ? `Converted ${convertedList.length} image(s)!`
-        : `Berhasil mengonversi ${convertedList.length} gambar!`
-    );
+    showToast(`Converted ${convertedList.length} image(s)!`);
 
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
@@ -144,7 +138,7 @@ export function WebpConverter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-              {lang === 'en' ? 'Target Output Format' : 'Konversi Menjadi Format'}
+              Target Output Format
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(['webp', 'png', 'jpeg'] as const).map((fmt) => (
@@ -168,7 +162,7 @@ export function WebpConverter() {
             <div>
               <div className="flex justify-between items-center mb-1.5">
                 <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  {lang === 'en' ? 'Compression Quality' : 'Kualitas Kompresi'}
+                  Compression Quality
                 </label>
                 <span className="text-xs font-bold text-orange-600">{quality}%</span>
               </div>
@@ -181,8 +175,8 @@ export function WebpConverter() {
                 className="w-full accent-orange-500 cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-zinc-400 mt-0.5">
-                <span>Ukuran Kecil</span>
-                <span>Kualitas Asli (100%)</span>
+                <span>Smaller Size</span>
+                <span>Original Quality (100%)</span>
               </div>
             </div>
           )}
@@ -207,12 +201,10 @@ export function WebpConverter() {
         </div>
         <div>
           <div className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
-            {lang === 'en'
-              ? 'Click or drop images here to convert'
-              : 'Klik atau seret gambar (WebP, PNG, JPG) ke sini'}
+            Click or drop images (WebP, PNG, JPG) here to convert
           </div>
           <p className="text-xs text-zinc-500 mt-1">
-            Konversi cepat secara batch langsung di browser dengan algoritma Canvas native.
+            Fast batch conversion directly in your browser using native Canvas rendering.
           </p>
         </div>
       </div>
@@ -222,7 +214,7 @@ export function WebpConverter() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-              Hasil Konversi ({files.length})
+              Converted Files ({files.length})
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -231,14 +223,14 @@ export function WebpConverter() {
                 className="py-1.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs"
               >
                 <Download className="w-3.5 h-3.5" />
-                Unduh Semua
+                Download All
               </button>
               <button
                 type="button"
                 onClick={() => setFiles([])}
                 className="text-xs text-red-500 hover:underline px-2"
               >
-                Bersihkan
+                Clear All
               </button>
             </div>
           </div>
@@ -276,7 +268,7 @@ export function WebpConverter() {
                             isSmaller ? 'text-emerald-600' : 'text-zinc-500'
                           }`}
                         >
-                          {isSmaller ? `${Math.abs(Number(diffPercent))}% lebih hemat` : `Format ${f.newFormat.toUpperCase()}`}
+                          {isSmaller ? `${Math.abs(Number(diffPercent))}% smaller` : `${f.newFormat.toUpperCase()} Format`}
                         </span>
                       </div>
                     </div>
@@ -289,7 +281,7 @@ export function WebpConverter() {
                       className="flex-1 py-1.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:hover:bg-orange-950/60 text-orange-600 dark:text-orange-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      Unduh
+                      Download
                     </button>
                     <button
                       type="button"

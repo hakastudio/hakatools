@@ -43,7 +43,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
         <span className="text-zinc-800 dark:text-zinc-200 truncate">
-          {lang === 'en' ? tool.englishName : tool.name}
+          {tool.englishName || tool.name}
         </span>
       </nav>
 
@@ -56,34 +56,26 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 dark:text-white tracking-tight">
-                {lang === 'en' ? tool.englishName : tool.name}
+                {tool.englishName}
               </h1>
               {tool.badge && (
                 <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md uppercase tracking-wider bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
-                  {lang === 'en'
-                    ? tool.badge === 'Populer'
-                      ? 'POPULAR'
-                      : tool.badge === 'Baru'
-                      ? 'NEW'
-                      : tool.badge
+                  {tool.badge === 'Populer'
+                    ? 'POPULAR'
+                    : tool.badge === 'Baru'
+                    ? 'NEW'
                     : tool.badge}
                 </span>
               )}
             </div>
-            {lang === 'id' ? (
-              <p className="text-xs font-mono text-zinc-400 dark:text-zinc-500 mt-0.5">
-                {tool.englishName}
-              </p>
-            ) : (
-              <p className="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-0.5 capitalize">
-                {t('cat.' + tool.category)} Tool
-              </p>
-            )}
+            <p className="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-0.5 capitalize">
+              {t('cat.' + tool.category)} Tool
+            </p>
           </div>
         </div>
 
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          {lang === 'en' ? (tool.englishLongDescription || tool.englishDescription || tool.longDescription) : tool.longDescription}
+          {tool.englishLongDescription || tool.englishDescription || tool.longDescription}
         </p>
 
         {/* Client-side guarantee banner */}
@@ -139,7 +131,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
         <section className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
           <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-orange-500" />
-            {t('detail.faq_title')} {lang === 'en' ? tool.englishName : tool.name}
+            {t('detail.faq_title')} {tool.englishName || tool.name}
           </h3>
           <div className="divide-y divide-zinc-100 dark:divide-zinc-800 space-y-3">
             {faqs.map((faq, i) => (

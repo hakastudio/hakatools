@@ -22,7 +22,7 @@ export default function CookiesPage() {
           {t('cookie.subtitle')}
         </p>
         <p className="text-xs text-zinc-400">
-          Domain: <strong>hakatools.net</strong> • {t('footer.rights').replace('All rights reserved.', 'Last updated: November 29, 2026').replace('Semua hak dilindungi.', 'Terakhir diperbarui: 29 November 2026')}
+          Domain: <strong>hakatools.net</strong> • Last updated: December 1, 2026
         </p>
       </div>
 
@@ -61,13 +61,12 @@ export default function CookiesPage() {
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 overflow-hidden text-xs">
             {[
               { key: 'theme', desc: t('cookie.storage_theme') },
-              { key: 'hakatools_lang', desc: t('cookie.storage_lang') },
               { key: 'hakatools_favorites', desc: t('cookie.storage_favorites') },
             ].map((item, i) => (
               <div
                 key={i}
                 className={`flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-4 py-3 ${
-                  i < 2 ? 'border-b border-zinc-100 dark:border-zinc-800' : ''
+                  i < 1 ? 'border-b border-zinc-100 dark:border-zinc-800' : ''
                 }`}
               >
                 <span className="font-mono font-bold text-orange-600 dark:text-orange-400 shrink-0">{item.key}</span>

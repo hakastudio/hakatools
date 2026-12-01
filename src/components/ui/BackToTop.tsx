@@ -31,7 +31,7 @@ export function BackToTop() {
     <button
       onClick={scrollToTop}
       type="button"
-      aria-label="Back to top / Kembali ke atas"
+      aria-label="Back to top"
       className={`fixed bottom-5 right-3.5 sm:bottom-6 sm:right-6 z-50 p-2.5 sm:p-3.5 rounded-2xl transition-all duration-300 shadow-xl shadow-orange-600/30 group ${
         isVisible
           ? 'opacity-100 translate-y-0 pointer-events-auto'

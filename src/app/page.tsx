@@ -27,7 +27,7 @@ import { useLanguage } from '@/lib/i18n';
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
-  const popularTools = TOOLS_LIST.filter((t) => t.badge === 'Populer' || t.badge === 'Pro').slice(0, 8);
+  const popularTools = TOOLS_LIST.filter((t) => t.badge === 'Popular' || t.badge === 'Pro' || t.badge === 'Populer').slice(0, 8);
 
   return (
     <div className="space-y-20 pb-20">
@@ -173,7 +173,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {popularTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} featured={tool.badge === 'Populer'} />
+            <ToolCard key={tool.id} tool={tool} featured={tool.badge === 'Popular' || tool.badge === 'Populer'} />
           ))}
         </div>
       </section>

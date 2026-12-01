@@ -41,13 +41,12 @@ function formatTag(tag: string, value: string): string {
 }
 
 export function QrisGenerator() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [mode, setMode] = useState<'create' | 'convert'>('create');
   // Mode Create
-  const [merchantName, setMerchantName] = useState('WARUNG MAJU JAYA');
+  const [merchantName, setMerchantName] = useState('HAKA COFFEE STUDIO');
   const [merchantCity, setMerchantCity] = useState('JAKARTA');
   const [postalCode, setPostalCode] = useState('12340');
   const [merchantNmid, setMerchantNmid] = useState('ID1020030040050');
@@ -117,7 +116,7 @@ export function QrisGenerator() {
       // Convert existing QRIS to dynamic with nominal
       const raw = existingQris.trim();
       if (!raw) {
-        showToast(lang === 'en' ? 'Please paste your QRIS string' : 'Tempelkan string payload QRIS Anda', 'error');
+        showToast('Please paste your QRIS payload string', 'error');
         return;
       }
 
@@ -152,9 +151,9 @@ export function QrisGenerator() {
         const finalPayload = preChecksum + checksum;
 
         setQrisPayload(finalPayload);
-        showToast(lang === 'en' ? 'Dynamic QRIS successfully generated!' : 'QRIS Dinamis berhasil diperbarui!', 'success');
+        showToast('Dynamic QRIS successfully generated!', 'success');
       } catch (err) {
-        showToast(lang === 'en' ? 'Invalid QRIS string' : 'Format QRIS tidak valid', 'error');
+        showToast('Invalid QRIS payload string', 'error');
       }
     }
   };
@@ -188,7 +187,7 @@ export function QrisGenerator() {
     if (!qrisPayload) return;
     navigator.clipboard.writeText(qrisPayload);
     setCopied(true);
-    showToast(lang === 'en' ? 'QRIS payload copied to clipboard!' : 'Payload string QRIS berhasil disalin!', 'success');
+    showToast('QRIS payload copied to clipboard!', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -219,17 +218,17 @@ export function QrisGenerator() {
     ctx.fillText('QRIS', width / 2, 42);
 
     ctx.font = '9px sans-serif';
-    ctx.fillText('QR Code Standar Pembayaran Nasional', width / 2, 58);
+    ctx.fillText('National Standard Payment QR Code', width / 2, 58);
 
     // Merchant Info
     ctx.fillStyle = '#111827';
     ctx.font = 'bold 18px sans-serif';
-    const dispName = mode === 'create' ? merchantName.toUpperCase() : 'PEMBAYARAN QRIS';
+    const dispName = mode === 'create' ? merchantName.toUpperCase() : 'QRIS PAYMENT';
     ctx.fillText(dispName, width / 2, 105);
 
     ctx.fillStyle = '#6B7280';
     ctx.font = '11px monospace';
-    const dispNmid = mode === 'create' ? `NMID: ${merchantNmid}` : 'QRIS DINAMIS STANDAR BI';
+    const dispNmid = mode === 'create' ? `NMID: ${merchantNmid}` : 'DYNAMIC QRIS STANDARD';
     ctx.fillText(dispNmid, width / 2, 124);
 
     // Draw QR in center
@@ -246,23 +245,23 @@ export function QrisGenerator() {
 
       ctx.fillStyle = '#4B5563';
       ctx.font = '11px sans-serif';
-      ctx.fillText('Total Pembayaran', width / 2, 452);
+      ctx.fillText('Total Payment', width / 2, 452);
 
       ctx.fillStyle = '#EA580C';
       ctx.font = 'bold 18px sans-serif';
-      ctx.fillText(`Rp ${cleanNom.toLocaleString('id-ID')}`, width / 2, 474);
+      ctx.fillText(`Rp ${cleanNom.toLocaleString('en-US')}`, width / 2, 474);
     }
 
     // Footer note
     ctx.fillStyle = '#9CA3AF';
     ctx.font = '10px sans-serif';
-    ctx.fillText('Dicetak via HakaTools.net • 100% Client-Side Generator', width / 2, 532);
+    ctx.fillText('Generated via HakaTools.net • 100% Client-Side Generator', width / 2, 532);
 
     const link = document.createElement('a');
-    link.download = `QRIS-${(mode === 'create' ? merchantName : 'Dinamis').replace(/\s+/g, '_')}.png`;
+    link.download = `QRIS-${(mode === 'create' ? merchantName : 'Dynamic').replace(/\s+/g, '_')}.png`;
     link.href = exportCanvas.toDataURL('image/png');
     link.click();
-    showToast(lang === 'en' ? 'QRIS image downloaded!' : 'Gambar QRIS berhasil diunduh!', 'success');
+    showToast('QRIS image downloaded!', 'success');
   };
 
   return (
@@ -278,7 +277,7 @@ export function QrisGenerator() {
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900'
           }`}
         >
-          {lang === 'en' ? 'Create New QRIS' : 'Buat QRIS Baru'}
+          Create New QRIS
         </button>
         <button
           type="button"
@@ -289,7 +288,7 @@ export function QrisGenerator() {
               : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900'
           }`}
         >
-          {lang === 'en' ? 'Static to Dynamic QRIS' : 'QRIS Statis ke Dinamis'}
+          Static to Dynamic QRIS
         </button>
       </div>
 
@@ -300,20 +299,20 @@ export function QrisGenerator() {
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-orange-500" />
-                {lang === 'en' ? 'Merchant & Payment Details' : 'Informasi Merchant & Pembayaran'}
+                Merchant &amp; Payment Details
               </h3>
 
               <div className="space-y-3">
                 <div>
                   <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    {lang === 'en' ? 'Merchant Name' : 'Nama Merchant / Toko'}
+                    Merchant Name
                   </label>
                   <input
                     type="text"
                     value={merchantName}
                     onChange={(e) => setMerchantName(e.target.value)}
                     maxLength={25}
-                    placeholder="Contoh: WARUNG MAJU JAYA"
+                    placeholder="e.g. HAKA COFFEE STUDIO"
                     className="w-full px-3.5 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 font-medium"
                   />
                 </div>
@@ -321,20 +320,20 @@ export function QrisGenerator() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                      {lang === 'en' ? 'Merchant City' : 'Kota Merchant'}
+                      Merchant City
                     </label>
                     <input
                       type="text"
                       value={merchantCity}
                       onChange={(e) => setMerchantCity(e.target.value)}
                       maxLength={15}
-                      placeholder="Contoh: JAKARTA"
+                      placeholder="e.g. JAKARTA"
                       className="w-full px-3.5 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 font-medium"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                      {lang === 'en' ? 'Postal Code' : 'Kode Pos'}
+                      Postal Code
                     </label>
                     <input
                       type="text"
@@ -349,42 +348,40 @@ export function QrisGenerator() {
 
                 <div>
                   <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    {lang === 'en' ? 'National Merchant ID (NMID / MPAN)' : 'National Merchant ID (NMID)'}
+                    National Merchant ID (NMID / MPAN)
                   </label>
                   <input
                     type="text"
                     value={merchantNmid}
                     onChange={(e) => setMerchantNmid(e.target.value)}
-                    placeholder="Contoh: ID1020030040050"
+                    placeholder="e.g. ID1020030040050"
                     className="w-full px-3.5 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 font-mono"
                   />
                   <p className="text-[11px] text-zinc-400 mt-1">
-                    {lang === 'en'
-                      ? 'Found below the QR code on your official bank/e-wallet QRIS sticker.'
-                      : 'Tertera di bawah stiker QRIS resmi dari bank atau e-wallet Anda.'}
+                    Found below the QR code on your official bank/e-wallet QRIS sticker.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                   <div>
                     <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                      {lang === 'en' ? 'Nominal Amount (Rp)' : 'Nominal Transaksi (Rp)'}
+                      Nominal Amount (Rp)
                     </label>
                     <input
                       type="number"
                       value={nominal}
                       onChange={(e) => setNominal(e.target.value)}
-                      placeholder="0 (Statis jika kosong)"
+                      placeholder="0 (Static if empty)"
                       className="w-full px-3.5 py-2 rounded-xl text-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 font-bold"
                     />
                     <p className="text-[10px] text-zinc-400 mt-0.5">
-                      {lang === 'en' ? 'Leave 0 for static QR' : 'Isi untuk QRIS Dinamis (otomatis terisi saat discan)'}
+                      Leave 0 for static QR
                     </p>
                   </div>
 
                   <div>
                     <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                      {lang === 'en' ? 'Convenience Fee (Rp)' : 'Biaya Layanan / Admin (Rp)'}
+                      Convenience Fee (Rp)
                     </label>
                     <input
                       type="number"
@@ -401,36 +398,34 @@ export function QrisGenerator() {
             <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-orange-500" />
-                {lang === 'en' ? 'Convert Static QRIS to Dynamic QRIS' : 'Suntik Nominal ke QRIS Statis Anda'}
+                Convert Static QRIS to Dynamic QRIS
               </h3>
               <p className="text-xs text-zinc-500 leading-relaxed">
-                {lang === 'en'
-                  ? 'Paste your raw QRIS payload (starts with 000201...) to generate a custom dynamic QR code with a pre-filled amount.'
-                  : 'Punya QRIS cetak dari BCA/Mandiri/GoPay/DANA? Salin isi string QRIS Anda ke sini untuk menambahkan nominal pasti tanpa perlu mesin EDC.'}
+                Paste your raw QRIS payload (starts with 000201...) to generate a custom dynamic QR code with a pre-filled amount.
               </p>
 
               <div>
                 <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                  {lang === 'en' ? 'Raw QRIS String' : 'String Payload QRIS Asli'}
+                  Raw QRIS String
                 </label>
                 <textarea
                   value={existingQris}
                   onChange={(e) => setExistingQris(e.target.value)}
                   rows={4}
-                  placeholder="00020101021126580016ID.CO.QRIS.WWW01189360099999999999995204541153033605802ID5913NAMA TOKO6007JAKARTA6304ABCD"
+                  placeholder="00020101021126580016ID.CO.QRIS.WWW01189360099999999999995204541153033605802ID5913MERCHANT NAME6007JAKARTA6304ABCD"
                   className="w-full p-3 rounded-xl text-xs font-mono border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                  {lang === 'en' ? 'Amount to Inject (Rp)' : 'Nominal Uang yang Ditagihkan (Rp)'}
+                  Amount to Inject (Rp)
                 </label>
                 <input
                   type="number"
                   value={dynamicNominal}
                   onChange={(e) => setDynamicNominal(e.target.value)}
-                  placeholder="Contoh: 50000"
+                  placeholder="e.g. 50000"
                   className="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
                 />
               </div>
@@ -441,7 +436,7 @@ export function QrisGenerator() {
                 className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
                 <Sparkles className="w-4 h-4" />
-                {lang === 'en' ? 'Generate Dynamic QRIS' : 'Perbarui & Hitung Ulang Checksum CRC16'}
+                Generate Dynamic QRIS
               </button>
             </div>
           )}
@@ -458,11 +453,11 @@ export function QrisGenerator() {
                 className="text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1"
               >
                 {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                {copied ? 'Tersalin' : 'Salin String'}
+                {copied ? 'Copied' : 'Copy String'}
               </button>
             </div>
             <p className="text-[10px] font-mono break-all text-zinc-500 dark:text-zinc-400 bg-white dark:bg-zinc-800 p-2 rounded-lg border border-zinc-200 dark:border-zinc-700">
-              {qrisPayload || 'Membuat payload...'}
+              {qrisPayload || 'Generating payload...'}
             </p>
           </div>
         </div>
@@ -474,17 +469,17 @@ export function QrisGenerator() {
             <div className="bg-red-600 text-white py-3 px-4">
               <div className="font-black text-xl tracking-tight">QRIS</div>
               <div className="text-[10px] tracking-wide opacity-90">
-                QR CODE STANDAR PEMBAYARAN NASIONAL
+                NATIONAL STANDARD PAYMENT QR CODE
               </div>
             </div>
 
             {/* Merchant Details */}
             <div className="py-4 px-4 border-b border-zinc-100 dark:border-zinc-800">
               <h4 className="font-extrabold text-base text-zinc-900 dark:text-zinc-100 truncate">
-                {mode === 'create' ? merchantName.toUpperCase() : 'QRIS DINAMIS'}
+                {mode === 'create' ? merchantName.toUpperCase() : 'DYNAMIC QRIS'}
               </h4>
               <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
-                {mode === 'create' ? `NMID: ${merchantNmid}` : 'KOTA: ' + merchantCity}
+                {mode === 'create' ? `NMID: ${merchantNmid}` : 'CITY: ' + merchantCity}
               </p>
             </div>
 
@@ -497,14 +492,14 @@ export function QrisGenerator() {
             {parseInt((mode === 'create' ? nominal : dynamicNominal).replace(/\D/g, '') || '0', 10) > 0 && (
               <div className="mx-4 mb-4 p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/80">
                 <div className="text-[10px] uppercase font-semibold text-zinc-500 dark:text-zinc-400">
-                  {lang === 'en' ? 'Total Payment' : 'Total Pembayaran'}
+                  Total Payment
                 </div>
                 <div className="text-lg font-black text-orange-600 dark:text-orange-400">
                   Rp{' '}
                   {parseInt(
                     (mode === 'create' ? nominal : dynamicNominal).replace(/\D/g, '') || '0',
                     10
-                  ).toLocaleString('id-ID')}
+                  ).toLocaleString('en-US')}
                 </div>
               </div>
             )}
@@ -516,13 +511,13 @@ export function QrisGenerator() {
                 className="flex-1 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"
               >
                 <Download className="w-3.5 h-3.5" />
-                {lang === 'en' ? 'Download QRIS PNG' : 'Unduh Gambar QRIS'}
+                Download QRIS PNG
               </button>
               <button
                 type="button"
                 onClick={handleCopy}
                 className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 transition-colors"
-                title="Salin String"
+                title="Copy String"
               >
                 {copied ? <Check className="w-4 h-4 text-orange-500" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -532,9 +527,7 @@ export function QrisGenerator() {
           <div className="mt-4 flex items-center gap-1.5 text-xs text-zinc-500">
             <ShieldCheck className="w-4 h-4 text-orange-500 shrink-0" />
             <span>
-              {lang === 'en'
-                ? 'Standard EMVCo CRC-16 Checksum verification'
-                : '100% Sesuai Spesifikasi Bank Indonesia & ASPI'}
+              Standard EMVCo CRC-16 Checksum verification
             </span>
           </div>
         </div>

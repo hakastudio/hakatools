@@ -52,7 +52,7 @@ export function DateDiffCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tanggal Awal (Start Date)
+            Start Date
           </label>
           <input
             type="date"
@@ -63,7 +63,7 @@ export function DateDiffCalculator() {
         </div>
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tanggal Akhir (End Date)
+            End Date
           </label>
           <input
             type="date"
@@ -79,10 +79,10 @@ export function DateDiffCalculator() {
           {/* Main Duration Banner */}
           <div className="p-6 rounded-2xl bg-gradient-to-r from-orange-50 to-cyan-50 dark:from-orange-950/40 dark:to-cyan-950/40 border border-orange-200 dark:border-orange-800 text-center space-y-1">
             <div className="text-xs font-semibold text-orange-600 dark:text-orange-400 uppercase tracking-wider">
-              Total Selisih Durasi
+              Total Duration Difference
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
-              {diff.years} Tahun, {diff.months} Bulan, {diff.days} Hari
+              {diff.years} Years, {diff.months} Months, {diff.days} Days
             </div>
           </div>
 
@@ -92,19 +92,19 @@ export function DateDiffCalculator() {
               <div className="text-xl font-bold text-orange-600 dark:text-orange-400">
                 {diff.totalDays.toLocaleString()}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Total Hari</div>
+              <div className="text-xs text-slate-500 mt-1">Total Days</div>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
               <div className="text-xl font-bold text-orange-600 dark:text-orange-400">
                 {diff.totalWeeks.toLocaleString()}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Total Minggu</div>
+              <div className="text-xs text-slate-500 mt-1">Total Weeks</div>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
               <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
                 {diff.totalHours.toLocaleString()}
               </div>
-              <div className="text-xs text-slate-500 mt-1">Total Jam</div>
+              <div className="text-xs text-slate-500 mt-1">Total Hours</div>
             </div>
           </div>
         </div>

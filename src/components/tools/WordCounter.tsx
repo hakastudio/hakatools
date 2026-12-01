@@ -59,25 +59,25 @@ export function WordCounter() {
           <div className="text-2xl sm:text-3xl font-extrabold text-orange-600 dark:text-orange-400">
             {stats.wordCount.toLocaleString()}
           </div>
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Kata</div>
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Words</div>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
           <div className="text-2xl sm:text-3xl font-extrabold text-orange-600 dark:text-orange-400">
             {stats.charsWithSpaces.toLocaleString()}
           </div>
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Karakter</div>
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Characters</div>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
           <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">
             {stats.sentenceCount}
           </div>
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Kalimat</div>
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Sentences</div>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-center">
           <div className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">
             {stats.paragraphCount}
           </div>
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Paragraf</div>
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Paragraphs</div>
         </div>
       </div>
 
@@ -86,17 +86,17 @@ export function WordCounter() {
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1.5 font-medium">
             <AlignLeft className="w-4 h-4 text-orange-500" />
-            Input Teks
+            Text Input
           </span>
           <div className="flex items-center gap-2">
-            <CopyButton textToCopy={text} label="Salin Teks" />
+            <CopyButton textToCopy={text} label="Copy Text" />
             <button
               onClick={() => setText('')}
               disabled={!text}
               className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-40 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              Bersihkan
+              Clear
             </button>
           </div>
         </div>
@@ -104,60 +104,60 @@ export function WordCounter() {
           rows={8}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Ketik atau tempel teks Anda di sini untuk mulai menghitung kata, karakter, dan waktu baca..."
+          placeholder="Type or paste your text here to count words, characters, and reading time..."
           className="w-full p-4 bg-transparent text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none resize-y text-sm leading-relaxed"
         />
       </div>
 
       {/* Secondary Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Detail Karakter */}
+        {/* Character Breakdown */}
         <div className="p-4 rounded-xl bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/80 text-xs space-y-2">
           <div className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
             <FileText className="w-4 h-4 text-slate-500" />
-            Rincian Karakter
+            Character Details
           </div>
           <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400">
-            <span>Tanpa Spasi:</span>
+            <span>Without Spaces:</span>
             <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
               {stats.charsWithoutSpaces.toLocaleString()}
             </span>
           </div>
           <div className="flex justify-between py-1 text-slate-600 dark:text-slate-400">
-            <span>Rata-rata Huruf/Kata:</span>
+            <span>Avg. Chars/Word:</span>
             <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
               {stats.wordCount > 0 ? (stats.charsWithoutSpaces / stats.wordCount).toFixed(1) : 0}
             </span>
           </div>
         </div>
 
-        {/* Waktu Baca & Bicara */}
+        {/* Reading & Speaking Time */}
         <div className="p-4 rounded-xl bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/80 text-xs space-y-2">
           <div className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-orange-500" />
-            Estimasi Durasi
+            Estimated Duration
           </div>
           <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400">
-            <span>Waktu Membaca:</span>
+            <span>Reading Time:</span>
             <span className="font-semibold text-orange-600 dark:text-orange-400">
-              ~{stats.readingMinutes} Menit
+              ~{stats.readingMinutes} Min
             </span>
           </div>
           <div className="flex justify-between py-1 text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-1">
               <Mic className="w-3.5 h-3.5" />
-              Waktu Berbicara:
+              Speaking Time:
             </span>
             <span className="font-semibold text-slate-900 dark:text-slate-100">
-              ~{stats.speakingMinutes} Menit
+              ~{stats.speakingMinutes} Min
             </span>
           </div>
         </div>
 
-        {/* Densitas Kata */}
+        {/* Keyword Density */}
         <div className="p-4 rounded-xl bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/80 text-xs space-y-2">
           <div className="font-semibold text-slate-700 dark:text-slate-300">
-            Kata Paling Sering Muncul
+            Top Frequent Words
           </div>
           {stats.topKeywords.length > 0 ? (
             <div className="space-y-1">
@@ -171,7 +171,7 @@ export function WordCounter() {
               ))}
             </div>
           ) : (
-            <p className="text-slate-400 italic">Belum ada kata yang diinput</p>
+            <p className="text-slate-400 italic">No words entered yet</p>
           )}
         </div>
       </div>

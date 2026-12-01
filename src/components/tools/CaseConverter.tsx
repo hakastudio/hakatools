@@ -61,15 +61,15 @@ export function CaseConverter() {
       {/* Input Textarea */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500">
-          <span>Ketik Teks yang Ingin Diubah</span>
+          <span>Enter Text to Convert</span>
           <div className="flex items-center gap-2">
-            <CopyButton textToCopy={text} label="Salin Teks" />
+            <CopyButton textToCopy={text} label="Copy Text" />
             <button
               onClick={() => setText('')}
               className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              Bersihkan
+              Clear
             </button>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function CaseConverter() {
           rows={6}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Contoh: halo semua, selamat datang di panduan pemula..."
+          placeholder="Example: hello world, welcome to our quick starter guide..."
           className="w-full p-4 bg-transparent text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none resize-y text-sm leading-relaxed"
         />
       </div>
@@ -85,7 +85,7 @@ export function CaseConverter() {
       {/* Action Buttons */}
       <div className="space-y-2">
         <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Pilih Format Konversi
+          Select Case Format
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <button

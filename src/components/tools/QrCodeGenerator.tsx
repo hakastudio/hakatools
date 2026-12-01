@@ -6,15 +6,15 @@ import { Download, RefreshCw, Smartphone, Wifi, Mail, Link as LinkIcon, MessageS
 
 export function QrCodeGenerator() {
   const [tab, setTab] = useState<'url' | 'text' | 'wifi' | 'wa' | 'email'>('url');
-  const [url, setUrl] = useState('https://HakaTools.net');
-  const [text, setText] = useState('Halo dari HakaTools.net!');
-  const [wifiSsid, setWifiSsid] = useState('WiFi-Rumah');
+  const [url, setUrl] = useState('https://hakatools.net');
+  const [text, setText] = useState('Hello from HakaTools.net!');
+  const [wifiSsid, setWifiSsid] = useState('My-Home-WiFi');
   const [wifiPass, setWifiPass] = useState('password123');
   const [wifiType, setWifiType] = useState('WPA');
-  const [waPhone, setWaPhone] = useState('6281234567890');
-  const [waMessage, setWaMessage] = useState('Halo, saya tertarik dengan layanan Anda.');
-  const [emailTo, setEmailTo] = useState('halo@example.com');
-  const [emailSubject, setEmailSubject] = useState('Pertanyaan Layanan');
+  const [waPhone, setWaPhone] = useState('15551234567');
+  const [waMessage, setWaMessage] = useState('Hello, I am interested in your service.');
+  const [emailTo, setEmailTo] = useState('hello@example.com');
+  const [emailSubject, setEmailSubject] = useState('Service Inquiry');
 
   // Customization
   const [fgColor, setFgColor] = useState('#000000');
@@ -27,9 +27,9 @@ export function QrCodeGenerator() {
   const qrValue = React.useMemo(() => {
     switch (tab) {
       case 'url':
-        return url || 'https://HakaTools.net';
+        return url || 'https://hakatools.net';
       case 'text':
-        return text || 'Teks kosong';
+        return text || 'Empty text';
       case 'wifi':
         return `WIFI:S:${wifiSsid};T:${wifiType};P:${wifiPass};;`;
       case 'wa': {
@@ -95,7 +95,7 @@ export function QrCodeGenerator() {
             tab === 'url' ? 'bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 shadow-xs' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
-          <LinkIcon className="w-3.5 h-3.5" /> URL / Tautan
+          <LinkIcon className="w-3.5 h-3.5" /> URL / Link
         </button>
         <button
           onClick={() => setTab('text')}
@@ -103,7 +103,7 @@ export function QrCodeGenerator() {
             tab === 'text' ? 'bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 shadow-xs' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
-          Teks Bebas
+          Plain Text
         </button>
         <button
           onClick={() => setTab('wifi')}
@@ -111,7 +111,7 @@ export function QrCodeGenerator() {
             tab === 'wifi' ? 'bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 shadow-xs' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
-          <Wifi className="w-3.5 h-3.5" /> Jaringan WiFi
+          <Wifi className="w-3.5 h-3.5" /> Wi-Fi Network
         </button>
         <button
           onClick={() => setTab('wa')}
@@ -137,13 +137,13 @@ export function QrCodeGenerator() {
           {tab === 'url' && (
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Alamat Website (URL)
+                Website URL
               </label>
               <input
                 type="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://contoh.com"
+                placeholder="https://example.com"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
               />
             </div>
@@ -152,13 +152,13 @@ export function QrCodeGenerator() {
           {tab === 'text' && (
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                Isi Teks
+                Text Content
               </label>
               <textarea
                 rows={4}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Ketik teks pesan..."
+                placeholder="Enter message text..."
                 className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
               />
             </div>
@@ -168,7 +168,7 @@ export function QrCodeGenerator() {
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Nama Jaringan (SSID)
+                  Network Name (SSID)
                 </label>
                 <input
                   type="text"
@@ -179,7 +179,7 @@ export function QrCodeGenerator() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Kata Sandi WiFi
+                  Wi-Fi Password
                 </label>
                 <input
                   type="text"
@@ -195,7 +195,7 @@ export function QrCodeGenerator() {
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Nomor WhatsApp (Kode Negara, misal: 628123...)
+                  WhatsApp Number (Country Code, e.g. 1555123...)
                 </label>
                 <input
                   type="text"
@@ -206,7 +206,7 @@ export function QrCodeGenerator() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Pesan Pembuka Otomatis
+                  Prefilled Welcome Message
                 </label>
                 <textarea
                   rows={3}
@@ -222,7 +222,7 @@ export function QrCodeGenerator() {
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Alamat Email Tujuan
+                  Recipient Email Address
                 </label>
                 <input
                   type="email"
@@ -233,7 +233,7 @@ export function QrCodeGenerator() {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Subjek Email
+                  Email Subject
                 </label>
                 <input
                   type="text"
@@ -248,11 +248,11 @@ export function QrCodeGenerator() {
           {/* Color & Size Customization */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
             <div className="font-semibold text-slate-700 dark:text-slate-300">
-              Kustomisasi Tampilan QR Code
+              QR Code Appearance
             </div>
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2">
-                <span>Warna QR:</span>
+                <span>QR Color:</span>
                 <input
                   type="color"
                   value={fgColor}
@@ -261,7 +261,7 @@ export function QrCodeGenerator() {
                 />
               </div>
               <div className="flex items-center gap-2">
-                <span>Latar Belakang:</span>
+                <span>Background:</span>
                 <input
                   type="color"
                   value={bgColor}
@@ -276,7 +276,7 @@ export function QrCodeGenerator() {
         {/* Live QR Preview & Download */}
         <div className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-3 sm:space-y-4">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Pratinjau QR Code
+            QR Code Preview
           </div>
 
           <div className="w-[170px] sm:w-[220px] h-[170px] sm:h-[220px] p-2.5 sm:p-3.5 bg-white rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-center mx-auto overflow-hidden">
@@ -289,14 +289,14 @@ export function QrCodeGenerator() {
               className="py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-xs"
             >
               <Download className="w-3.5 h-3.5" />
-              Unduh PNG
+              Download PNG
             </button>
             <button
               onClick={handleDownloadSvg}
               className="py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Unduh SVG
+              Download SVG
             </button>
           </div>
         </div>

@@ -18,7 +18,7 @@ export function SvgToPngConverter() {
     const doc = parser.parseFromString(svgCode, 'image/svg+xml');
     const svgElem = doc.querySelector('svg');
     if (!svgElem) {
-      alert('Sintaks SVG tidak valid');
+      alert('Invalid SVG syntax');
       return;
     }
 
@@ -64,12 +64,12 @@ export function SvgToPngConverter() {
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
         <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold cursor-pointer hover:bg-slate-100">
           <Upload className="w-4 h-4 text-orange-500" />
-          Pilih File .SVG
+          Choose .SVG File
           <input type="file" accept=".svg" onChange={handleFileUpload} className="hidden" />
         </label>
 
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-700 dark:text-slate-300">Resolusi Output:</span>
+          <span className="font-semibold text-slate-700 dark:text-slate-300">Output Resolution:</span>
           <button
             onClick={() => setScale(1)}
             className={`px-2.5 py-1.5 rounded-lg font-semibold ${scale === 1 ? 'bg-orange-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`}
@@ -95,7 +95,7 @@ export function SvgToPngConverter() {
         {/* SVG Code Textarea */}
         <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
           <div className="px-4 py-2 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500">
-            Kode Markup SVG
+            SVG Markup Code
           </div>
           <textarea
             rows={10}
@@ -116,11 +116,11 @@ export function SvgToPngConverter() {
 
           <a
             href={pngUrl}
-            download="grafis.png"
+            download="graphic.png"
             className="py-2.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center gap-2 transition-colors shadow-xs"
           >
             <Download className="w-4 h-4" />
-            Unduh Gambar PNG Transparan
+            Download Transparent PNG
           </a>
         </div>
       </div>

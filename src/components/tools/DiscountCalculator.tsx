@@ -1,25 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Percent, TrendingUp, Tag, HelpCircle, DollarSign, Calculator } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { TrendingUp, Tag } from 'lucide-react';
 
 export function DiscountCalculator() {
-  const { lang } = useLanguage();
-
   const [activeTab, setActiveTab] = useState<'discount' | 'margin'>('discount');
 
   // Tab 1: Discount State
-  const [originalPrice, setOriginalPrice] = useState<number>(350000);
+  const [originalPrice, setOriginalPrice] = useState<number>(350);
   const [discount1, setDiscount1] = useState<number>(50);
   const [discount2, setDiscount2] = useState<number>(20);
-  const [couponFlat, setCouponFlat] = useState<number>(10000);
-  const [taxPercent, setTaxPercent] = useState<number>(11);
+  const [couponFlat, setCouponFlat] = useState<number>(10);
+  const [taxPercent, setTaxPercent] = useState<number>(10);
 
   // Tab 2: Profit Margin & Markup State
-  const [costPrice, setCostPrice] = useState<number>(150000);
+  const [costPrice, setCostPrice] = useState<number>(150);
   const [targetMargin, setTargetMargin] = useState<number>(35);
-  const [taxOnSale, setTaxOnSale] = useState<number>(11);
+  const [taxOnSale, setTaxOnSale] = useState<number>(10);
 
   // Calculations: Discount
   const step1Discount = (originalPrice * discount1) / 100;
@@ -33,8 +30,6 @@ export function DiscountCalculator() {
   const effectiveDiscountPercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
   // Calculations: Margin
-  // Formula: Margin = (Selling Price - Cost) / Selling Price
-  // Selling Price = Cost / (1 - Margin%)
   const marginDecimal = targetMargin / 100;
   const safeMargin = marginDecimal >= 1 ? 0.99 : marginDecimal;
   const sellingPriceBeforeTax = costPrice / (1 - safeMargin);
@@ -42,8 +37,8 @@ export function DiscountCalculator() {
   const markupPercent = costPrice > 0 ? (profitNominal / costPrice) * 100 : 0;
   const finalSellingPriceWithTax = sellingPriceBeforeTax * (1 + taxOnSale / 100);
 
-  const formatIdr = (val: number) => {
-    return `Rp ${Math.round(val).toLocaleString('id-ID')}`;
+  const formatMoney = (val: number) => {
+    return `$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   };
 
   return (
@@ -60,7 +55,7 @@ export function DiscountCalculator() {
           }`}
         >
           <Tag className="w-4 h-4" />
-          {lang === 'en' ? 'Discounts & Promo' : 'Kalkulator Diskon & Promo'}
+          Discounts &amp; Promo
         </button>
         <button
           type="button"
@@ -72,7 +67,7 @@ export function DiscountCalculator() {
           }`}
         >
           <TrendingUp className="w-4 h-4" />
-          {lang === 'en' ? 'Profit Margin & Markup' : 'Margin Laba & Markup'}
+          Profit Margin &amp; Markup
         </button>
       </div>
 
@@ -83,12 +78,12 @@ export function DiscountCalculator() {
             <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  {lang === 'en' ? 'Original Price (Rp)' : 'Harga Awal / Sebelum Diskon'}
+                  Original Price ($)
                 </label>
                 <input
                   type="number"
                   min="0"
-                  step="1000"
+                  step="1"
                   value={originalPrice}
                   onChange={(e) => setOriginalPrice(Math.max(0, Number(e.target.value)))}
                   className="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-500"
@@ -107,7 +102,7 @@ export function DiscountCalculator() {
                     }}
                     className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:border-orange-500 hover:text-orange-600 transition-colors"
                   >
-                    Diskon {pct}%
+                    {pct}% Off
                   </button>
                 ))}
                 <button
@@ -125,7 +120,7 @@ export function DiscountCalculator() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Diskon Utama (%)
+                    Primary Discount (%)
                   </label>
                   <input
                     type="number"
@@ -138,7 +133,7 @@ export function DiscountCalculator() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Diskon Tambahan / Bertingkat (%)
+                    Extra / Tiered Discount (%)
                   </label>
                   <input
                     type="number"
@@ -154,7 +149,7 @@ export function DiscountCalculator() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Voucher Potongan Flat (Rp)
+                    Flat Coupon / Voucher ($)
                   </label>
                   <input
                     type="number"
@@ -166,7 +161,7 @@ export function DiscountCalculator() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Pajak PPN (%)
+                    Sales Tax / VAT (%)
                   </label>
                   <input
                     type="number"
@@ -186,42 +181,42 @@ export function DiscountCalculator() {
             <div className="p-5 sm:p-6 rounded-3xl border border-orange-200 dark:border-orange-900/60 bg-gradient-to-b from-orange-500/10 to-transparent dark:bg-zinc-900 shadow-sm space-y-4">
               <div className="text-center pb-3 border-b border-zinc-200 dark:border-zinc-800">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                  Harga Akhir Yang Dibayar
+                  Final Payable Price
                 </span>
                 <div className="text-3xl font-black text-orange-600 dark:text-orange-500 mt-1">
-                  {formatIdr(finalPrice)}
+                  {formatMoney(finalPrice)}
                 </div>
                 <div className="text-xs text-emerald-600 font-semibold mt-1">
-                  Hemat {formatIdr(totalSavings)} ({effectiveDiscountPercent.toFixed(1)}% OFF)
+                  You Save {formatMoney(totalSavings)} ({effectiveDiscountPercent.toFixed(1)}% OFF)
                 </div>
               </div>
 
               {/* Calculation Breakdown */}
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
-                  <span>Harga Awal</span>
-                  <span className="font-semibold">{formatIdr(originalPrice)}</span>
+                  <span>Original Price</span>
+                  <span className="font-semibold">{formatMoney(originalPrice)}</span>
                 </div>
                 <div className="flex justify-between text-emerald-600">
-                  <span>Diskon 1 ({discount1}%)</span>
-                  <span>- {formatIdr(step1Discount)}</span>
+                  <span>Discount 1 ({discount1}%)</span>
+                  <span>- {formatMoney(step1Discount)}</span>
                 </div>
                 {discount2 > 0 && (
                   <div className="flex justify-between text-emerald-600">
-                    <span>Diskon 2 ({discount2}%)</span>
-                    <span>- {formatIdr(step2Discount)}</span>
+                    <span>Discount 2 ({discount2}%)</span>
+                    <span>- {formatMoney(step2Discount)}</span>
                   </div>
                 )}
                 {couponFlat > 0 && (
                   <div className="flex justify-between text-emerald-600">
-                    <span>Voucher Flat</span>
-                    <span>- {formatIdr(couponFlat)}</span>
+                    <span>Flat Voucher</span>
+                    <span>- {formatMoney(couponFlat)}</span>
                   </div>
                 )}
                 {taxPercent > 0 && (
                   <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
-                    <span>PPN ({taxPercent}%)</span>
-                    <span>+ {formatIdr(taxAmount)}</span>
+                    <span>Tax ({taxPercent}%)</span>
+                    <span>+ {formatMoney(taxAmount)}</span>
                   </div>
                 )}
               </div>
@@ -235,12 +230,12 @@ export function DiscountCalculator() {
             <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  {lang === 'en' ? 'Cost Price / COGS (Rp)' : 'Harga Modal Produk (HPP / Biaya Kulak)'}
+                  Cost Price / COGS ($)
                 </label>
                 <input
                   type="number"
                   min="0"
-                  step="1000"
+                  step="1"
                   value={costPrice}
                   onChange={(e) => setCostPrice(Math.max(0, Number(e.target.value)))}
                   className="w-full px-3.5 py-2.5 rounded-xl text-sm font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-500"
@@ -250,7 +245,7 @@ export function DiscountCalculator() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Target Margin Laba Bersih (%)
+                    Target Net Profit Margin (%)
                   </label>
                   <input
                     type="number"
@@ -276,7 +271,7 @@ export function DiscountCalculator() {
 
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                    Pajak PPN Jual (%)
+                    Sales Tax / VAT (%)
                   </label>
                   <input
                     type="number"
@@ -295,28 +290,28 @@ export function DiscountCalculator() {
             <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm space-y-4">
               <div className="text-center pb-3 border-b border-zinc-200 dark:border-zinc-800">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                  Rekomendasi Harga Jual (Sebelum PPN)
+                  Recommended Selling Price (Pre-Tax)
                 </span>
                 <div className="text-3xl font-black text-orange-600 dark:text-orange-500 mt-1">
-                  {formatIdr(sellingPriceBeforeTax)}
+                  {formatMoney(sellingPriceBeforeTax)}
                 </div>
                 <div className="text-xs text-zinc-500 mt-1">
-                  Harga + PPN ({taxOnSale}%):{' '}
+                  Price + Tax ({taxOnSale}%):{' '}
                   <span className="font-bold text-zinc-800 dark:text-zinc-200">
-                    {formatIdr(finalSellingPriceWithTax)}
+                    {formatMoney(finalSellingPriceWithTax)}
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-center">
                 <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-850">
-                  <div className="text-[10px] uppercase font-bold text-zinc-400">Keuntungan / Unit</div>
+                  <div className="text-[10px] uppercase font-bold text-zinc-400">Profit / Unit</div>
                   <div className="text-base font-extrabold text-emerald-600 mt-0.5">
-                    {formatIdr(profitNominal)}
+                    {formatMoney(profitNominal)}
                   </div>
                 </div>
                 <div className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-850">
-                  <div className="text-[10px] uppercase font-bold text-zinc-400">Markup dari Modal</div>
+                  <div className="text-[10px] uppercase font-bold text-zinc-400">Markup on Cost</div>
                   <div className="text-base font-extrabold text-orange-600 mt-0.5">
                     {markupPercent.toFixed(1)}%
                   </div>

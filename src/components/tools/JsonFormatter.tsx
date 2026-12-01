@@ -5,11 +5,11 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { CheckCircle2, AlertCircle, Minimize, Sparkles, Download } from 'lucide-react';
 
 const DEFAULT_JSON = `{
-  "app": "MicroTools",
-  "version": "1.0.0",
-  "features": ["100% Client-Side", "Privasi Aman", "Super Cepat"],
+  "app": "HakaTools",
+  "version": "2.0.0",
+  "features": ["100% Client-Side", "Privacy First", "Blazing Fast"],
   "stats": {
-    "totalTools": 30,
+    "totalTools": 42,
     "cost": 0,
     "license": "MIT"
   }
@@ -27,7 +27,7 @@ export function JsonFormatter() {
       setInput(formatted);
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Sintaks JSON tidak valid');
+      setError(err.message || 'Invalid JSON syntax');
     }
   };
 
@@ -38,7 +38,7 @@ export function JsonFormatter() {
       setInput(minified);
       setError(null);
     } catch (err: any) {
-      setError(err.message || 'Sintaks JSON tidak valid');
+      setError(err.message || 'Invalid JSON syntax');
     }
   };
 
@@ -46,9 +46,9 @@ export function JsonFormatter() {
     try {
       JSON.parse(input);
       setError(null);
-      alert('Sintaks JSON valid! Struktur data benar.');
+      alert('Valid JSON syntax! Data structure is well-formed.');
     } catch (err: any) {
-      setError(err.message || 'Sintaks JSON tidak valid');
+      setError(err.message || 'Invalid JSON syntax');
     }
   };
 
@@ -71,38 +71,38 @@ export function JsonFormatter() {
             onClick={() => formatJson(2)}
             className="px-3 py-1.5 font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors shadow-xs"
           >
-            Format (2 Spasi)
+            Format (2 Spaces)
           </button>
           <button
             onClick={() => formatJson(4)}
             className="px-3 py-1.5 font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100"
           >
-            Format (4 Spasi)
+            Format (4 Spaces)
           </button>
           <button
             onClick={minifyJson}
             className="px-3 py-1.5 font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 flex items-center gap-1"
           >
             <Minimize className="w-3.5 h-3.5" />
-            Minify (1 Baris)
+            Minify (1 Line)
           </button>
           <button
             onClick={validateJson}
             className="px-3 py-1.5 font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 flex items-center gap-1"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-orange-500" />
-            Validasi
+            Validate
           </button>
         </div>
 
         <div className="flex items-center gap-2">
-          <CopyButton textToCopy={input} label="Salin JSON" />
+          <CopyButton textToCopy={input} label="Copy JSON" />
           <button
             onClick={handleDownload}
             className="px-3 py-1.5 font-semibold rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 flex items-center gap-1"
           >
             <Download className="w-3.5 h-3.5" />
-            Unduh .json
+            Download .json
           </button>
         </div>
       </div>
@@ -111,7 +111,7 @@ export function JsonFormatter() {
       {error && (
         <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
-          <span>Error Sintaks: {error}</span>
+          <span>Syntax Error: {error}</span>
         </div>
       )}
 
@@ -131,7 +131,7 @@ export function JsonFormatter() {
             setError(null);
           }}
           className="w-full p-4 font-mono text-xs sm:text-sm bg-transparent text-slate-800 dark:text-slate-100 focus:outline-none resize-y"
-          placeholder="Tempel data JSON di sini..."
+          placeholder="Paste JSON data here..."
         />
       </div>
     </div>

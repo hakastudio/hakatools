@@ -5,7 +5,7 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { Search } from 'lucide-react';
 
 export function FindReplace() {
-  const [text, setText] = useState('Google meluncurkan teknologi baru. Google selalu berkomitmen pada inovasi.');
+  const [text, setText] = useState('Google launches new technology. Google is always committed to innovation.');
   const [searchQuery, setSearchQuery] = useState('Google');
   const [replacement, setReplacement] = useState('DeepMind');
   const [matchCase, setMatchCase] = useState(false);
@@ -43,25 +43,25 @@ export function FindReplace() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-              Teks yang Dicari
+              Find Text
             </label>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Kata yang ingin diganti..."
+              placeholder="Text or pattern to find..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200"
             />
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-              Ganti Dengan
+              Replace With
             </label>
             <input
               type="text"
               value={replacement}
               onChange={(e) => setReplacement(e.target.value)}
-              placeholder="Kata pengganti baru..."
+              placeholder="Replacement text..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200"
             />
           </div>
@@ -77,7 +77,7 @@ export function FindReplace() {
                 onChange={(e) => setMatchCase(e.target.checked)}
                 className="rounded text-orange-600 focus:ring-orange-500"
               />
-              Peka Huruf Besar/Kecil (Match Case)
+              Case Sensitive (Match Case)
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer text-slate-700 dark:text-slate-300 font-medium">
               <input
@@ -92,14 +92,14 @@ export function FindReplace() {
 
           <div className="flex items-center gap-3">
             <span className="text-slate-500 font-medium">
-              Ditemukan: <strong className="text-orange-600 dark:text-orange-400">{matchCount}</strong> kecocokan
+              Found: <strong className="text-orange-600 dark:text-orange-400">{matchCount}</strong> matches
             </span>
             <button
               onClick={handleReplaceAll}
               disabled={matchCount === 0}
               className="px-4 py-2 rounded-xl bg-orange-600 text-white font-semibold hover:bg-orange-700 disabled:opacity-40 transition-colors shadow-xs"
             >
-              Ganti Semua
+              Replace All
             </button>
           </div>
         </div>
@@ -108,8 +108,8 @@ export function FindReplace() {
       {/* Text Area */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500">
-          <span>Konten Teks</span>
-          <CopyButton textToCopy={text} label="Salin Teks" />
+          <span>Text Content</span>
+          <CopyButton textToCopy={text} label="Copy Text" />
         </div>
         <textarea
           rows={7}

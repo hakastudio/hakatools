@@ -28,7 +28,7 @@ export function AspectRatioCalculator() {
     <div className="space-y-6">
       {/* Presets */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-500 mr-2">Preset Rasio Populer:</span>
+        <span className="text-xs font-semibold text-slate-500 mr-2">Popular Ratio Presets:</span>
         <button
           onClick={() => setPreset(16, 9)}
           className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
@@ -57,7 +57,7 @@ export function AspectRatioCalculator() {
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
           }`}
         >
-          4:3 (Standar Foto)
+          4:3 (Standard Photo)
         </button>
         <button
           onClick={() => setPreset(1, 1)}
@@ -67,7 +67,7 @@ export function AspectRatioCalculator() {
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
           }`}
         >
-          1:1 (Persegi / Feed)
+          1:1 (Square / Feed)
         </button>
         <button
           onClick={() => setPreset(21, 9)}
@@ -86,7 +86,7 @@ export function AspectRatioCalculator() {
         <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
           <div className="grid grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-semibold mb-1">Rasio Lebar (W)</label>
+              <label className="block font-semibold mb-1">Ratio Width (W)</label>
               <input
                 type="number"
                 value={ratioW}
@@ -95,7 +95,7 @@ export function AspectRatioCalculator() {
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">Rasio Tinggi (H)</label>
+              <label className="block font-semibold mb-1">Ratio Height (H)</label>
               <input
                 type="number"
                 value={ratioH}
@@ -108,7 +108,7 @@ export function AspectRatioCalculator() {
           <div className="pt-2 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-4 text-xs">
             <div>
               <label className="block font-semibold text-orange-600 dark:text-orange-400 mb-1">
-                Lebar Baru (Piksel)
+                New Width (Pixels)
               </label>
               <input
                 type="number"
@@ -119,7 +119,7 @@ export function AspectRatioCalculator() {
             </div>
             <div>
               <label className="block font-semibold text-orange-600 dark:text-orange-400 mb-1">
-                Tinggi Baru (Piksel)
+                New Height (Pixels)
               </label>
               <input
                 type="number"
@@ -134,7 +134,7 @@ export function AspectRatioCalculator() {
         {/* Visual Box Preview */}
         <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex flex-col items-center justify-center space-y-3 shadow-xs">
           <div className="text-xs font-semibold text-slate-500">
-            Pratinjau Proporsi ({ratioW}:{ratioH})
+            Proportion Preview ({ratioW}:{ratioH})
           </div>
           <div
             style={{

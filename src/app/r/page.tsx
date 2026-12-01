@@ -1,15 +1,13 @@
 'use client';
 
 import React, { useEffect, useState, Suspense } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ExternalLink, ShieldCheck, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
 
 function RedirectContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const [targetUrl, setTargetUrl] = useState<string>('');
-  const [countdown, setCountdown] = useState<number>(1);
   const [error, setError] = useState<string>('');
 
   useEffect(() => {
@@ -28,7 +26,7 @@ function RedirectContent() {
     }
 
     if (!raw) {
-      setError('Tautan tujuan tidak ditemukan / Destination URL not found');
+      setError('Destination URL not found.');
       return;
     }
 
@@ -47,7 +45,7 @@ function RedirectContent() {
     try {
       const parsed = new URL(decoded);
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        setError('Protokol URL tidak aman / Insecure URL protocol');
+        setError('Insecure or unsupported URL protocol.');
         return;
       }
       setTargetUrl(decoded);
@@ -55,11 +53,10 @@ function RedirectContent() {
       try {
         window.location.replace(decoded);
       } catch {
-        // fallback to standard assign
         window.location.href = decoded;
       }
     } catch {
-      setError('Format tautan tidak valid / Invalid URL format');
+      setError('Invalid URL format.');
       return;
     }
   }, [searchParams]);
@@ -91,14 +88,14 @@ function RedirectContent() {
           <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 mx-auto flex items-center justify-center">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold text-zinc-950 dark:text-white">Tautan Tidak Ditemukan</h1>
+          <h1 className="text-xl font-bold text-zinc-950 dark:text-white">Link Not Found</h1>
           <p className="text-xs text-zinc-500 leading-relaxed">{error}</p>
           <div className="pt-2">
             <Link
               href="/tools/url-shortener"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs transition-colors"
             >
-              Buat Tautan Baru di HakaTools
+              Create a New Link on HakaTools
             </Link>
           </div>
         </div>
@@ -119,17 +116,16 @@ function RedirectContent() {
             HakaTools Redirect
           </span>
           <h1 className="text-2xl font-extrabold text-zinc-950 dark:text-white tracking-tight">
-            Mengarahkan Anda ke Tujuan...
+            Redirecting to Destination...
           </h1>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Redirecting to destination safely in{' '}
-            <span className="font-bold text-orange-600 dark:text-orange-400">{countdown}s</span>
+            Taking you directly to your target URL automatically.
           </p>
         </div>
 
         {targetUrl && (
           <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 text-left space-y-1">
-            <div className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Domain Tujuan</div>
+            <div className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Destination Host</div>
             <div className="font-mono font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">
               {hostname || targetUrl}
             </div>
@@ -143,13 +139,13 @@ function RedirectContent() {
             rel="noopener noreferrer"
             className="w-full py-3.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-orange-600/20 cursor-pointer"
           >
-            <span>Lanjutkan Sekarang</span>
+            <span>Continue Now</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400">
             <ShieldCheck className="w-3.5 h-3.5 text-orange-500" />
-            <span>Tautan aman bebas pelacak iklan pop-up</span>
+            <span>Safe direct redirect with zero ad pop-ups</span>
           </div>
         </div>
       </div>

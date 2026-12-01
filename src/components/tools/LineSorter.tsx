@@ -3,15 +3,9 @@
 import React, { useState } from 'react';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { Trash2 } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
 
 export function LineSorter() {
-  const { lang } = useLanguage();
-  const defaultText = lang === 'en'
-    ? 'Orange\nApple\nMango\nApple\nBanana\nWatermelon\nOrange'
-    : 'Jeruk\nApel\nMangga\nApel\nPisang\nSemangka\nJeruk';
-
-  const [text, setText] = useState(defaultText);
+  const [text, setText] = useState('Orange\nApple\nMango\nApple\nBanana\nWatermelon\nOrange');
 
   const lines = text.split('\n');
   const lineCount = text.length > 0 ? lines.length : 0;
@@ -54,52 +48,52 @@ export function LineSorter() {
           onClick={handleRemoveDuplicates}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-500 transition-colors shadow-xs cursor-pointer"
         >
-          {lang === 'en' ? 'Remove Duplicates' : 'Hapus Duplikat'}
+          Remove Duplicates
         </button>
         <button
           onClick={handleSortAZ}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
         >
-          {lang === 'en' ? 'Sort A-Z' : 'Urutkan A-Z'}
+          Sort A-Z
         </button>
         <button
           onClick={handleSortZA}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
         >
-          {lang === 'en' ? 'Sort Z-A' : 'Urutkan Z-A'}
+          Sort Z-A
         </button>
         <button
           onClick={handleSortLength}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
         >
-          {lang === 'en' ? 'Sort by Length' : 'Urut Panjang Karakter'}
+          Sort by Length
         </button>
         <button
           onClick={handleRemoveEmpty}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
         >
-          {lang === 'en' ? 'Remove Empty Lines' : 'Hapus Baris Kosong'}
+          Remove Empty Lines
         </button>
         <button
           onClick={handleTrimLines}
           className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
         >
-          {lang === 'en' ? 'Trim Spaces' : 'Trim Spasi'}
+          Trim Spaces
         </button>
       </div>
 
       {/* Textarea */}
       <div className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
         <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-50 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-zinc-700 text-xs text-zinc-500">
-          <span>{lang === 'en' ? `Total: ${lineCount} Lines` : `Total: ${lineCount} Baris`}</span>
+          <span>Total: {lineCount} Lines</span>
           <div className="flex items-center gap-2">
-            <CopyButton textToCopy={text} label={lang === 'en' ? 'Copy Lines' : 'Salin Baris'} />
+            <CopyButton textToCopy={text} label="Copy Lines" />
             <button
               onClick={() => setText('')}
               className="inline-flex items-center gap-1 text-rose-500 hover:underline text-xs cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              {lang === 'en' ? 'Clear' : 'Kosongkan'}
+              Clear
             </button>
           </div>
         </div>
@@ -107,11 +101,10 @@ export function LineSorter() {
           rows={10}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Masukkan baris data Anda di sini..."
+          placeholder="Enter your lines of data here..."
           className="w-full p-4 font-mono text-sm bg-transparent text-slate-800 dark:text-slate-200 focus:outline-none resize-y"
         />
       </div>
     </div>
   );
 }
-

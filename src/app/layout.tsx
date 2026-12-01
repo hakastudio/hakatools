@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | HakaTools.net',
   },
   description:
-    'HakaTools.net — 34+ free online micro-tools for developers, writers, and businesses. JPG to PDF, Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, password generator. 100% client-side, zero server uploads.',
+    'HakaTools.net — 42+ free online micro-tools for developers, writers, and businesses. JPG to PDF, Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, password generator. 100% client-side, zero server uploads.',
   keywords: [
     'hakatools',
     'hakatools.net',
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     'hash generator',
     'base64 encoder',
     'jwt decoder',
-    'tools indonesia',
+    'developer tools online',
     'free online tools',
-    'tools converter online',
+    'online file converter',
   ],
   authors: [{ name: 'HakaTools Engineering Team', url: 'https://hakatools.net/about' }],
   creator: 'HakaTools.net',
@@ -63,11 +63,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'HakaTools.net — Free Online Micro-Tools Suite',
     description:
-      '34+ free client-side tools: JPG/Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, image compressor, and more. Zero server uploads.',
+      '42+ free client-side tools: JPG/Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, image compressor, and more. Zero server uploads.',
     url: 'https://hakatools.net',
     siteName: 'HakaTools.net',
-    locale: 'id_ID',
-    alternateLocale: 'en_US',
+    locale: 'en_US',
     type: 'website',
     images: [
       {
@@ -82,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@hakatools',
     title: 'HakaTools.net — Free Online Micro-Tools',
-    description: '34+ free micro tools: JPG to PDF, QRIS, URL Shortener, JSON, QR Code — zero server uploads.',
+    description: '42+ free micro tools: JPG to PDF, QRIS, URL Shortener, JSON, QR Code — zero server uploads.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -121,7 +120,7 @@ export default function RootLayout({
     '@type': 'WebSite',
     name: 'HakaTools.net',
     url: 'https://hakatools.net',
-    description: '34+ free online micro-tools: JPG to PDF, Word to PDF, QRIS generator, URL shortener, QR code, JSON formatter, and more. 100% client-side processing.',
+    description: '42+ free online micro-tools: JPG to PDF, Word to PDF, QRIS generator, URL shortener, QR code, JSON formatter, and more. 100% client-side processing.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -142,7 +141,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="id" className={fontSans.variable} suppressHydrationWarning>
+    <html lang="en" className={fontSans.variable} suppressHydrationWarning>
       <head>
         {/* Google AdSense */}
         <script

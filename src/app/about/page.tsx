@@ -50,7 +50,7 @@ export default function AboutPage() {
   ];
 
   const stats = [
-    { value: '34+', labelKey: 'about.tools_label' },
+    { value: '42+', labelKey: 'about.tools_label' },
     { value: '100%', labelKey: 'about.users_label' },
     { value: '0 ms', labelKey: 'stat.latency_label' },
     { value: '∞', labelKey: 'stat.free_label' },

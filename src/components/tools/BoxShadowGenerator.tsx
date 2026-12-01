@@ -38,7 +38,7 @@ export function BoxShadowGenerator() {
     <div className="space-y-6">
       {/* Presets */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-500 mr-2">Preset Cepat:</span>
+        <span className="text-xs font-semibold text-slate-500 mr-2">Quick Presets:</span>
         <button
           onClick={() => setPreset('subtle')}
           className="px-3 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-200"
@@ -49,13 +49,13 @@ export function BoxShadowGenerator() {
           onClick={() => setPreset('card')}
           className="px-3 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-200"
         >
-          Card Modern
+          Modern Card
         </button>
         <button
           onClick={() => setPreset('elevated')}
           className="px-3 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-200"
         >
-          Elevated (Mengambang)
+          Elevated (Floating)
         </button>
         <button
           onClick={() => setPreset('glow')}
@@ -146,7 +146,7 @@ export function BoxShadowGenerator() {
 
           <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700 text-xs">
             <div className="flex items-center gap-2">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">Warna:</label>
+              <label className="font-semibold text-slate-700 dark:text-slate-300">Color:</label>
               <input
                 type="color"
                 value={color}
@@ -162,7 +162,7 @@ export function BoxShadowGenerator() {
                 onChange={(e) => setIsInset(e.target.checked)}
                 className="rounded text-orange-600 focus:ring-orange-500"
               />
-              Inset (Bayangan Dalam)
+              Inset (Inner Shadow)
             </label>
           </div>
         </div>
@@ -175,7 +175,7 @@ export function BoxShadowGenerator() {
               className="w-44 h-44 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center text-center p-4 transition-all duration-100"
             >
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Pratinjau Elemen
+                Element Preview
               </span>
             </div>
           </div>
@@ -185,7 +185,7 @@ export function BoxShadowGenerator() {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 CSS Snippet
               </span>
-              <CopyButton textToCopy={`box-shadow: ${shadowCss};`} label="Salin CSS" />
+              <CopyButton textToCopy={`box-shadow: ${shadowCss};`} label="Copy CSS" />
             </div>
             <pre className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl font-mono text-xs text-orange-600 dark:text-orange-400 overflow-x-auto">
               box-shadow: {shadowCss};

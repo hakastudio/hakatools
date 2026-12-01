@@ -3,16 +3,16 @@ import { BLOG_POSTS } from '@/lib/blog-data';
 import { BlogIndexContent } from '@/components/blog/BlogIndexContent';
 
 export const metadata: Metadata = {
-  title: 'Blog & Panduan Produktivitas Digital — HakaTools.net',
+  title: 'Blog & Digital Productivity Guides — HakaTools.net',
   description:
-    'Kumpulan artikel edukatif, panduan PDF, tips QRIS, optimasi performa web, dan keamanan data digital yang ditulis praktis dan mudah dipahami.',
+    'Educational articles, PDF handling guides, QRIS merchant tips, web performance optimization, and practical digital privacy tutorials.',
   alternates: {
     canonical: 'https://hakatools.net/blog',
   },
   openGraph: {
-    title: 'Blog & Panduan Produktivitas Digital — HakaTools.net',
+    title: 'Blog & Digital Productivity Guides — HakaTools.net',
     description:
-      'Kumpulan artikel edukatif, panduan PDF, tips QRIS, optimasi performa web, dan keamanan data digital.',
+      'Educational articles, PDF handling guides, QRIS merchant tips, web performance optimization, and digital privacy tutorials.',
     url: 'https://hakatools.net/blog',
     type: 'website',
   },
@@ -24,7 +24,7 @@ export default function BlogIndexPage() {
     '@type': 'Blog',
     name: 'HakaTools Blog & Guides',
     url: 'https://hakatools.net/blog',
-    description: 'Panduan praktis seputar alat digital, konversi file, privasi data, dan produktivitas online.',
+    description: 'Practical guides covering digital utilities, file conversions, data privacy, and online productivity.',
     publisher: {
       '@type': 'Organization',
       name: 'HakaTools.net',

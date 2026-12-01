@@ -6,23 +6,19 @@ import {
   Download,
   Copy,
   Check,
-  RefreshCw,
   ArrowRightLeft,
-  FileCode,
   Table,
 } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
 import { useToast } from '@/components/ui/Toast';
 
 const SAMPLE_JSON = `[
-  { "id": 101, "nama": "Ahmad Rizky", "posisi": "Frontend Developer", "kota": "Jakarta", "gaji": 12500000 },
-  { "id": 102, "nama": "Siti Sarah", "posisi": "UI/UX Designer", "kota": "Bandung", "gaji": 11000000 },
-  { "id": 103, "nama": "Budi Pratama", "posisi": "Project Manager", "kota": "Surabaya", "gaji": 18000000 },
-  { "id": 104, "nama": "Dewi Anggraini", "posisi": "DevOps Engineer", "kota": "Yogyakarta", "gaji": 16000000 }
+  { "id": 101, "name": "Alex Rivera", "role": "Frontend Developer", "city": "New York", "salary": 95000 },
+  { "id": 102, "name": "Sarah Chen", "role": "UI/UX Designer", "city": "San Francisco", "salary": 88000 },
+  { "id": 103, "name": "Michael Brown", "role": "Project Manager", "city": "Austin", "salary": 115000 },
+  { "id": 104, "name": "Emily Davis", "role": "DevOps Engineer", "city": "Seattle", "salary": 108000 }
 ]`;
 
 export function JsonToCsvConverter() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [direction, setDirection] = useState<'json-to-csv' | 'csv-to-json'>('json-to-csv');
@@ -43,7 +39,7 @@ export function JsonToCsvConverter() {
       } else if (typeof parsed === 'object' && parsed !== null) {
         arr = [parsed as Record<string, unknown>];
       } else {
-        throw new Error('Input JSON harus berupa Array atau Object');
+        throw new Error('JSON input must be an Array or Object');
       }
 
       if (arr.length === 0) {
@@ -82,7 +78,7 @@ export function JsonToCsvConverter() {
       setError(null);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      setError(`Format JSON tidak valid: ${msg}`);
+      setError(`Invalid JSON format: ${msg}`);
       setOutputVal('');
       setTableData(null);
     }
@@ -97,7 +93,7 @@ export function JsonToCsvConverter() {
         .filter(Boolean);
 
       if (lines.length < 2) {
-        throw new Error('CSV harus memiliki minimal 1 baris header dan 1 baris data');
+        throw new Error('CSV must have at least 1 header row and 1 data row');
       }
 
       // Simple CSV parser supporting quotes
@@ -155,7 +151,7 @@ export function JsonToCsvConverter() {
       setError(null);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      setError(`Format CSV tidak valid: ${msg}`);
+      setError(`Invalid CSV format: ${msg}`);
       setOutputVal('');
       setTableData(null);
     }
@@ -181,7 +177,7 @@ export function JsonToCsvConverter() {
     if (!outputVal) return;
     await navigator.clipboard.writeText(outputVal);
     setCopied(true);
-    showToast(lang === 'en' ? 'Copied to clipboard!' : 'Hasil berhasil disalin!');
+    showToast('Copied to clipboard!');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -197,7 +193,7 @@ export function JsonToCsvConverter() {
     link.download = `data-${Date.now()}.${isCsv ? 'csv' : 'json'}`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast(lang === 'en' ? 'File downloaded!' : 'File berhasil diunduh!');
+    showToast('File downloaded!');
   };
 
   return (
@@ -207,7 +203,7 @@ export function JsonToCsvConverter() {
         <div className="flex items-center gap-2">
           <FileSpreadsheet className="w-5 h-5 text-orange-600" />
           <span className="font-bold text-sm text-zinc-900 dark:text-zinc-100">
-            {direction === 'json-to-csv' ? 'Konversi JSON ke CSV / Excel' : 'Konversi CSV ke Array JSON'}
+            {direction === 'json-to-csv' ? 'Convert JSON to CSV / Excel' : 'Convert CSV to JSON Array'}
           </span>
         </div>
 
@@ -218,14 +214,14 @@ export function JsonToCsvConverter() {
             className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-orange-500 hover:text-orange-600 transition-colors flex items-center gap-1.5"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
-            Tukar Mode ({direction === 'json-to-csv' ? 'CSV ➔ JSON' : 'JSON ➔ CSV'})
+            Switch Mode ({direction === 'json-to-csv' ? 'CSV ➔ JSON' : 'JSON ➔ CSV'})
           </button>
           <button
             type="button"
             onClick={() => setInputVal(SAMPLE_JSON)}
             className="px-3 py-2 rounded-xl text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
           >
-            Muat Sampel
+            Load Sample
           </button>
         </div>
       </div>
@@ -236,10 +232,10 @@ export function JsonToCsvConverter() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              {direction === 'json-to-csv' ? 'Input JSON Array' : 'Input Data CSV (Dipisahkan Koma)'}
+              {direction === 'json-to-csv' ? 'Input JSON Array' : 'Input CSV Data (Comma Separated)'}
             </label>
             <span className="text-[11px] text-zinc-400">
-              {inputVal.length} karakter
+              {inputVal.length} characters
             </span>
           </div>
           <textarea
@@ -248,8 +244,8 @@ export function JsonToCsvConverter() {
             onChange={(e) => setInputVal(e.target.value)}
             placeholder={
               direction === 'json-to-csv'
-                ? '[ { "id": 1, "nama": "Contoh" } ]'
-                : 'id,nama,kota\n1,Budi,Jakarta'
+                ? '[ { "id": 1, "name": "Example" } ]'
+                : 'id,name,city\n1,Alice,Seattle'
             }
             className="w-full p-3.5 rounded-2xl text-xs font-mono border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
           />
@@ -259,7 +255,7 @@ export function JsonToCsvConverter() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              {direction === 'json-to-csv' ? 'Hasil File CSV' : 'Hasil Objek JSON'}
+              {direction === 'json-to-csv' ? 'CSV Output' : 'JSON Array Output'}
             </label>
             <div className="flex items-center gap-2">
               <button
@@ -269,7 +265,7 @@ export function JsonToCsvConverter() {
                 className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1 disabled:opacity-40"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Tersalin' : 'Salin'}
+                {copied ? 'Copied' : 'Copy'}
               </button>
               <button
                 type="button"
@@ -278,7 +274,7 @@ export function JsonToCsvConverter() {
                 className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1 disabled:opacity-40"
               >
                 <Download className="w-3.5 h-3.5" />
-                Unduh File
+                Download File
               </button>
             </div>
           </div>
@@ -286,7 +282,7 @@ export function JsonToCsvConverter() {
             rows={10}
             readOnly
             value={outputVal}
-            placeholder="Hasil konversi akan tampil di sini..."
+            placeholder="Converted output will appear here..."
             className="w-full p-3.5 rounded-2xl text-xs font-mono border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-850 text-zinc-900 dark:text-zinc-100 focus:outline-none"
           />
         </div>
@@ -304,7 +300,7 @@ export function JsonToCsvConverter() {
           <div className="flex items-center gap-2">
             <Table className="w-4 h-4 text-orange-500" />
             <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
-              Pratinjau Tabel ({tableData.rows.length} Baris, {tableData.headers.length} Kolom)
+              Table Preview ({tableData.rows.length} Rows, {tableData.headers.length} Columns)
             </span>
           </div>
 

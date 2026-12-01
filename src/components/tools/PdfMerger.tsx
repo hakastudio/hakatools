@@ -3,18 +3,13 @@
 import React, { useState, useRef } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import {
-  FileText,
   Upload,
   ArrowUp,
   ArrowDown,
   Trash2,
   Combine,
   Scissors,
-  Download,
-  CheckCircle,
-  AlertCircle,
 } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
 import { useToast } from '@/components/ui/Toast';
 
 interface PdfFileItem {
@@ -26,7 +21,6 @@ interface PdfFileItem {
 }
 
 export function PdfMerger() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [mode, setMode] = useState<'merge' | 'split'>('merge');
@@ -67,14 +61,10 @@ export function PdfMerger() {
     }
 
     if (newItems.length === 0) {
-      showToast(lang === 'en' ? 'No valid PDF files selected' : 'File yang dipilih bukan PDF yang valid');
+      showToast('No valid PDF files selected');
     } else {
       setFiles((prev) => (mode === 'split' ? newItems.slice(0, 1) : [...prev, ...newItems]));
-      showToast(
-        lang === 'en'
-          ? `Added ${newItems.length} PDF file(s)`
-          : `Berhasil memuat ${newItems.length} file PDF`
-      );
+      showToast(`Added ${newItems.length} PDF file(s)`);
     }
 
     if (fileInputRef.current) {
@@ -111,7 +101,7 @@ export function PdfMerger() {
 
   const handleMerge = async () => {
     if (files.length < 2) {
-      showToast(lang === 'en' ? 'Select at least 2 PDF files to merge' : 'Pilih minimal 2 file PDF untuk digabungkan');
+      showToast('Select at least 2 PDF files to merge');
       return;
     }
 
@@ -134,10 +124,10 @@ export function PdfMerger() {
       link.click();
       URL.revokeObjectURL(url);
 
-      showToast(lang === 'en' ? 'PDF files successfully merged!' : 'File PDF berhasil digabungkan & diunduh!');
+      showToast('PDF files successfully merged!');
     } catch (err) {
       console.error(err);
-      showToast(lang === 'en' ? 'Failed to merge PDF files' : 'Gagal menggabungkan file PDF');
+      showToast('Failed to merge PDF files');
     } finally {
       setIsProcessing(false);
     }
@@ -145,7 +135,7 @@ export function PdfMerger() {
 
   const handleSplit = async () => {
     if (files.length === 0) {
-      showToast(lang === 'en' ? 'Select a PDF file to split' : 'Pilih file PDF untuk dipisah');
+      showToast('Select a PDF file to split');
       return;
     }
 
@@ -180,7 +170,7 @@ export function PdfMerger() {
       const selectedIndices = Array.from(pagesToExtract).sort((a, b) => a - b);
 
       if (selectedIndices.length === 0) {
-        showToast(lang === 'en' ? 'Invalid page range' : 'Rentang halaman tidak valid');
+        showToast('Invalid page range');
         setIsProcessing(false);
         return;
       }
@@ -198,14 +188,10 @@ export function PdfMerger() {
       link.click();
       URL.revokeObjectURL(url);
 
-      showToast(
-        lang === 'en'
-          ? `Extracted ${selectedIndices.length} pages!`
-          : `Berhasil mengekstrak ${selectedIndices.length} halaman PDF!`
-      );
+      showToast(`Extracted ${selectedIndices.length} page(s)!`);
     } catch (err) {
       console.error(err);
-      showToast(lang === 'en' ? 'Failed to extract PDF' : 'Gagal memisahkan file PDF');
+      showToast('Failed to extract PDF');
     } finally {
       setIsProcessing(false);
     }
@@ -234,7 +220,7 @@ export function PdfMerger() {
           }`}
         >
           <Combine className="w-4 h-4" />
-          {lang === 'en' ? 'Merge PDFs' : 'Gabung PDF'}
+          Merge PDFs
         </button>
         <button
           type="button"
@@ -249,7 +235,7 @@ export function PdfMerger() {
           }`}
         >
           <Scissors className="w-4 h-4" />
-          {lang === 'en' ? 'Split / Extract' : 'Pisah Halaman'}
+          Split / Extract
         </button>
       </div>
 
@@ -272,11 +258,11 @@ export function PdfMerger() {
         <div>
           <div className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
             {mode === 'merge'
-              ? 'Klik atau seret beberapa file PDF ke sini'
-              : 'Klik atau seret 1 file PDF yang ingin dipisah'}
+              ? 'Click or drag multiple PDF files here'
+              : 'Click or drag 1 PDF file to split'}
           </div>
           <p className="text-xs text-zinc-500 mt-1">
-            100% diproses di browser Anda secara offline — Dokumen pribadi Anda aman dan tidak pernah diunggah ke internet.
+            100% processed locally in your browser — Your private documents are never uploaded to any server.
           </p>
         </div>
       </div>
@@ -286,14 +272,14 @@ export function PdfMerger() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-              {mode === 'merge' ? `Daftar File (${files.length})` : 'File PDF Dipilih'}
+              {mode === 'merge' ? `File List (${files.length})` : 'Selected PDF File'}
             </span>
             <button
               type="button"
               onClick={() => setFiles([])}
               className="text-xs text-red-500 hover:underline"
             >
-              Hapus Semua
+              Remove All
             </button>
           </div>
 
@@ -312,7 +298,7 @@ export function PdfMerger() {
                       {file.name}
                     </div>
                     <div className="text-[11px] text-zinc-500 flex items-center gap-2 mt-0.5">
-                      <span>{file.pageCount} Halaman</span>
+                      <span>{file.pageCount} {file.pageCount === 1 ? 'Page' : 'Pages'}</span>
                       <span>•</span>
                       <span>{formatFileSize(file.size)}</span>
                     </div>
@@ -355,17 +341,17 @@ export function PdfMerger() {
           {mode === 'split' && (
             <div className="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-3">
               <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                Tentukan Nomor / Rentang Halaman yang Ingin Diambil
+                Specify Page Numbers / Ranges to Extract
               </label>
               <input
                 type="text"
                 value={splitPageRange}
                 onChange={(e) => setSplitPageRange(e.target.value)}
-                placeholder="Contoh: 1-3, 5, 8 (Maksimal total halaman: "
+                placeholder="Example: 1-3, 5, 8"
                 className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800"
               />
               <p className="text-[11px] text-zinc-500">
-                Total halaman dokumen ini: <strong>{files[0]?.pageCount || 0} halaman</strong>. Pisahkan dengan tanda koma atau tanda minus untuk rentang halaman.
+                Total pages in this document: <strong>{files[0]?.pageCount || 0} pages</strong>. Separate numbers with commas or hyphens for ranges.
               </p>
             </div>
           )}
@@ -380,7 +366,7 @@ export function PdfMerger() {
                 className="w-full py-3 px-4 rounded-2xl bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-colors"
               >
                 <Combine className="w-4 h-4" />
-                {isProcessing ? 'Menggabungkan PDF...' : `Gabungkan ${files.length} File PDF Menjadi Satu`}
+                {isProcessing ? 'Merging PDFs...' : `Merge ${files.length} PDF Files into One`}
               </button>
             ) : (
               <button
@@ -390,7 +376,7 @@ export function PdfMerger() {
                 className="w-full py-3 px-4 rounded-2xl bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition-colors"
               >
                 <Scissors className="w-4 h-4" />
-                {isProcessing ? 'Mengekstrak Halaman...' : 'Ekstrak & Unduh Halaman PDF Pilihan'}
+                {isProcessing ? 'Extracting Pages...' : 'Extract & Download Selected PDF Pages'}
               </button>
             )}
           </div>

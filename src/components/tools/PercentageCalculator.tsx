@@ -8,17 +8,17 @@ export function PercentageCalculator() {
 
   // Basic 1: What is X% of Y?
   const [x1, setX1] = useState<number>(15);
-  const [y1, setY1] = useState<number>(200000);
+  const [y1, setY1] = useState<number>(2000);
 
   // Basic 2: X is what % of Y?
   const [x2, setX2] = useState<number>(45);
   const [y2, setY2] = useState<number>(150);
 
   // Discount
-  const [origPrice, setOrigPrice] = useState<number>(500000);
+  const [origPrice, setOrigPrice] = useState<number>(500);
   const [disc1, setDisc1] = useState<number>(20);
   const [disc2, setDisc2] = useState<number>(10);
-  const [tax, setTax] = useState<number>(11);
+  const [tax, setTax] = useState<number>(10);
 
   // Change
   const [fromVal, setFromVal] = useState<number>(100);
@@ -41,14 +41,14 @@ export function PercentageCalculator() {
   return (
     <div className="space-y-6">
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800 text-sm font-semibold">
+      <div className="flex flex-wrap border-b border-slate-200 dark:border-slate-800 text-sm font-semibold">
         <button
           onClick={() => setTab('basic')}
           className={`py-2.5 px-6 border-b-2 transition-colors ${
             tab === 'basic' ? 'border-orange-600 text-orange-600 dark:text-orange-400' : 'border-transparent text-slate-500'
           }`}
         >
-          Kalkulator Persen Dasar
+          Basic Percentage
         </button>
         <button
           onClick={() => setTab('discount')}
@@ -56,7 +56,7 @@ export function PercentageCalculator() {
             tab === 'discount' ? 'border-orange-600 text-orange-600 dark:text-orange-400' : 'border-transparent text-slate-500'
           }`}
         >
-          Diskon Belanja & Pajak
+          Shopping Discount &amp; Tax
         </button>
         <button
           onClick={() => setTab('change')}
@@ -64,7 +64,7 @@ export function PercentageCalculator() {
             tab === 'change' ? 'border-orange-600 text-orange-600 dark:text-orange-400' : 'border-transparent text-slate-500'
           }`}
         >
-          Kenaikan / Penurunan %
+          % Increase / Decrease
         </button>
       </div>
 
@@ -73,17 +73,17 @@ export function PercentageCalculator() {
           {/* Card 1 */}
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
             <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Berapa X% dari Nilai Y?
+              What is X% of Y?
             </h4>
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span>Berapa</span>
+              <span>What is</span>
               <input
                 type="number"
                 value={x1}
                 onChange={(e) => setX1(Number(e.target.value))}
                 className="w-24 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-center"
               />
-              <span>% dari</span>
+              <span>% of</span>
               <input
                 type="number"
                 value={y1}
@@ -93,24 +93,24 @@ export function PercentageCalculator() {
               <span>?</span>
             </div>
             <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">
-              Hasil: <strong className="text-orange-600 dark:text-orange-400 text-lg font-bold ml-2">{result1.toLocaleString('id-ID')}</strong>
+              Result: <strong className="text-orange-600 dark:text-orange-400 text-lg font-bold ml-2">{result1.toLocaleString('en-US')}</strong>
             </div>
           </div>
 
           {/* Card 2 */}
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
             <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              X adalah Berapa Persen dari Y?
+              X is What Percent of Y?
             </h4>
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span>Nilai</span>
+              <span>Value</span>
               <input
                 type="number"
                 value={x2}
                 onChange={(e) => setX2(Number(e.target.value))}
                 className="w-28 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-center"
               />
-              <span>adalah berapa % dari</span>
+              <span>is what % of</span>
               <input
                 type="number"
                 value={y2}
@@ -120,7 +120,7 @@ export function PercentageCalculator() {
               <span>?</span>
             </div>
             <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">
-              Hasil: <strong className="text-orange-600 dark:text-orange-400 text-lg font-bold ml-2">{result2.toFixed(2)}%</strong>
+              Result: <strong className="text-orange-600 dark:text-orange-400 text-lg font-bold ml-2">{result2.toFixed(2)}%</strong>
             </div>
           </div>
         </div>
@@ -130,7 +130,7 @@ export function PercentageCalculator() {
         <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs">
             <div>
-              <label className="block font-semibold mb-1">Harga Asli (Rp)</label>
+              <label className="block font-semibold mb-1">Original Price ($)</label>
               <input
                 type="number"
                 value={origPrice}
@@ -139,7 +139,7 @@ export function PercentageCalculator() {
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">Diskon Utama (%)</label>
+              <label className="block font-semibold mb-1">Primary Discount (%)</label>
               <input
                 type="number"
                 value={disc1}
@@ -148,7 +148,7 @@ export function PercentageCalculator() {
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">Diskon Tambahan (%)</label>
+              <label className="block font-semibold mb-1">Extra Discount (%)</label>
               <input
                 type="number"
                 value={disc2}
@@ -157,7 +157,7 @@ export function PercentageCalculator() {
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">Pajak PPN (%)</label>
+              <label className="block font-semibold mb-1">Sales Tax (%)</label>
               <input
                 type="number"
                 value={tax}
@@ -170,16 +170,16 @@ export function PercentageCalculator() {
           {/* Breakdown */}
           <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>Total Penghematan Diskon:</span>
-              <span className="font-semibold text-orange-600">Rp {Math.round(totalSaved).toLocaleString('id-ID')}</span>
+              <span>Total Discount Savings:</span>
+              <span className="font-semibold text-orange-600">${totalSaved.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-400">
-              <span>Nominal Pajak:</span>
-              <span>Rp {Math.round(taxAmount).toLocaleString('id-ID')}</span>
+              <span>Tax Amount:</span>
+              <span>${taxAmount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
             </div>
             <div className="flex justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-base font-bold text-slate-900 dark:text-slate-100">
-              <span>Harga Akhir yang Dibayar:</span>
-              <span className="text-orange-600 dark:text-orange-400">Rp {Math.round(finalPrice).toLocaleString('id-ID')}</span>
+              <span>Final Price to Pay:</span>
+              <span className="text-orange-600 dark:text-orange-400">${finalPrice.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
             </div>
           </div>
         </div>
@@ -189,7 +189,7 @@ export function PercentageCalculator() {
         <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-semibold mb-1">Nilai Awal</label>
+              <label className="block font-semibold mb-1">Initial Value</label>
               <input
                 type="number"
                 value={fromVal}
@@ -198,7 +198,7 @@ export function PercentageCalculator() {
               />
             </div>
             <div>
-              <label className="block font-semibold mb-1">Nilai Baru</label>
+              <label className="block font-semibold mb-1">New Value</label>
               <input
                 type="number"
                 value={toVal}
@@ -209,9 +209,9 @@ export function PercentageCalculator() {
           </div>
 
           <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm">
-            Perubahan Persentase:{' '}
+            Percentage Change:{' '}
             <strong className={`text-lg font-bold ml-2 ${changePercent >= 0 ? 'text-orange-600' : 'text-rose-600'}`}>
-              {changePercent >= 0 ? `+${changePercent.toFixed(2)}% (Kenaikan)` : `${changePercent.toFixed(2)}% (Penurunan)`}
+              {changePercent >= 0 ? `+${changePercent.toFixed(2)}% (Increase)` : `${changePercent.toFixed(2)}% (Decrease)`}
             </strong>
           </div>
         </div>

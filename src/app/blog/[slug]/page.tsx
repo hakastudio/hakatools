@@ -19,14 +19,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: 'Artikel Tidak Ditemukan | HakaTools.net',
+      title: 'Article Not Found | HakaTools.net',
     };
   }
 
   return {
     title: `${post.title} — HakaTools.net`,
     description: post.excerpt,
-    keywords: [...post.tags, ...post.tagsEn],
+    keywords: post.tags,
     alternates: {
       canonical: `https://hakatools.net/blog/${post.slug}`,
     },

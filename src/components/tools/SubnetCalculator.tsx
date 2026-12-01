@@ -52,7 +52,7 @@ export function SubnetCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Alamat IP (IPv4)
+            IP Address (IPv4)
           </label>
           <input
             type="text"
@@ -65,7 +65,7 @@ export function SubnetCalculator() {
 
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Prefix CIDR (Subnet Mask)
+            CIDR Prefix (Subnet Mask)
           </label>
           <select
             value={cidr}
@@ -105,7 +105,7 @@ export function SubnetCalculator() {
           </div>
 
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs sm:col-span-2">
-            <span className="text-[11px] font-bold text-orange-500 uppercase">Rentang Host Usable</span>
+            <span className="text-[11px] font-bold text-orange-500 uppercase">Usable Host IP Range</span>
             <div className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 mt-1">
               {subnetData.firstHost} — {subnetData.lastHost}
             </div>

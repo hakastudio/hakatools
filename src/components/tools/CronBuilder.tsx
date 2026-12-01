@@ -1,21 +1,19 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Clock, Copy, Check, Calendar, HelpCircle, Terminal } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { Clock, Copy, Check, Terminal } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 
 const PRESETS = [
-  { label: 'Setiap Menit', cron: '* * * * *', desc: 'Dijalankan setiap pergantian menit' },
-  { label: 'Setiap 15 Menit', cron: '*/15 * * * *', desc: 'Dijalankan setiap kelipatan 15 menit' },
-  { label: 'Setiap Jam (Menit 0)', cron: '0 * * * *', desc: 'Dijalankan setiap jam tepat (xx:00)' },
-  { label: 'Tengah Malam (00:00)', cron: '0 0 * * *', desc: 'Dijalankan setiap hari pukul 00:00' },
-  { label: 'Setiap Senin 09:00', cron: '0 9 * * 1', desc: 'Dijalankan setiap hari Senin pukul 09:00 pagi' },
-  { label: 'Tgl 1 Tiap Bulan (00:00)', cron: '0 0 1 * *', desc: 'Dijalankan tanggal 1 tiap awal bulan' },
+  { label: 'Every Minute', cron: '* * * * *', desc: 'Runs every minute' },
+  { label: 'Every 15 Minutes', cron: '*/15 * * * *', desc: 'Runs at 15-minute intervals' },
+  { label: 'Every Hour (:00)', cron: '0 * * * *', desc: 'Runs at the top of every hour' },
+  { label: 'Midnight (00:00)', cron: '0 0 * * *', desc: 'Runs daily at midnight (00:00)' },
+  { label: 'Every Monday 09:00', cron: '0 9 * * 1', desc: 'Runs every Monday at 09:00 AM' },
+  { label: '1st of Every Month', cron: '0 0 1 * *', desc: 'Runs at 00:00 on the 1st day of every month' },
 ];
 
 export function CronBuilder() {
-  const { lang } = useLanguage();
   const { showToast } = useToast();
 
   const [minute, setMinute] = useState('*/15');
@@ -32,41 +30,41 @@ export function CronBuilder() {
     let desc = '';
 
     // Minute
-    if (minute === '*') desc += 'Setiap menit';
-    else if (minute.startsWith('*/')) desc += `Setiap ${minute.slice(2)} menit`;
-    else desc += `Pada menit ke-${minute}`;
+    if (minute === '*') desc += 'Every minute';
+    else if (minute.startsWith('*/')) desc += `Every ${minute.slice(2)} minutes`;
+    else desc += `At minute ${minute}`;
 
     // Hour
-    if (hour === '*') desc += ', setiap jam';
-    else if (hour.startsWith('*/')) desc += `, setiap ${hour.slice(2)} jam`;
-    else desc += `, tepat pukul ${hour.padStart(2, '0')}:${minute.replace(/[^0-9]/g, '').padStart(2, '0') || '00'}`;
+    if (hour === '*') desc += ', every hour';
+    else if (hour.startsWith('*/')) desc += `, every ${hour.slice(2)} hours`;
+    else desc += `, at ${hour.padStart(2, '0')}:${minute.replace(/[^0-9]/g, '').padStart(2, '0') || '00'}`;
 
     // Day of Month
     if (dayOfMonth !== '*') {
-      desc += `, pada tanggal ${dayOfMonth}`;
+      desc += `, on day ${dayOfMonth} of the month`;
     }
 
     // Month
     if (month !== '*') {
-      const monthNames = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const mIdx = parseInt(month, 10);
-      desc += `, di bulan ${monthNames[mIdx] || month}`;
+      desc += `, in ${monthNames[mIdx] || `month ${month}`}`;
     }
 
     // Day of Week
     if (dayOfWeek !== '*') {
       const days: Record<string, string> = {
-        '0': 'Minggu',
-        '1': 'Senin',
-        '2': 'Selasa',
-        '3': 'Rabu',
-        '4': 'Kamis',
-        '5': 'Jumat',
-        '6': 'Sabtu',
-        '7': 'Minggu',
-        '1-5': 'Senin s/d Jumat (Hari Kerja)',
+        '0': 'Sunday',
+        '1': 'Monday',
+        '2': 'Tuesday',
+        '3': 'Wednesday',
+        '4': 'Thursday',
+        '5': 'Friday',
+        '6': 'Saturday',
+        '7': 'Sunday',
+        '1-5': 'Monday through Friday (Weekdays)',
       };
-      desc += `, hanya pada hari ${days[dayOfWeek] || `ke-${dayOfWeek}`}`;
+      desc += `, only on ${days[dayOfWeek] || `weekday ${dayOfWeek}`}`;
     }
 
     return desc;
@@ -75,7 +73,7 @@ export function CronBuilder() {
   const handleCopy = async () => {
     await navigator.clipboard.writeText(cronExpression);
     setCopied(true);
-    showToast(lang === 'en' ? 'Cron expression copied!' : 'Sintaks Cron berhasil disalin!');
+    showToast('Cron expression copied!');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -122,7 +120,7 @@ export function CronBuilder() {
             className="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-colors"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            {copied ? 'Tersalin!' : 'Salin Sintaks'}
+            {copied ? 'Copied!' : 'Copy Expression'}
           </button>
         </div>
 
@@ -139,14 +137,14 @@ export function CronBuilder() {
       {/* 5 Field Form Columns */}
       <div className="p-4 sm:p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-5">
         <h4 className="font-bold text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-          Kustomisasi 5 Parameter Waktu
+          Customize 5 Time Fields
         </h4>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Minute */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 space-y-2">
             <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              1. Menit (0-59)
+              1. Minute (0-59)
             </label>
             <input
               type="text"
@@ -171,7 +169,7 @@ export function CronBuilder() {
           {/* Hour */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 space-y-2">
             <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              2. Jam (0-23)
+              2. Hour (0-23)
             </label>
             <input
               type="text"
@@ -196,7 +194,7 @@ export function CronBuilder() {
           {/* Day of Month */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 space-y-2">
             <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              3. Tanggal (1-31)
+              3. Day (1-31)
             </label>
             <input
               type="text"
@@ -221,7 +219,7 @@ export function CronBuilder() {
           {/* Month */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 space-y-2">
             <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              4. Bulan (1-12)
+              4. Month (1-12)
             </label>
             <input
               type="text"
@@ -246,7 +244,7 @@ export function CronBuilder() {
           {/* Day of Week */}
           <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 space-y-2">
             <label className="block text-xs font-bold text-zinc-700 dark:text-zinc-300">
-              5. Hari (0-6 / Sen-Min)
+              5. Weekday (0-6 / Sun-Sat)
             </label>
             <input
               type="text"

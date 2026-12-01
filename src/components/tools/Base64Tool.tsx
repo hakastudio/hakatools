@@ -7,7 +7,7 @@ import { Upload, FileCode, Check } from 'lucide-react';
 export function Base64Tool() {
   const [tab, setTab] = useState<'text' | 'file'>('text');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-  const [textInput, setTextInput] = useState('Halo Indonesia! Selamat datang di MicroTools.');
+  const [textInput, setTextInput] = useState('Hello World! Welcome to HakaTools.');
   const [fileBase64, setFileBase64] = useState<string>('');
   const [fileName, setFileName] = useState<string>('');
 
@@ -30,7 +30,7 @@ export function Base64Tool() {
         );
       }
     } catch {
-      return 'Format Base64 tidak valid untuk di-decode';
+      return 'Invalid Base64 format for decoding';
     }
   }, [textInput, mode]);
 
@@ -57,7 +57,7 @@ export function Base64Tool() {
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
-          Konversi Teks
+          Text Conversion
         </button>
         <button
           onClick={() => setTab('file')}
@@ -67,7 +67,7 @@ export function Base64Tool() {
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
-          File / Gambar ke Base64
+          File / Image to Base64
         </button>
       </div>
 
@@ -83,7 +83,7 @@ export function Base64Tool() {
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
-              Encode (Teks → Base64)
+              Encode (Text → Base64)
             </button>
             <button
               onClick={() => setMode('decode')}
@@ -93,20 +93,20 @@ export function Base64Tool() {
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
-              Decode (Base64 → Teks)
+              Decode (Base64 → Text)
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                {mode === 'encode' ? 'Teks Asli' : 'String Base64'}
+                {mode === 'encode' ? 'Plain Text' : 'Base64 String'}
               </label>
               <textarea
                 rows={8}
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
-                placeholder="Masukkan input di sini..."
+                placeholder="Enter input here..."
                 className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono text-slate-800 dark:text-slate-100 focus:outline-none"
               />
             </div>
@@ -114,9 +114,9 @@ export function Base64Tool() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {mode === 'encode' ? 'Hasil Base64' : 'Hasil Teks Asli'}
+                  {mode === 'encode' ? 'Base64 Output' : 'Decoded Text Output'}
                 </label>
-                <CopyButton textToCopy={textOutput} label="Salin Hasil" />
+                <CopyButton textToCopy={textOutput} label="Copy Output" />
               </div>
               <textarea
                 rows={8}
@@ -132,9 +132,9 @@ export function Base64Tool() {
           <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center hover:border-orange-500 transition-colors bg-white dark:bg-slate-900">
             <Upload className="w-8 h-8 mx-auto text-orange-500 mb-2" />
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-              Pilih file atau gambar dari komputer
+              Select a file or image from your device
             </p>
-            <p className="text-xs text-slate-400 mt-1">PNG, JPG, SVG, WebP, PDF, dsb.</p>
+            <p className="text-xs text-slate-400 mt-1">PNG, JPG, SVG, WebP, PDF, etc.</p>
             <input
               type="file"
               onChange={handleFileUpload}
@@ -148,13 +148,13 @@ export function Base64Tool() {
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Data URI ({fileName})
                 </span>
-                <CopyButton textToCopy={fileBase64} label="Salin Base64 Data URL" />
+                <CopyButton textToCopy={fileBase64} label="Copy Base64 Data URL" />
               </div>
 
               {fileBase64.startsWith('data:image/') && (
                 <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={fileBase64} alt="Pratinjau" className="max-h-40 rounded shadow-xs" />
+                  <img src={fileBase64} alt="Preview" className="max-h-40 rounded shadow-xs" />
                 </div>
               )}
 

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { CopyButton } from '@/components/ui/CopyButton';
 
 export function HtmlEntityTool() {
-  const [input, setInput] = useState('<div class="box">Selamat Datang & Terima Kasih!</div>');
+  const [input, setInput] = useState('<div class="box">Welcome &amp; Thank You!</div>');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
 
   const output = React.useMemo(() => {
@@ -21,7 +21,7 @@ export function HtmlEntityTool() {
     <div className="space-y-6">
       {/* Mode Selector */}
       <div className="flex items-center gap-3">
-        <span className="text-xs font-semibold text-slate-500">Aksi:</span>
+        <span className="text-xs font-semibold text-slate-500">Action:</span>
         <button
           onClick={() => setMode('encode')}
           className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
@@ -47,23 +47,23 @@ export function HtmlEntityTool() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            {mode === 'encode' ? 'Karakter Teks / HTML' : 'Entitas HTML'}
+            {mode === 'encode' ? 'Text / Raw HTML Characters' : 'HTML Entities'}
           </label>
           <textarea
             rows={8}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono text-slate-800 dark:text-slate-100 focus:outline-none"
-            placeholder="Ketik di sini..."
+            placeholder="Type here..."
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-2">
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Hasil Konversi
+              Converted Output
             </label>
-            <CopyButton textToCopy={output} label="Salin Hasil" />
+            <CopyButton textToCopy={output} label="Copy Output" />
           </div>
           <textarea
             rows={8}

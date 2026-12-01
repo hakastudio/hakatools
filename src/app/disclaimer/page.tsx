@@ -1,10 +1,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { AlertCircle, ShieldAlert, FileWarning } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Penafian Resmi (Disclaimer) — HakaTools.net',
-  description: 'Pemberitahuan hukum, batasan tanggung jawab, dan penafian keakuratan alat di HakaTools.net.',
+  title: 'Disclaimer & Limitation of Liability — HakaTools.net',
+  description: 'Official legal notice, limitation of liability, and tool accuracy disclaimer for HakaTools.net.',
 };
 
 export default function DisclaimerPage() {
@@ -14,65 +14,64 @@ export default function DisclaimerPage() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800">
           <AlertCircle className="w-3.5 h-3.5" />
-          Penafian Hukum & Batasan Tanggung Jawab
+          Legal Disclaimer &amp; Limitation of Liability
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          Penafian Resmi (Disclaimer)
+          Official Disclaimer
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
-          Situs Resmi: <strong>hakatools.net</strong> • Terakhir diperbarui: 28 November 2026
+          Official Website: <strong>hakatools.net</strong> • Last updated: December 1, 2026
         </p>
       </div>
 
       <div className="prose dark:prose-invert max-w-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-8">
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            1. Tidak Ada Nasihat Profesional (Hukum, Finansial, atau Teknis Mutlak)
+            1. No Professional Advice (Legal, Financial, or Critical Engineering)
           </h2>
           <p>
-            Seluruh konten, kalkulator, dan konverter yang disediakan di <strong>HakaTools.net</strong> dihadirkan semata-mata untuk tujuan informasi umum dan alat bantu utilitas praktis sehari-hari. Peralatan di situs ini (seperti kalkulator diskon, kalkulator subnet IP, atau pembuat dokumen) <strong>tidak dapat dianggap sebagai pengganti nasihat profesional</strong> di bidang hukum, akuntansi, keuangan, perpajakan, atau arsitektur jaringan skala kritis.
+            All content, calculators, generators, and file converters provided on <strong>HakaTools.net</strong> are offered strictly for general informational purposes and practical everyday productivity. Tools on this platform (such as discount calculators, invoice generators, IP subnet calculators, or document converters) <strong>do not constitute and cannot substitute certified professional advice</strong> in law, accounting, finance, taxation, or mission-critical network architecture.
           </p>
           <p>
-            Sebelum menandatangani dokumen hukum resmi atau membuat keputusan finansial yang substansial, Anda disarankan untuk melakukan verifikasi silang dan berkonsultasi dengan profesional yang bersertifikasi.
+            Before executing legally binding contracts, submitting official financial filings, or deploying critical infrastructure, you are encouraged to cross-verify outputs and consult qualified professionals.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            2. Keakuratan Konversi & Hasil Keluaran (Output Accuracy)
+            2. Conversion &amp; Output Accuracy
           </h2>
           <p>
-            Meskipun tim rekayasa perangkat lunak HakaTools.net senantiasa berupaya menerapkan algoritma terbaik dan standar industri terpercaya (seperti Web Cryptography API, jsPDF, dan manipulasi piksel HTML5 Canvas):
+            While the HakaTools.net engineering team strives to implement reliable algorithms and recognized industry standards (such as Web Cryptography API, jsPDF, pdf-lib, and HTML5 Canvas pixel manipulation):
           </p>
           <ul className="list-disc pl-5 space-y-2">
-            <li>Kami tidak menjamin bahwa hasil konversi file (seperti JPG to PDF, Word to PDF, atau SVG to PNG) akan selalu mempertahankan keselarasan visual 100% identik pada setiap versi software pembaca pihak ketiga.</li>
-            <li>Hasil perhitungan matematis dan konversi unit satuan disajikan tanpa jaminan mutlak atas ketiadaan galat pembulatan (*floating point rounding errors*).</li>
+            <li>We do not guarantee that file conversions (such as JPG to PDF, Word to PDF, or SVG to PNG) will preserve 100% identical visual formatting across every third-party reader or operating system.</li>
+            <li>Mathematical calculations and unit conversions are provided without absolute warranty against minor floating-point rounding discrepancies.</li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            3. Penafian Tanggung Jawab atas Kehilangan Data & Kerusakan
+            3. Disclaimer of Liability for Data Loss
           </h2>
           <p>
-            Karena seluruh komputasi berjalan di sisi peramban pengguna (*client-side*):
+            Because all processing executes strictly inside the user&apos;s browser (client-side):
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>HakaTools.net tidak bertanggung jawab atas kegagalan peramban, *crash* memori perangkat akibat pengunggahan file gambar yang melampaui kapasitas RAM komputer pengguna, atau terhapusnya data sesi peramban.</li>
-            <li>Pengguna bertanggung jawab penuh untuk senantiasa memiliki salinan cadangan (*backup*) dari setiap file asli sebelum melakukan pengubahan ukuran, kompresi, atau manipulasi data di platform ini.</li>
+            <li>HakaTools.net is not liable for browser freezes, memory crashes triggered by loading oversized files exceeding local device RAM capacity, or unsaved session data loss.</li>
+            <li>Users remain solely responsible for maintaining backups of original files prior to compressing, merging, resizing, or modifying data on this platform.</li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            4. Tautan Menuju Situs Pihak Ketiga
+            4. External Third-Party Links
           </h2>
           <p>
-            Situs web HakaTools.net mungkin menyertakan tautan menuju dokumentasi atau platform pihak ketiga (seperti Vercel, Cloudflare, atau spesifikasi IETF RFC). Kami tidak memiliki kendali hukum, kewenangan, ataupun tanggung jawab atas isi konten dan kebijakan privasi situs eksternal tersebut.
+            HakaTools.net may reference or link to external documentation, third-party URL shortener providers, or technical specifications (such as Vercel, Cloudflare, or IETF RFC standards). We hold no legal control or responsibility over the content, uptime, or privacy practices of external websites.
           </p>
         </section>
       </div>
     </div>
   );
 }
-

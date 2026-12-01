@@ -20,10 +20,10 @@ export function CopyButton({
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const { showToast } = useToast();
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const buttonLabel = label ?? t('common.copy');
-  const successText = successMessage ?? (lang === 'en' ? 'Copied to clipboard!' : 'Teks berhasil disalin ke clipboard!');
+  const successText = successMessage ?? 'Copied to clipboard!';
 
   const handleCopy = async () => {
     if (!textToCopy) return;
@@ -33,7 +33,7 @@ export function CopyButton({
       showToast(successText, 'success');
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      showToast(lang === 'en' ? 'Failed to copy text.' : 'Gagal menyalin teks.', 'error');
+      showToast('Failed to copy text.', 'error');
     }
   };
 

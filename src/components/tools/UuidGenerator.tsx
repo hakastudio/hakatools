@@ -45,7 +45,7 @@ export function UuidGenerator() {
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
             <label className="font-semibold text-slate-700 dark:text-slate-300">
-              Jumlah UUID:
+              UUID Count:
             </label>
             <input
               type="number"
@@ -64,7 +64,7 @@ export function UuidGenerator() {
               onChange={(e) => setUppercase(e.target.checked)}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            Huruf Besar (UPPERCASE)
+            Uppercase (UPPERCASE)
           </label>
 
           <label className="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700 dark:text-slate-300">
@@ -74,7 +74,7 @@ export function UuidGenerator() {
               onChange={(e) => setRemoveHyphens(e.target.checked)}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            Tanpa Tanda Hubung (-)
+            Remove Hyphens (-)
           </label>
         </div>
 
@@ -83,15 +83,15 @@ export function UuidGenerator() {
           className="px-4 py-2 rounded-xl bg-orange-600 text-white font-semibold text-xs hover:bg-orange-700 transition-colors flex items-center gap-1.5 shadow-xs"
         >
           <RefreshCw className="w-3.5 h-3.5" />
-          Generate Ulang
+          Regenerate
         </button>
       </div>
 
       {/* UUID List Display */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500">
-          <span>Daftar {uuids.length} UUID v4 Unik</span>
-          <CopyButton textToCopy={uuids.join('\n')} label="Salin Semua UUID" />
+          <span>List of {uuids.length} Unique UUID v4s</span>
+          <CopyButton textToCopy={uuids.join('\n')} label="Copy All UUIDs" />
         </div>
         <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
           {uuids.map((id, index) => (

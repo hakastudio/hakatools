@@ -12,15 +12,15 @@ export function DeviceInspector() {
 
     const data: Record<string, string> = {
       'User Agent': navigator.userAgent,
-      'Sistem Operasi / Platform': navigator.platform || 'Tidak diketahui',
-      'Bahasa Browser': navigator.language || 'id-ID',
-      'Resolusi Layar Penuh': `${window.screen.width} x ${window.screen.height} px`,
-      'Resolusi Jendela Browser (Viewport)': `${window.innerWidth} x ${window.innerHeight} px`,
-      'Kedalaman Warna (Color Depth)': `${window.screen.colorDepth}-bit`,
+      'Operating System / Platform': navigator.platform || 'Unknown',
+      'Browser Language': navigator.language || 'en-US',
+      'Full Screen Resolution': `${window.screen.width} x ${window.screen.height} px`,
+      'Browser Window (Viewport)': `${window.innerWidth} x ${window.innerHeight} px`,
+      'Color Depth': `${window.screen.colorDepth}-bit`,
       'Device Pixel Ratio (DPR)': `${window.devicePixelRatio}x`,
-      'Status Online': navigator.onLine ? 'Terhubung (Online)' : 'Terputus (Offline)',
-      'Cookie Diaktifkan': navigator.cookieEnabled ? 'Ya' : 'Tidak',
-      'Jumlah Core CPU (Hardware Concurrency)': navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Core` : 'Tidak diketahui',
+      'Online Status': navigator.onLine ? 'Connected (Online)' : 'Disconnected (Offline)',
+      'Cookies Enabled': navigator.cookieEnabled ? 'Yes' : 'No',
+      'CPU Cores (Hardware Concurrency)': navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Cores` : 'Unknown',
     };
 
     setInfo(data);
@@ -40,14 +40,14 @@ export function DeviceInspector() {
           </div>
           <div>
             <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-              Spesifikasi Lingkungan Klien
+              Client Environment Specifications
             </h4>
             <p className="text-xs text-slate-500">
-              Data dibaca langsung dari objek navigator browser Anda
+              Data read directly from your local browser navigator object
             </p>
           </div>
         </div>
-        <CopyButton textToCopy={infoString} label="Salin Seluruh Info" />
+        <CopyButton textToCopy={infoString} label="Copy All Info" />
       </div>
 
       {/* Grid of specs */}

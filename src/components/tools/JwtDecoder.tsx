@@ -17,7 +17,7 @@ export function JwtDecoder() {
   const decodedData = React.useMemo(() => {
     if (!token.trim()) return null;
     const parts = token.trim().split('.');
-    if (parts.length < 2) return { error: 'Format token tidak valid (harus terdiri dari 3 bagian dipisah titik)' };
+    if (parts.length < 2) return { error: 'Invalid JWT format (must contain 3 dot-separated parts)' };
 
     try {
       const decodePart = (str: string) => {
@@ -46,7 +46,7 @@ export function JwtDecoder() {
 
       return { header, payload, signature, isExpired, expDate, iatDate, error: null };
     } catch (e: any) {
-      return { error: 'Gagal mendecode payload atau header: ' + e.message };
+      return { error: 'Failed to decode payload or header: ' + e.message };
     }
   }, [token, currentTime]);
 
@@ -55,13 +55,13 @@ export function JwtDecoder() {
       {/* Input */}
       <div>
         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-          Token JWT
+          JWT Token
         </label>
         <textarea
           rows={3}
           value={token}
           onChange={(e) => setToken(e.target.value)}
-          placeholder="Tempelkan token JWT di sini (header.payload.signature)..."
+          placeholder="Paste JWT token here (header.payload.signature)..."
           className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-800 dark:text-slate-100 focus:outline-none"
         />
       </div>
@@ -79,11 +79,11 @@ export function JwtDecoder() {
                 <div className="flex items-center gap-1.5 font-semibold">
                   {decodedData.isExpired ? (
                     <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400">
-                      <ShieldAlert className="w-4 h-4" /> Token Expired (Kedaluwarsa)
+                      <ShieldAlert className="w-4 h-4" /> Token Expired
                     </span>
                   ) : (
                     <span className="flex items-center gap-1 text-orange-600 dark:text-orange-400">
-                      <CheckCircle2 className="w-4 h-4" /> Token Aktif (Valid)
+                      <CheckCircle2 className="w-4 h-4" /> Token Active (Valid)
                     </span>
                   )}
                 </div>
@@ -92,7 +92,7 @@ export function JwtDecoder() {
             {decodedData.expDate && (
               <div className="text-slate-500 flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
-                Kedaluwarsa: {decodedData.expDate.toLocaleString('id-ID')}
+                Expires: {decodedData.expDate.toLocaleString('en-US')}
               </div>
             )}
           </div>
@@ -103,9 +103,9 @@ export function JwtDecoder() {
             <div className="p-4 rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-                  Header: Algoritma & Jenis
+                  Header: Algorithm &amp; Token Type
                 </span>
-                <CopyButton textToCopy={JSON.stringify(decodedData.header, null, 2)} label="Salin Header" />
+                <CopyButton textToCopy={JSON.stringify(decodedData.header, null, 2)} label="Copy Header" />
               </div>
               <pre className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl font-mono text-xs overflow-x-auto text-slate-800 dark:text-slate-200">
                 {JSON.stringify(decodedData.header, null, 2)}
@@ -116,9 +116,9 @@ export function JwtDecoder() {
             <div className="p-4 rounded-2xl border border-orange-200 dark:border-orange-900/60 bg-white dark:bg-slate-900 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">
-                  Payload: Data & Klaim
+                  Payload: Data &amp; Claims
                 </span>
-                <CopyButton textToCopy={JSON.stringify(decodedData.payload, null, 2)} label="Salin Payload" />
+                <CopyButton textToCopy={JSON.stringify(decodedData.payload, null, 2)} label="Copy Payload" />
               </div>
               <pre className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl font-mono text-xs overflow-x-auto text-slate-800 dark:text-slate-200">
                 {JSON.stringify(decodedData.payload, null, 2)}

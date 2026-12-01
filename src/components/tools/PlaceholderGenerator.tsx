@@ -53,7 +53,7 @@ export function PlaceholderGenerator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Lebar (Piksel)
+            Width (Pixels)
           </label>
           <input
             type="number"
@@ -65,7 +65,7 @@ export function PlaceholderGenerator() {
 
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Tinggi (Piksel)
+            Height (Pixels)
           </label>
           <input
             type="number"
@@ -77,7 +77,7 @@ export function PlaceholderGenerator() {
 
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Warna Latar:
+            Background Color:
           </label>
           <div className="flex items-center gap-2">
             <input
@@ -92,7 +92,7 @@ export function PlaceholderGenerator() {
 
         <div>
           <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Warna Teks:
+            Text Color:
           </label>
           <div className="flex items-center gap-2">
             <input
@@ -108,7 +108,7 @@ export function PlaceholderGenerator() {
 
       <div>
         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-          Teks Kustom (Kosongkan untuk menampilkan dimensi)
+          Custom Text (Leave blank to display dimensions)
         </label>
         <input
           type="text"
@@ -130,7 +130,7 @@ export function PlaceholderGenerator() {
           className="py-2.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs flex items-center gap-2 transition-colors shadow-xs"
         >
           <Download className="w-4 h-4" />
-          Unduh Gambar Placeholder PNG
+          Download PNG Placeholder
         </button>
       </div>
     </div>

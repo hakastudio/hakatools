@@ -81,22 +81,22 @@ export function LoremIpsumGenerator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-            Tipe Konten
+            Content Type
           </label>
           <select
             value={type}
             onChange={(e) => setType(e.target.value as any)}
             className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200"
           >
-            <option value="paragraphs">Paragraf</option>
-            <option value="sentences">Kalimat</option>
-            <option value="words">Kata</option>
+            <option value="paragraphs">Paragraphs</option>
+            <option value="sentences">Sentences</option>
+            <option value="words">Words</option>
           </select>
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-            Jumlah ({type})
+            Amount ({type})
           </label>
           <input
             type="number"
@@ -114,7 +114,7 @@ export function LoremIpsumGenerator() {
             className="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs"
           >
             <Sparkles className="w-4 h-4" />
-            Buat Teks Baru
+            Generate New Text
           </button>
         </div>
       </div>
@@ -127,15 +127,15 @@ export function LoremIpsumGenerator() {
             onChange={(e) => setStartWithLorem(e.target.checked)}
             className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
           />
-          Mulai dengan &quot;Lorem ipsum dolor sit amet...&quot;
+          Start with &quot;Lorem ipsum dolor sit amet...&quot;
         </label>
       </div>
 
       {/* Output Area */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500">
-          <span>Hasil Lorem Ipsum ({output.split(/\s+/).filter(Boolean).length} Kata)</span>
-          <CopyButton textToCopy={output} label="Salin Teks" />
+          <span>Generated Lorem Ipsum ({output.split(/\s+/).filter(Boolean).length} Words)</span>
+          <CopyButton textToCopy={output} label="Copy Text" />
         </div>
         <div className="p-4 sm:p-6 text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line max-h-96 overflow-y-auto">
           {output}

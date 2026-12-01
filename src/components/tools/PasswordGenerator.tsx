@@ -61,10 +61,10 @@ export function PasswordGenerator() {
     if (/[0-9]/.test(pwd)) score++;
     if (/[^A-Za-z0-9]/.test(pwd)) score++;
 
-    if (score <= 2) return { text: 'Lemah', color: 'bg-rose-500', width: '25%' };
-    if (score <= 4) return { text: 'Sedang', color: 'bg-amber-500', width: '50%' };
-    if (score <= 5) return { text: 'Kuat', color: 'bg-orange-500', width: '75%' };
-    return { text: 'Sangat Kuat', color: 'bg-orange-600', width: '100%' };
+    if (score <= 2) return { text: 'Weak', color: 'bg-rose-500', width: '25%' };
+    if (score <= 4) return { text: 'Moderate', color: 'bg-amber-500', width: '50%' };
+    if (score <= 5) return { text: 'Strong', color: 'bg-orange-500', width: '75%' };
+    return { text: 'Very Strong', color: 'bg-orange-600', width: '100%' };
   };
 
   const strength = getStrength(password);
@@ -75,17 +75,17 @@ export function PasswordGenerator() {
       <div className="p-5 rounded-2xl border border-orange-200 dark:border-orange-900/60 bg-orange-50/40 dark:bg-orange-950/20 space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
-            Kata Sandi Acak Aman
+            Secure Random Password
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={handleRefresh}
               className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 transition-colors"
-              title="Buat Sandi Baru"
+              title="Generate New Password"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
-            <CopyButton textToCopy={password} label="Salin Sandi" />
+            <CopyButton textToCopy={password} label="Copy Password" />
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export function PasswordGenerator() {
         {/* Strength Meter Bar */}
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-semibold">
-            <span className="text-slate-500">Kekuatan:</span>
+            <span className="text-slate-500">Strength:</span>
             <span className="text-slate-700 dark:text-slate-300">{strength.text}</span>
           </div>
           <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -112,8 +112,8 @@ export function PasswordGenerator() {
       <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-5">
         <div>
           <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            <span>Panjang Karakter:</span>
-            <span className="font-mono text-orange-600 dark:text-orange-400 font-bold">{length} Karakter</span>
+            <span>Password Length:</span>
+            <span className="font-mono text-orange-600 dark:text-orange-400 font-bold">{length} Characters</span>
           </div>
           <input
             type="range"
@@ -136,7 +136,7 @@ export function PasswordGenerator() {
               onChange={(e) => { setIncludeUpper(e.target.checked); setTimeout(handleRefresh, 10); }}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            <span>Huruf Besar (A-Z)</span>
+            <span>Uppercase (A-Z)</span>
           </label>
           <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <input
@@ -145,7 +145,7 @@ export function PasswordGenerator() {
               onChange={(e) => { setIncludeLower(e.target.checked); setTimeout(handleRefresh, 10); }}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            <span>Huruf Kecil (a-z)</span>
+            <span>Lowercase (a-z)</span>
           </label>
           <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <input
@@ -154,7 +154,7 @@ export function PasswordGenerator() {
               onChange={(e) => { setIncludeNumbers(e.target.checked); setTimeout(handleRefresh, 10); }}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            <span>Angka (0-9)</span>
+            <span>Numbers (0-9)</span>
           </label>
           <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <input
@@ -163,7 +163,7 @@ export function PasswordGenerator() {
               onChange={(e) => { setIncludeSymbols(e.target.checked); setTimeout(handleRefresh, 10); }}
               className="rounded text-orange-600 focus:ring-orange-500"
             />
-            <span>Simbol Khusus (!@#$%)</span>
+            <span>Special Symbols (!@#$%)</span>
           </label>
         </div>
 
@@ -174,7 +174,7 @@ export function PasswordGenerator() {
             onChange={(e) => { setExcludeAmbiguous(e.target.checked); setTimeout(handleRefresh, 10); }}
             className="rounded text-orange-600 focus:ring-orange-500"
           />
-          <span>Hindari karakter membingungkan (i, l, 1, L, o, 0, O)</span>
+          <span>Exclude ambiguous characters (i, l, 1, L, o, 0, O)</span>
         </label>
       </div>
     </div>

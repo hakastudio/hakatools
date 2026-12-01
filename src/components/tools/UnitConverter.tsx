@@ -67,7 +67,7 @@ export function UnitConverter() {
 
     const res: Record<string, string> = {};
     Object.keys(units).forEach((u) => {
-      res[u] = (base / units[u]).toLocaleString('id-ID', { maximumFractionDigits: 6 });
+      res[u] = (base / units[u]).toLocaleString('en-US', { maximumFractionDigits: 6 });
     });
     return res;
   };
@@ -82,25 +82,25 @@ export function UnitConverter() {
           onClick={() => { setCategory('length'); setFromUnit('m'); }}
           className={`px-4 py-2 rounded-xl transition-all ${category === 'length' ? 'bg-white dark:bg-slate-900 text-orange-600 shadow-xs' : 'text-slate-600 dark:text-slate-400'}`}
         >
-          Panjang / Jarak
+          Length / Distance
         </button>
         <button
           onClick={() => { setCategory('weight'); setFromUnit('kg'); }}
           className={`px-4 py-2 rounded-xl transition-all ${category === 'weight' ? 'bg-white dark:bg-slate-900 text-orange-600 shadow-xs' : 'text-slate-600 dark:text-slate-400'}`}
         >
-          Berat / Massa
+          Weight / Mass
         </button>
         <button
           onClick={() => { setCategory('data'); setFromUnit('MB'); }}
           className={`px-4 py-2 rounded-xl transition-all ${category === 'data' ? 'bg-white dark:bg-slate-900 text-orange-600 shadow-xs' : 'text-slate-600 dark:text-slate-400'}`}
         >
-          Kapasitas Data (Bytes)
+          Data Storage (Bytes)
         </button>
         <button
           onClick={() => { setCategory('temp'); setFromUnit('C'); }}
           className={`px-4 py-2 rounded-xl transition-all ${category === 'temp' ? 'bg-white dark:bg-slate-900 text-orange-600 shadow-xs' : 'text-slate-600 dark:text-slate-400'}`}
         >
-          Suhu / Temperatur
+          Temperature
         </button>
       </div>
 
@@ -108,7 +108,7 @@ export function UnitConverter() {
       <div className="flex flex-wrap items-center gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
         <div className="flex-1 min-w-[140px]">
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Nilai
+            Value
           </label>
           <input
             type="number"
@@ -120,7 +120,7 @@ export function UnitConverter() {
 
         <div className="w-48">
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Dari Satuan
+            From Unit
           </label>
           <select
             value={fromUnit}

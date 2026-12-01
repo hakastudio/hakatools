@@ -111,10 +111,10 @@ export function ImageCompressor() {
         <label className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-orange-500 rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer bg-white dark:bg-slate-900 transition-colors">
           <Upload className="w-10 h-10 text-orange-500 mb-3" />
           <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-            Pilih Foto untuk Dikompres & Diubah Ukuran
+            Select Photo to Compress &amp; Resize
           </span>
           <span className="text-xs text-slate-400 mt-1">
-            Mendukung file JPG, PNG, atau WebP (100% diproses di browser)
+            Supports JPG, PNG, or WebP files (100% processed locally in your browser)
           </span>
           <input
             type="file"
@@ -129,7 +129,7 @@ export function ImageCompressor() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                <span>Kualitas Kompresi</span>
+                <span>Compression Quality</span>
                 <span>{quality}%</span>
               </div>
               <input
@@ -144,7 +144,7 @@ export function ImageCompressor() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Lebar Piksel ({width}px)
+                Pixel Width ({width}px)
               </label>
               <input
                 type="number"
@@ -156,14 +156,14 @@ export function ImageCompressor() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Format Output
+                Output Format
               </label>
               <select
                 value={format}
                 onChange={(e) => handleFormatChange(e.target.value as any)}
                 className="w-full p-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
               >
-                <option value="image/webp">WebP (Ukuran Paling Ringan)</option>
+                <option value="image/webp">WebP (Smallest File Size)</option>
                 <option value="image/jpeg">JPEG / JPG</option>
                 <option value="image/png">PNG</option>
               </select>
@@ -175,12 +175,12 @@ export function ImageCompressor() {
             <div className="flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-orange-500 shrink-0" />
               <span>
-                Ukuran Awal: <strong>{formatBytes(originalSize)}</strong> → Ukuran Baru: <strong>{formatBytes(compressedSize)}</strong>
+                Original Size: <strong>{formatBytes(originalSize)}</strong> → New Size: <strong>{formatBytes(compressedSize)}</strong>
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span className="bg-orange-600 text-white font-bold px-2.5 py-1 rounded-full text-xs">
-                Hemat {savedPercent}%
+                Saved {savedPercent}%
               </span>
               <a
                 href={compressedUrl}
@@ -188,7 +188,7 @@ export function ImageCompressor() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold transition-colors shadow-xs"
               >
                 <Download className="w-3.5 h-3.5" />
-                Unduh Gambar
+                Download Image
               </a>
             </div>
           </div>
@@ -196,7 +196,7 @@ export function ImageCompressor() {
           {/* Preview Image */}
           <div className="flex items-center justify-center p-4 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-h-80 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={compressedUrl || originalUrl} alt="Hasil Kompresi" className="max-h-72 object-contain rounded-lg shadow-sm" />
+            <img src={compressedUrl || originalUrl} alt="Compression Preview" className="max-h-72 object-contain rounded-lg shadow-sm" />
           </div>
         </div>
       )}

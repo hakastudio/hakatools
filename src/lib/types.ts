@@ -24,7 +24,7 @@ export interface ToolItem {
   englishLongDescription?: string;
   category: ToolCategory;
   icon: string;
-  badge?: 'Populer' | 'Baru' | 'Favorit' | 'Pro';
+  badge?: 'Popular' | 'New' | 'Favorite' | 'Pro' | 'Populer' | 'Baru' | 'Favorit';
   keywords: string[];
   features: string[];
   englishFeatures?: string[];

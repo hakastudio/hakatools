@@ -5,8 +5,8 @@ import * as Diff from 'diff';
 import { GitCompare } from 'lucide-react';
 
 export function TextDiffChecker() {
-  const [original, setOriginal] = useState('Next.js adalah framework React untuk produksi dengan performa tinggi.');
-  const [modified, setModified] = useState('Next.js adalah framework React modern untuk produksi dengan performa super cepat.');
+  const [original, setOriginal] = useState('Next.js is a React framework for production with high performance.');
+  const [modified, setModified] = useState('Next.js is a modern React framework for production with blazingly fast performance.');
   const [diffMode, setDiffMode] = useState<'words' | 'lines'>('words');
 
   const diffResult = React.useMemo(() => {
@@ -22,7 +22,7 @@ export function TextDiffChecker() {
       <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
         <span className="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
           <GitCompare className="w-4 h-4 text-orange-500" />
-          Mode Perbandingan:
+          Comparison Mode:
         </span>
         <div className="flex items-center gap-2">
           <button
@@ -33,7 +33,7 @@ export function TextDiffChecker() {
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
-            Berdasarkan Kata
+            By Words
           </button>
           <button
             onClick={() => setDiffMode('lines')}
@@ -43,7 +43,7 @@ export function TextDiffChecker() {
                 : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
-            Berdasarkan Baris
+            By Lines
           </button>
         </div>
       </div>
@@ -52,26 +52,26 @@ export function TextDiffChecker() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            Teks Asli / Versi Lama (Original)
+            Original Text / Old Version
           </label>
           <textarea
             rows={6}
             value={original}
             onChange={(e) => setOriginal(e.target.value)}
             className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
-            placeholder="Ketik teks asli..."
+            placeholder="Enter original text..."
           />
         </div>
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            Teks Revisi / Versi Baru (Modified)
+            Modified Text / New Version
           </label>
           <textarea
             rows={6}
             value={modified}
             onChange={(e) => setModified(e.target.value)}
             className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
-            placeholder="Ketik teks revisi baru..."
+            placeholder="Enter modified text..."
           />
         </div>
       </div>
@@ -79,13 +79,13 @@ export function TextDiffChecker() {
       {/* Visual Diff View */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
         <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-500">
-          <span>Highlight Perbedaan Visual</span>
+          <span>Visual Difference Highlight</span>
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1 text-orange-600 dark:text-orange-400">
-              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block" /> Ditambahkan
+              <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block" /> Added
             </span>
             <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" /> Dihapus
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" /> Removed
             </span>
           </div>
         </div>

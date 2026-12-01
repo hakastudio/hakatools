@@ -75,7 +75,7 @@ export function ColorConverter() {
         </div>
 
         <div className="flex items-center gap-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-xs">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Pilih Warna:</span>
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Pick Color:</span>
           <input
             type="color"
             value={hex}
@@ -91,7 +91,7 @@ export function ColorConverter() {
         <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase">HEX</span>
-            <CopyButton textToCopy={hex.toUpperCase()} label="Salin" />
+            <CopyButton textToCopy={hex.toUpperCase()} label="Copy" />
           </div>
           <div className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-100">
             {hex.toUpperCase()}
@@ -102,7 +102,7 @@ export function ColorConverter() {
         <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase">RGB</span>
-            <CopyButton textToCopy={rgbString} label="Salin" />
+            <CopyButton textToCopy={rgbString} label="Copy" />
           </div>
           <div className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-100">
             {rgbString}
@@ -113,7 +113,7 @@ export function ColorConverter() {
         <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase">HSL</span>
-            <CopyButton textToCopy={hslString} label="Salin" />
+            <CopyButton textToCopy={hslString} label="Copy" />
           </div>
           <div className="font-mono text-sm font-semibold text-slate-800 dark:text-slate-100">
             {hslString}
@@ -124,16 +124,16 @@ export function ColorConverter() {
       {/* WCAG Accessibility Contrast Checker */}
       <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
         <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-          Aksesibilitas Kontras Teks (WCAG)
+          Text Contrast Accessibility (WCAG)
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div
             style={{ backgroundColor: hex, color: '#ffffff' }}
             className="p-4 rounded-xl font-semibold text-sm flex items-center justify-between"
           >
-            <span>Teks Putih di Latar Ini</span>
+            <span>White Text on Background</span>
             <span className="text-xs font-mono bg-black/30 px-2 py-0.5 rounded">
-              {contrastWhite}:1 {Number(contrastWhite) >= 4.5 ? '✓ Lolos AA' : '✕ Gagal'}
+              {contrastWhite}:1 {Number(contrastWhite) >= 4.5 ? '✓ Pass AA' : '✕ Fail'}
             </span>
           </div>
 
@@ -141,9 +141,9 @@ export function ColorConverter() {
             style={{ backgroundColor: hex, color: '#000000' }}
             className="p-4 rounded-xl font-semibold text-sm flex items-center justify-between"
           >
-            <span>Teks Hitam di Latar Ini</span>
+            <span>Black Text on Background</span>
             <span className="text-xs font-mono bg-white/30 px-2 py-0.5 rounded">
-              {contrastBlack}:1 {Number(contrastBlack) >= 4.5 ? '✓ Lolos AA' : '✕ Gagal'}
+              {contrastBlack}:1 {Number(contrastBlack) >= 4.5 ? '✓ Pass AA' : '✕ Fail'}
             </span>
           </div>
         </div>

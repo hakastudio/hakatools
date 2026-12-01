@@ -1,11 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { ShieldCheck, Lock, EyeOff, ServerOff, Database, Scale, Globe2 } from 'lucide-react';
+import { ShieldCheck, EyeOff, ServerOff, Database } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Kebijakan Privasi (Privacy Policy) — HakaTools.net',
+  title: 'Privacy Policy — HakaTools.net',
   description:
-    'Kebijakan Privasi resmi HakaTools.net. Kami mematuhi UU Pelindungan Data Pribadi (UU PDP No. 27/2022) dan standar GDPR dengan arsitektur 100% Client-Side zero-retention.',
+    'Official Privacy Policy of HakaTools.net. We uphold GDPR and international personal data protection standards with a 100% Client-Side zero-retention architecture.',
 };
 
 export default function PrivacyPage() {
@@ -15,17 +15,17 @@ export default function PrivacyPage() {
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800">
           <ShieldCheck className="w-3.5 h-3.5" />
-          Standar Privasi Global & UU PDP RI
+          Global Privacy Standards &amp; GDPR Compliant
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          Kebijakan Privasi (Privacy Policy)
+          Privacy Policy
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
-          Domain Resmi: <strong>hakatools.net</strong> • Terakhir diperbarui: 28 November 2026 • Berlaku Efektif Segera
+          Official Domain: <strong>hakatools.net</strong> • Last updated: December 1, 2026 • Effective Immediately
         </p>
       </div>
 
-      {/* 3 Keunggulan Privasi Arsitektur */}
+      {/* 3 Core Architectural Privacy Guarantees */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2">
           <div className="w-8 h-8 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center">
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             Zero Server Uploads
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Semua file gambar (JPG to PDF), dokumen Word, dan teks rahasia diproses murni di memori browser Anda tanpa pernah diunggah ke internet.
+            All images (JPG to PDF), Word documents, PDFs, and confidential text are processed strictly inside your browser memory without ever uploading to the internet.
           </p>
         </div>
 
@@ -44,10 +44,10 @@ export default function PrivacyPage() {
             <Database className="w-4 h-4" />
           </div>
           <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">
-            Penyimpanan Lokal Saja
+            Local Storage Only
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Data preferensi tampilan (tema gelap atau bookmark alat favorit) hanya tersimpan di HTML5 LocalStorage peramban Anda sendiri.
+            UI preferences (dark mode or favorite tool bookmarks) are saved strictly inside your browser&apos;s local HTML5 LocalStorage on your own device.
           </p>
         </div>
 
@@ -56,105 +56,107 @@ export default function PrivacyPage() {
             <EyeOff className="w-4 h-4" />
           </div>
           <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">
-            Bebas Pelacak Pihak Ketiga
+            No Behavioral Trackers
           </h4>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Kami tidak menggunakan cookie pelacak lintas situs yang melanggar privasi atau menjual kebiasaan penjelajahan Anda ke pihak mana pun.
+            We do not deploy invasive cross-site behavioral tracking cookies or sell user browsing habits or document metadata to any third party.
           </p>
         </div>
       </div>
 
-      {/* Dokumen Hukum Lengkap */}
+      {/* Full Legal Document */}
       <div className="prose dark:prose-invert max-w-none text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-8">
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            1. Komitmen Privasi HakaTools.net
+            1. HakaTools.net Privacy Commitment
           </h2>
           <p>
-            Selamat datang di <strong>HakaTools.net</strong> (&quot;kami&quot;, &quot;layanan&quot;, atau &quot;platform&quot;). Kami menyadari sepenuhnya bahwa privasi Anda adalah hak asasi yang paling berharga. Kebijakan Privasi ini disusun sebagai bentuk transparansi penuh dan kepatuhan kami terhadap <strong>Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong> serta prinsip-prinsip <em>General Data Protection Regulation (GDPR)</em>.
+            Welcome to <strong>HakaTools.net</strong> (&quot;we&quot;, &quot;our&quot;, &quot;service&quot;, or &quot;platform&quot;). We strongly believe personal privacy is a fundamental right. This Privacy Policy outlines our transparent data handling practices in alignment with the <em>General Data Protection Regulation (GDPR)</em> and global personal data protection principles.
           </p>
           <p>
-            Prinsip utama HakaTools.net adalah <strong>&quot;Privacy by Design and by Default&quot;</strong>: kami membangun seluruh peralatan utilitas dengan arsitektur <em>Client-Side Computing</em> sehingga data pengguna tidak pernah melewati, diolah, atau disimpan pada server terpusat.
+            HakaTools.net is built on <strong>&quot;Privacy by Design and by Default&quot;</strong>: every utility is engineered with <em>Client-Side Computing</em> so your files, text, and sensitive tokens never pass through, get processed by, or reside on centralized servers.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            2. Klasifikasi Data & Mekanisme Pengolahan (Zero-Retention)
+            2. Data Classification &amp; Zero-Retention Processing
           </h2>
           <p>
-            Dalam menggunakan layanan di HakaTools.net, Anda berhak mengetahui secara rinci bagaimana setiap jenis data ditangani:
+            When using utilities on HakaTools.net, here is exactly how each category of data is handled:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>File Gambar & Dokumen (JPG to PDF, Image Compressor, Word to PDF):</strong> File gambar atau dokumen yang Anda pilih untuk dikonversi diproses sepenuhnya di dalam memori peramban (JavaScript Web APIs & HTML5 Canvas). File tidak pernah ditransmisikan keluar melalui koneksi internet. Saat Anda menutup tab peramban, seluruh data dalam memori tersebut langsung terhapus secara permanen.
+              <strong>Images &amp; Documents (JPG to PDF, Image Compressor, PDF Merger, Word to PDF):</strong> Files selected for conversion or editing are processed purely inside your browser memory using JavaScript Web APIs, WebAssembly, and HTML5 Canvas. Files are never transmitted over the network. Closing your browser tab permanently clears all processed data from memory.
             </li>
             <li>
-              <strong>Teks, Sandi, & Token JWT:</strong> Input teks pada penghitung kata, pengubah huruf, pembaca JWT, atau generator kata sandi diolah menggunakan fungsi matematika CPU perangkat lokal Anda. Kami tidak memiliki salinan, log, ataupun database penyimpanan teks Anda.
+              <strong>Text, Passwords &amp; JWT Tokens:</strong> Text inputs in our word counter, case converter, JWT decoder, or password generator run locally on your device CPU. We maintain zero copies, logs, or databases of your input strings.
             </li>
             <li>
-              <strong>Data Log Teknis Server Standar:</strong> Ketika Anda mengakses URL situs melalui peramban, server CDN kami (misalnya Cloudflare atau Vercel) secara otomatis menerima metadata jaringan standar HTTP (seperti alamat IP publik peramban Anda, jenis browser, dan kode status HTTP) untuk keperluan routing jaringan dan perlindungan terhadap serangan DDoS. Data teknis sementara ini tidak dihubungkan dengan identitas pribadi Anda.
+              <strong>Standard CDN Technical Metadata:</strong> When loading webpages through your browser, our CDN and edge hosting providers (Cloudflare / Vercel) automatically handle standard HTTP routing metadata (public IP address, browser user-agent, HTTP status) strictly for content delivery and DDoS mitigation. This transient network data is never paired with personal identity profiles.
             </li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            3. Penggunaan Teknologi Penyimpanan Lokal (HTML5 LocalStorage)
+            3. Browser Local Storage &amp; Advertising Cookies
           </h2>
           <p>
-            HakaTools.net <strong>TIDAK MENGGUNAKAN</strong> cookies iklan penargetan pihak ketiga (*third-party advertising cookies*). Kami hanya memanfaatkan fitur penyimpanan lokal peramban (*HTML5 LocalStorage*) yang bersifat lokal di gadget Anda untuk fungsi berikut:
+            HakaTools.net uses local browser storage (<em>HTML5 LocalStorage</em>) strictly on your device to remember your interface settings:
           </p>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2 not-prose text-xs">
             <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
               <span className="font-mono font-bold text-orange-600 dark:text-orange-400">theme</span>
-              <span className="text-slate-500">Mengingat pilihan mode tampilan gelap (Dark) atau terang (Light).</span>
+              <span className="text-slate-500">Remembers your preferred Dark or Light appearance mode.</span>
             </div>
             <div className="flex justify-between py-1">
-              <span className="font-mono font-bold text-orange-600 dark:text-orange-400">microtools_favorites</span>
-              <span className="text-slate-500">Menyimpan daftar ID alat yang Anda tandai sebagai favorit.</span>
+              <span className="font-mono font-bold text-orange-600 dark:text-orange-400">hakatools_favorites</span>
+              <span className="text-slate-500">Stores the list of tool IDs you have bookmarked as favorites.</span>
             </div>
           </div>
+          <p>
+            HakaTools.net may display third-party advertisements via Google AdSense. Google may use cookies to serve relevant ads based on a user&apos;s prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings (<a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:underline">https://www.google.com/settings/ads</a>).
+          </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            4. Hak-Hak Pengguna Berdasarkan Hukum Privasi
+            4. Your Privacy Rights
           </h2>
           <p>
-            Sesuai dengan regulasi pelindungan data pribadi yang berlaku, Anda memiliki hak penuh untuk:
+            Under applicable data protection regulations, you retain complete control and the right to:
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Menolak atau menghapus seluruh data LocalStorage kapan saja melalui menu pengaturan browser Anda.</li>
-            <li>Menggunakan seluruh peralatan kami secara anonim tanpa kewajiban menyerahkan alamat email, nomor telepon, atau data identitas lainnya.</li>
-            <li>Mengajukan pertanyaan atau laporan terkait praktik privasi kami melalui kontak resmi.</li>
+            <li>Clear or disable browser LocalStorage and cookies at any time through your browser settings.</li>
+            <li>Use every utility anonymously without registering accounts or sharing email addresses, phone numbers, or personal credentials.</li>
+            <li>Contact us directly with questions or requests regarding our privacy practices.</li>
           </ul>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            5. Keamanan Transmisi Data (SSL/TLS Encryption)
+            5. Transport Security (SSL/TLS Encryption)
           </h2>
           <p>
-            Semua komunikasi antara peramban Anda dan situs HakaTools.net dienkripsi secara ketat menggunakan protokol <strong>HTTPS (Transport Layer Security / TLS 1.3)</strong> bersertifikat SSL 256-bit standar industri perbankan untuk mencegah penyadapan *Man-in-the-Middle* (MitM).
+            All communication between your browser and HakaTools.net is strictly encrypted using <strong>HTTPS (Transport Layer Security / TLS 1.3)</strong> with industry-standard SSL certificates to prevent Man-in-the-Middle (MitM) interception.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-            6. Kontak Petugas Privasi Data
+            6. Privacy Contact Information
           </h2>
           <p>
-            Apabila Anda memiliki pertanyaan, klarifikasi, atau masukan terkait Kebijakan Privasi ini, silakan hubungi tim kepatuhan kami melalui:
+            If you have any questions, clarifications, or feedback regarding this Privacy Policy, please reach out to our compliance team at:
           </p>
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 not-prose text-xs space-y-1">
-            <div className="font-bold text-slate-900 dark:text-slate-100">Tim Kepatuhan Privasi HakaTools.net</div>
+            <div className="font-bold text-slate-900 dark:text-slate-100">HakaTools.net Privacy Compliance Team</div>
             <div className="text-slate-600 dark:text-slate-400">Email: <a href="mailto:privacy@hakatools.net" className="text-orange-600 hover:underline">privacy@hakatools.net</a> / <a href="mailto:support@hakatools.net" className="text-orange-600 hover:underline">support@hakatools.net</a></div>
-            <div className="text-slate-600 dark:text-slate-400">Situs Resmi: <a href="https://hakatools.net" className="text-orange-600 hover:underline">https://hakatools.net</a></div>
+            <div className="text-slate-600 dark:text-slate-400">Official Website: <a href="https://hakatools.net" className="text-orange-600 hover:underline">https://hakatools.net</a></div>
           </div>
         </section>
       </div>
     </div>
   );
 }
-

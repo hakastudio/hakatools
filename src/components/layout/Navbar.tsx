@@ -17,7 +17,6 @@ import {
   ExternalLink,
   Command,
   Sparkles,
-  Globe,
   BookOpen,
 } from 'lucide-react';
 import { TOOLS_LIST, CATEGORIES } from '@/lib/tools-data';
@@ -26,7 +25,7 @@ import { useLanguage } from '@/lib/i18n';
 
 export function Navbar() {
   const pathname = usePathname();
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -141,10 +140,10 @@ export function Navbar() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-orange-600 dark:group-hover:text-orange-400">
-                        {lang === 'en' ? tool.englishName : tool.name}
+                        {tool.englishName || tool.name}
                       </div>
                       <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                        {lang === 'en' ? (tool.englishDescription || tool.description) : tool.description}
+                        {tool.englishDescription || tool.description}
                       </div>
                     </div>
                   </Link>
@@ -205,22 +204,11 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Action Buttons: Language Switcher, Dark Mode & Mobile Menu */}
+          {/* Action Buttons: Dark Mode & Mobile Menu */}
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
-            <button
-              onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
-              aria-label="Ganti Bahasa / Switch Language"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-orange-500/40 text-xs font-semibold shadow-xs transition-colors"
-              title={lang === 'id' ? 'Switch to English' : 'Ubah ke Bahasa Indonesia'}
-            >
-              <Globe className="w-3.5 h-3.5 text-orange-500" />
-              <span>{lang === 'id' ? 'EN' : 'ID'}</span>
-            </button>
-
             <button
               onClick={toggleTheme}
-              aria-label="Toggle Mode Gelap/Terang"
+              aria-label="Toggle Light/Dark Mode"
               className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-xs"
             >
               {mounted && isDark ? (
@@ -291,34 +279,6 @@ export function Navbar() {
                     <span className="truncate">{t('cat.' + cat.id)}</span>
                   </Link>
                 ))}
-              </div>
-            </div>
-
-            {/* Mobile Language Switcher Bar */}
-            <div className="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
-              <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-orange-500" />
-                {t('nav.lang_label')}
-              </span>
-              <div className="flex items-center gap-1 bg-zinc-200/70 dark:bg-zinc-800 p-0.5 rounded-lg text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setLang('id')}
-                  className={`px-2.5 py-1 rounded-md transition-colors ${
-                    lang === 'id' ? 'bg-white dark:bg-zinc-900 text-orange-600 dark:text-orange-400 shadow-2xs' : 'text-zinc-500'
-                  }`}
-                >
-                  ID
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('en')}
-                  className={`px-2.5 py-1 rounded-md transition-colors ${
-                    lang === 'en' ? 'bg-white dark:bg-zinc-900 text-orange-600 dark:text-orange-400 shadow-2xs' : 'text-zinc-500'
-                  }`}
-                >
-                  EN
-                </button>
               </div>
             </div>
 

@@ -148,7 +148,7 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
     default:
       return (
         <div className="p-8 text-center text-slate-500">
-          Tool ini sedang dalam tahap pengembangan.
+          This tool is currently under development.
         </div>
       );
   }

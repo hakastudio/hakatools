@@ -2,1871 +2,2123 @@ import { CategoryInfo, ToolItem } from './types';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
-    id: 'text',
-    name: 'Teks & Penulisan',
-    description: 'Peralatan manipulasi teks, penghitung kata, pembersih baris, dan formatting markdown.',
-    icon: 'FileText',
-    color: 'from-blue-500 to-cyan-500',
+    "id": "text",
+    "name": "Text & Writing",
+    "description": "Text manipulation utilities, word counters, line cleaners, and Markdown editors.",
+    "icon": "FileText",
+    "color": "from-blue-500 to-cyan-500"
   },
   {
-    id: 'dev',
-    name: 'Pengembang & Kode',
-    description: 'Formatter JSON, Base64, encoder URL, JWT decoder, UUID, dan hash kriptografi.',
-    icon: 'Code',
-    color: 'from-orange-500 to-purple-500',
+    "id": "dev",
+    "name": "Developer & Code",
+    "description": "JSON formatters, Base64, URL encoders, JWT decoders, UUIDs, and cryptographic hashes.",
+    "icon": "Code",
+    "color": "from-orange-500 to-purple-500"
   },
   {
-    id: 'media',
-    name: 'Media & Grafis',
-    description: 'Generator QR code, kompresor gambar, konverter SVG ke PNG, dan placeholder visual.',
-    icon: 'Image',
-    color: 'from-pink-500 to-rose-500',
+    "id": "media",
+    "name": "Media & Graphics",
+    "description": "QR code generators, image compressors, SVG to PNG converters, and PDF tools.",
+    "icon": "Image",
+    "color": "from-pink-500 to-rose-500"
   },
   {
-    id: 'calc',
-    name: 'Kalkulator & Satuan',
-    description: 'Kalkulator persentase, aspek rasio, konverter unix timestamp, dan unit satuan.',
-    icon: 'Calculator',
-    color: 'from-amber-500 to-orange-500',
+    "id": "calc",
+    "name": "Calculators & Units",
+    "description": "Percentage calculators, aspect ratios, Unix timestamps, and unit converters.",
+    "icon": "Calculator",
+    "color": "from-amber-500 to-orange-500"
   },
   {
-    id: 'security',
-    name: 'Keamanan & Utilitas',
-    description: 'Generator password acak aman, pemeriksa user-agent, subnet IP, dan meta tags.',
-    icon: 'ShieldCheck',
-    color: 'from-orange-500 to-teal-500',
-  },
+    "id": "security",
+    "name": "Security & Utilities",
+    "description": "Secure random password generators, device inspectors, IP subnets, and SEO meta tags.",
+    "icon": "ShieldCheck",
+    "color": "from-orange-500 to-teal-500"
+  }
 ];
 
 export const TOOLS_LIST: ToolItem[] = [
-  // --- KATEGORI 1: TEKS & PENULISAN ---
   {
-    id: 'word-counter',
-    slug: 'word-counter',
-    name: 'Penghitung Kata & Karakter',
-    englishName: 'Word & Character Counter',
-    description: 'Hitung jumlah kata, karakter dengan/tanpa spasi, kalimat, paragraf, dan estimasi waktu membaca secara instan.',
-    englishDescription: 'Count words, characters with/without spaces, sentences, paragraphs, and estimate reading time instantly.',
-    englishLongDescription: 'Accurate word and character counter that analyzes your text in real time in your browser without sending data to any server.',
-    longDescription: 'Tool penghitung kata dan karakter akurat yang langsung menganalisis teks Anda secara real-time di browser tanpa mengirim data ke server.',
-    category: 'text',
-    icon: 'AlignLeft',
-    badge: 'Populer',
-    keywords: ['word counter', 'hitung kata', 'karakter', 'reading time', 'penghitung kalimat', 'paragraf'],
-    features: [
-      'Hitung karakter (dengan dan tanpa spasi)',
-      'Hitung jumlah kata, kalimat, dan paragraf',
-      'Estimasi waktu membaca (Reading Time) & berbicara (Speaking Time)',
-      'Pemeriksaan densitas kata kunci terbanyak',
-      '100% Client-side, privasi teks terjamin',
+    "id": "word-counter",
+    "slug": "word-counter",
+    "name": "Word & Character Counter",
+    "englishName": "Word & Character Counter",
+    "description": "Count words, characters with/without spaces, sentences, paragraphs, and estimate reading time instantly.",
+    "englishDescription": "Count words, characters with/without spaces, sentences, paragraphs, and estimate reading time instantly.",
+    "longDescription": "Accurate word and character counter that analyzes your text in real time in your browser without sending data to any server.",
+    "englishLongDescription": "Accurate word and character counter that analyzes your text in real time in your browser without sending data to any server.",
+    "category": "text",
+    "icon": "AlignLeft",
+    "badge": "Popular",
+    "keywords": [
+      "word counter",
+      "hitung kata",
+      "karakter",
+      "reading time",
+      "penghitung kalimat",
+      "paragraf"
     ],
-    howToUse: [
-      'Ketik atau tempelkan teks Anda ke dalam kotak input.',
-      'Metrik statistik akan diperbarui secara otomatis secara real-time.',
-      'Periksa distribusi karakter, waktu baca, serta daftar kata yang sering muncul.',
+    "features": [
+      "Word and character counts (with and without spaces)",
+      "Sentence, paragraph, and line counts",
+      "Estimated reading time and speaking time",
+      "Top keyword density analysis",
+      "100% Client-side — text is never uploaded"
     ],
-    faqs: [
-      {
-        q: 'Apakah teks yang saya masukkan disimpan di server?',
-        a: 'Tidak sama sekali. Semua proses penghitungan berlangsung langsung di memori browser Anda menggunakan JavaScript lokal.',
-      },
-      {
-        q: 'Bagaimana estimasi waktu baca (Reading Time) dihitung?',
-        a: 'Waktu membaca dihitung berdasarkan kecepatan membaca rata-rata manusia, yaitu 200 hingga 250 kata per menit (WPM).',
-      },
-      {
-        q: 'Apakah penghitung ini membedakan karakter dengan dan tanpa spasi?',
-        a: 'Ya, alat ini menampilkan metrik terpisah untuk jumlah karakter termasuk spasi dan karakter murni tanpa spasi.',
-      },
-      {
-        q: 'Berapa batas maksimal kata atau karakter yang bisa dihitung?',
-        a: 'Tidak ada batasan kuota. Anda bisa menempelkan ribuan hingga puluhan ribu kata sekaligus tanpa penurunan performa.',
-      },
+    "howToUse": [
+      "Type or paste your text into the editor.",
+      "Review real-time statistics updated as you type.",
+      "Copy statistics or your text with a single click."
     ],
+    "faqs": [
+      {
+        "q": "Is my text saved on any remote server?",
+        "a": "No. All calculations happen entirely within your local browser memory using client-side JavaScript."
+      },
+      {
+        "q": "How is the estimated reading time calculated?",
+        "a": "It is calculated using the average human silent reading speed of 200 to 250 words per minute (WPM)."
+      },
+      {
+        "q": "Does this counter differentiate characters with and without spaces?",
+        "a": "Yes, distinct metrics are reported for total characters including and excluding whitespace."
+      },
+      {
+        "q": "Is there any character or word length limit?",
+        "a": "No limits. You can paste and inspect thousands of paragraphs instantly with zero lag."
+      }
+    ]
   },
   {
-    id: 'case-converter',
-    slug: 'case-converter',
-    name: 'Pengubah Huruf (Case Converter)',
-    englishName: 'Case Converter',
-    description: 'Ubah teks menjadi UPPERCASE, lowercase, Title Case, camelCase, kebab-case, snake_case, dan PascalCase.',
-    englishDescription: 'Convert text case between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.',
-    englishLongDescription: 'Universal text case transformer supporting standard grammar styles and developer naming conventions.',
-    longDescription: 'Konversi gaya penulisan teks dan kode secara instan untuk kebutuhan coding, penulisan judul artikel, atau format data.',
-    category: 'text',
-    icon: 'Type',
-    badge: 'Populer',
-    keywords: ['case converter', 'uppercase', 'lowercase', 'title case', 'camelcase', 'kebab-case', 'snake_case', 'pascalcase'],
-    features: [
-      'Mendukung 8 mode konversi populer (Upper, Lower, Title, Sentence, camelCase, kebab-case, snake_case, PascalCase)',
-      'Salin hasil instan ke clipboard dengan 1 klik',
-      'Tombol bersihkan teks dan reset cepat',
-      'Format otomatis tanpa merusak spasi penting',
+    "id": "case-converter",
+    "slug": "case-converter",
+    "name": "Case Converter",
+    "englishName": "Case Converter",
+    "description": "Convert text case between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.",
+    "englishDescription": "Convert text case between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.",
+    "longDescription": "Universal text case transformer supporting standard grammar styles and developer naming conventions.",
+    "englishLongDescription": "Universal text case transformer supporting standard grammar styles and developer naming conventions.",
+    "category": "text",
+    "icon": "Type",
+    "badge": "Popular",
+    "keywords": [
+      "case converter",
+      "uppercase",
+      "lowercase",
+      "title case",
+      "camelcase",
+      "kebab-case",
+      "snake_case",
+      "pascalcase"
     ],
-    howToUse: [
-      'Ketik atau paste teks pada kotak teks masukan.',
-      'Klik tombol format yang diinginkan (misal: UPPERCASE, Title Case, camelCase).',
-      'Klik ikon Salin untuk menyalin hasilnya ke clipboard.',
+    "features": [
+      "Convert to UPPERCASE, lowercase, and Title Case",
+      "Developer cases: camelCase, PascalCase, snake_case, kebab-case",
+      "Sentence case and Alternating cAsE",
+      "One-click clipboard copy"
     ],
-    faqs: [
-      {
-        q: 'Apa perbedaan camelCase dan PascalCase?',
-        a: 'camelCase diawali huruf kecil pada kata pertama (contoh: namaDepan), sedangkan PascalCase mengawali setiap kata dengan huruf kapital (contoh: NamaDepan).',
-      },
-      {
-        q: 'Kapan sebaiknya saya menggunakan kebab-case atau snake_case?',
-        a: 'kebab-case (kata-kunci) umum dipakai pada URL slug dan CSS class, sedangkan snake_case (kata_kunci) umum di database SQL dan bahasa Python.',
-      },
-      {
-        q: 'Apakah format spasi dan baris baru teks saya akan rusak?',
-        a: 'Tidak, konverter menjaga pemisah kata dan struktur paragraf asli Anda dengan rapi tanpa merusak tata letak.',
-      },
-      {
-        q: 'Bisakah saya mengubah huruf ribuan baris teks sekaligus?',
-        a: 'Tentu saja, pemrosesan instan di browser mampu menangani teks panjang dalam hitungan milidetik.',
-      },
+    "howToUse": [
+      "Paste your text into the input field.",
+      "Click the case transformation style you need.",
+      "Copy the converted text to your clipboard."
     ],
+    "faqs": [
+      {
+        "q": "What is the difference between camelCase and PascalCase?",
+        "a": "camelCase starts with a lowercase letter (e.g., firstName), whereas PascalCase capitalizes every word (e.g., FirstName)."
+      },
+      {
+        "q": "When should I use kebab-case versus snake_case?",
+        "a": "kebab-case is standard for web URLs and CSS class names, while snake_case is widely favored in Python and database schema naming."
+      },
+      {
+        "q": "Will converting cases destroy my paragraph line breaks?",
+        "a": "No, original line breaks and structural whitespace are safely preserved."
+      },
+      {
+        "q": "Can I transform bulk text with thousands of lines at once?",
+        "a": "Absolutely, in-browser processing handles large blocks of text in a few milliseconds."
+      }
+    ]
   },
   {
-    id: 'slug-generator',
-    slug: 'slug-generator',
-    name: 'Pembuat URL Slug',
-    englishName: 'URL Slug Generator',
-    description: 'Ubah judul artikel atau teks bebas menjadi URL slug bersih, ramah SEO, dan bebas karakter aneh.',
-    englishDescription: 'Generate SEO-friendly URL slugs from text with custom separators and lowercase formatting.',
-    englishLongDescription: 'Clean and sanitize strings into search-engine-optimized URL slugs for articles, blogs, and product links.',
-    longDescription: 'Buat slug URL yang ramah mesin pencari (SEO-friendly) dari judul artikel atau nama produk dalam hitungan milidetik.',
-    category: 'text',
-    icon: 'Link',
-    keywords: ['slug generator', 'url slug', 'seo friendly url', 'permalink', 'slugifier'],
-    features: [
-      'Otomatis menghapus simbol dan karakter khusus yang merusak URL',
-      'Konversi spasi menjadi tanda hubung (-) atau garis bawah (_)',
-      'Dukungan huruf kecil (lowercase) otomatis',
-      'Opsi mempertahankan atau menghapus angka',
+    "id": "slug-generator",
+    "slug": "slug-generator",
+    "name": "URL Slug Generator",
+    "englishName": "URL Slug Generator",
+    "description": "Generate SEO-friendly URL slugs from text with custom separators and lowercase formatting.",
+    "englishDescription": "Generate SEO-friendly URL slugs from text with custom separators and lowercase formatting.",
+    "longDescription": "Clean and sanitize strings into search-engine-optimized URL slugs for articles, blogs, and product links.",
+    "englishLongDescription": "Clean and sanitize strings into search-engine-optimized URL slugs for articles, blogs, and product links.",
+    "category": "text",
+    "icon": "Link",
+    "keywords": [
+      "slug generator",
+      "url slug",
+      "seo friendly url",
+      "permalink",
+      "slugifier"
     ],
-    howToUse: [
-      'Masukkan judul atau kalimat ke kolom input.',
-      'Pilih jenis pemisah (hyphen - atau underscore _).',
-      'Salin hasil URL slug yang sudah rapi dan siap pakai.',
+    "features": [
+      "Clean URL slug generation for SEO",
+      "Custom separator support (- or _)",
+      "Automatic removal of diacritics and special characters",
+      "Lowercase conversion and trimming"
     ],
-    faqs: [
-      {
-        q: 'Mengapa URL slug penting untuk SEO website?',
-        a: 'Slug yang bersih dan mengandung kata kunci utama memudahkan mesin pencari seperti Google memahami isi konten halaman Anda.',
-      },
-      {
-        q: 'Bagaimana cara alat ini menangani karakter khusus dan simbol?',
-        a: 'Karakter khusus seperti tanda tanya, persen, dan simbol tanda baca dihapus otomatis dan spasi diganti dengan tanda hubung (-).',
-      },
-      {
-        q: 'Apakah huruf besar otomatis diubah menjadi huruf kecil?',
-        a: 'Ya, semua huruf otomatis dijadikan huruf kecil (lowercase) sesuai standar URL web internasional.',
-      },
-      {
-        q: 'Bisakah saya memilih tanda pemisah selain tanda hubung (-)?',
-        a: 'Anda dapat menyesuaikan pemisah, namun tanda minus (-) adalah standar yang paling direkomendasikan Google.',
-      },
+    "howToUse": [
+      "Enter an article title, headline, or phrase.",
+      "Select your preferred separator character.",
+      "Copy the generated slug for your URL structure."
     ],
+    "faqs": [
+      {
+        "q": "Why are clean URL slugs important for search engine optimization?",
+        "a": "Readable slugs containing target keywords help search engine crawlers and users understand the page subject instantly."
+      },
+      {
+        "q": "How does this generator handle special symbols and accents?",
+        "a": "Accents are normalized, punctuation and special symbols are stripped, and whitespace is replaced by hyphens."
+      },
+      {
+        "q": "Does the slug generator convert uppercase to lowercase?",
+        "a": "Yes, all text is automatically lowercased following RFC web standards."
+      },
+      {
+        "q": "Can I use custom separators like underscores instead of hyphens?",
+        "a": "Yes, although hyphens (-) are officially recommended by Google Search guidelines."
+      }
+    ]
   },
   {
-    id: 'lorem-ipsum',
-    slug: 'lorem-ipsum',
-    name: 'Generator Lorem Ipsum',
-    englishName: 'Lorem Ipsum Generator',
-    description: 'Buat teks placeholder dummy standar dalam bentuk paragraf, kalimat, kata, atau daftar untuk kebutuhan desain.',
-    englishDescription: 'Generate dummy placeholder text in paragraphs, sentences, or words with custom length.',
-    englishLongDescription: 'Fast and customizable Lorem Ipsum dummy text generator for UI designers, developers, and copywriters.',
-    longDescription: 'Generator teks pengisi dummy lorem ipsum cepat dengan opsi jumlah paragraf, kalimat, atau kata serta format HTML/Markdown.',
-    category: 'text',
-    icon: 'BookOpen',
-    keywords: ['lorem ipsum', 'dummy text', 'placeholder text', 'teks contoh', 'filler text'],
-    features: [
-      'Pilihan mode: Paragraf, Kalimat, Kata, atau Unordered List',
-      'Atur jumlah kuantitas sesuai kebutuhan layout',
-      'Opsi memulai dengan "Lorem ipsum dolor sit amet..."',
-      'Salin teks polos atau salin dengan tag HTML <p>',
+    "id": "lorem-ipsum",
+    "slug": "lorem-ipsum",
+    "name": "Lorem Ipsum Generator",
+    "englishName": "Lorem Ipsum Generator",
+    "description": "Generate dummy placeholder text in paragraphs, sentences, or words with custom length.",
+    "englishDescription": "Generate dummy placeholder text in paragraphs, sentences, or words with custom length.",
+    "longDescription": "Fast and customizable Lorem Ipsum dummy text generator for UI designers, developers, and copywriters.",
+    "englishLongDescription": "Fast and customizable Lorem Ipsum dummy text generator for UI designers, developers, and copywriters.",
+    "category": "text",
+    "icon": "BookOpen",
+    "keywords": [
+      "lorem ipsum",
+      "dummy text",
+      "placeholder text",
+      "teks contoh",
+      "filler text"
     ],
-    howToUse: [
-      'Pilih tipe konten (Paragraf, Kalimat, atau Kata).',
-      'Tentukan jumlah yang diinginkan menggunakan penggeser atau angka.',
-      'Klik tombol "Buat Teks" dan salin teks yang dihasilkan.',
+    "features": [
+      "Generate paragraphs, sentences, or words",
+      "Custom length slider up to 50 items",
+      "Optional HTML tag formatting (<p>, <li>)",
+      "Classic Latin placeholder vocabulary"
     ],
-    faqs: [
-      {
-        q: 'Dari mana asal teks Lorem Ipsum?',
-        a: 'Lorem Ipsum berasal dari literatur Latin klasik karya Cicero tahun 45 SM berjudul "De Finibus Bonorum et Malorum".',
-      },
-      {
-        q: 'Mengapa desainer dan developer menggunakan teks placeholder ini?',
-        a: 'Agar klien atau penguji fokus pada tata letak, tipografi, dan komposisi desain tanpa terdistraksi oleh makna teks.',
-      },
-      {
-        q: 'Bisakah saya menyalin teks lengkap dengan tag HTML <p>?',
-        a: 'Ya, tersedia opsi untuk menyalin sebagai teks biasa atau dibungkus dalam tag HTML untuk web developer.',
-      },
-      {
-        q: 'Berapa maksimal paragraf yang bisa dibuat dalam satu klik?',
-        a: 'Anda dapat menghasilkan hingga puluhan paragraf sekaligus sesuai kebutuhan mockup antarmuka Anda.',
-      },
+    "howToUse": [
+      "Choose whether to generate paragraphs, sentences, or words.",
+      "Adjust the count slider to the desired volume.",
+      "Click Generate and copy your placeholder text."
     ],
+    "faqs": [
+      {
+        "q": "Where does Lorem Ipsum text originate from?",
+        "a": "It comes from classical Latin literature written by Cicero in 45 BC (\"De Finibus Bonorum et Malorum\")."
+      },
+      {
+        "q": "Why do designers and developers rely on placeholder text?",
+        "a": "It prevents viewers from getting distracted by real copy, keeping focus on layout hierarchy and typography."
+      },
+      {
+        "q": "Can I copy the generated text wrapped in HTML <p> tags?",
+        "a": "Yes, you can toggle between plain text and formatted HTML markup for direct paste into code."
+      },
+      {
+        "q": "How many paragraphs can I generate at once?",
+        "a": "You can generate up to dozens of paragraphs or thousands of words tailored to your mockup requirements."
+      }
+    ]
   },
   {
-    id: 'text-diff',
-    slug: 'text-diff',
-    name: 'Pembanding Teks (Diff Checker)',
-    englishName: 'Text Diff Checker',
-    description: 'Bandingkan dua teks berbeda berdampingan untuk melihat penambahan, penghapusan, dan modifikasi kata secara visual.',
-    englishDescription: 'Compare two text versions side-by-side with line-by-line and character-level difference highlighting.',
-    englishLongDescription: 'Real-time text difference comparison tool to quickly inspect edits, revisions, and code changes.',
-    longDescription: 'Alat perbandingan teks visual untuk menemukan perbedaan antara dua versi dokumen, kode, atau artikel secara presisi.',
-    category: 'text',
-    icon: 'GitCompare',
-    badge: 'Pro',
-    keywords: ['text diff', 'diff checker', 'bandingkan teks', 'compare text', 'perbedaan teks'],
-    features: [
-      'Mode perbandingan Baris (Lines) atau Kata (Words)',
-      'Visualisasi warna hijau (ditambahkan) dan merah (dihapus)',
-      'Statistik jumlah perbedaan yang ditemukan',
-      'Dukungan teks panjang dan kode pemrograman',
+    "id": "text-diff",
+    "slug": "text-diff",
+    "name": "Text Diff Checker",
+    "englishName": "Text Diff Checker",
+    "description": "Compare two text versions side-by-side with line-by-line and character-level difference highlighting.",
+    "englishDescription": "Compare two text versions side-by-side with line-by-line and character-level difference highlighting.",
+    "longDescription": "Real-time text difference comparison tool to quickly inspect edits, revisions, and code changes.",
+    "englishLongDescription": "Real-time text difference comparison tool to quickly inspect edits, revisions, and code changes.",
+    "category": "text",
+    "icon": "GitCompare",
+    "badge": "Pro",
+    "keywords": [
+      "text diff",
+      "diff checker",
+      "bandingkan teks",
+      "compare text",
+      "perbedaan teks"
     ],
-    howToUse: [
-      'Masukkan teks asli / versi lama pada kolom sebelah kiri.',
-      'Masukkan teks revisi / versi baru pada kolom sebelah kanan.',
-      'Lihat area perbandingan yang secara otomatis menyoroti bagian yang berbeda.',
+    "features": [
+      "Visual side-by-side diff comparison",
+      "Additions highlighted in green, deletions in red",
+      "Line-by-line and character-level inspection",
+      "Fast inline difference calculation"
     ],
-    faqs: [
-      {
-        q: 'Apa keuntungan membandingkan teks secara visual dengan tool ini?',
-        a: 'Anda dapat melihat kata atau kalimat mana yang ditambahkan (warna hijau) atau dihapus (warna merah) secara seketika.',
-      },
-      {
-        q: 'Apakah perbandingan dilakukan baris demi baris atau kata demi kata?',
-        a: 'Alat ini mendukung deteksi perbedaan hingga tingkat kata dan karakter untuk akurasi maksimal.',
-      },
-      {
-        q: 'Apakah dokumen rahasia saya aman saat dibandingkan di sini?',
-        a: '100% aman karena komparasi dieksekusi di memori browser lokal tanpa dikirim ke server cloud mana pun.',
-      },
-      {
-        q: 'Apakah alat ini cocok untuk mengecek perubahan source code?',
-        a: 'Sangat cocok untuk kode HTML, CSS, JavaScript, JSON, konfigurasi server, maupun draft artikel.',
-      },
+    "howToUse": [
+      "Paste the original text in the left panel.",
+      "Paste the modified version in the right panel.",
+      "Inspect highlighted additions and removals below."
     ],
+    "faqs": [
+      {
+        "q": "What are the key benefits of this visual text diff checker?",
+        "a": "It highlights additions (in green) and deletions (in red) side by side for instant revision tracking."
+      },
+      {
+        "q": "Does it compare line-by-line or word-by-word?",
+        "a": "It supports granular comparison down to word and character levels for pinpoint accuracy."
+      },
+      {
+        "q": "Is my confidential text or code kept private?",
+        "a": "100% safe. The diff algorithm runs strictly inside your local browser memory with zero network uploads."
+      },
+      {
+        "q": "Can I use this to inspect source code revisions?",
+        "a": "Yes, it is ideal for comparing changes in HTML, CSS, JavaScript, JSON configurations, or article drafts."
+      }
+    ]
   },
   {
-    id: 'markdown-previewer',
-    slug: 'markdown-previewer',
-    name: 'Editor & Previewer Markdown',
-    englishName: 'Markdown Live Previewer',
-    description: 'Tulis sintaks Markdown dan lihat hasil render HTML secara langsung (live preview) dengan tombol salin HTML.',
-    englishDescription: 'Write and preview GitHub-flavored Markdown in real time with HTML export and copy shortcuts.',
-    englishLongDescription: 'Live dual-pane Markdown editor with instant HTML rendering, syntax highlighting, and table support.',
-    longDescription: 'Editor Markdown interaktif split-screen untuk membuat dokumentasi, artikel blog, dan README dengan konversi ke HTML instan.',
-    category: 'text',
-    icon: 'Code2',
-    keywords: ['markdown', 'markdown editor', 'markdown to html', 'live preview', 'readme editor'],
-    features: [
-      'Split-screen live editor & real-time renderer',
-      'Mendukung heading, bold, italic, table, blockquote, code block, list',
-      'Ekspor hasil dalam format HTML atau unduh file .md',
-      'Template cepat untuk tabel, link, gambar, dan kode',
+    "id": "markdown-previewer",
+    "slug": "markdown-previewer",
+    "name": "Markdown Live Previewer",
+    "englishName": "Markdown Live Previewer",
+    "description": "Write and preview GitHub-flavored Markdown in real time with HTML export and copy shortcuts.",
+    "englishDescription": "Write and preview GitHub-flavored Markdown in real time with HTML export and copy shortcuts.",
+    "longDescription": "Live dual-pane Markdown editor with instant HTML rendering, syntax highlighting, and table support.",
+    "englishLongDescription": "Live dual-pane Markdown editor with instant HTML rendering, syntax highlighting, and table support.",
+    "category": "text",
+    "icon": "Code2",
+    "keywords": [
+      "markdown",
+      "markdown editor",
+      "markdown to html",
+      "live preview",
+      "readme editor"
     ],
-    howToUse: [
-      'Ketik sintaks Markdown di panel sebelah kiri.',
-      'Lihat hasil render visual di panel sebelah kanan.',
-      'Salin kode HTML hasil render atau unduh file Markdown Anda.',
+    "features": [
+      "Dual-pane live Markdown preview",
+      "GitHub Flavored Markdown (GFM) support",
+      "Code syntax blocks, tables, and blockquotes",
+      "Export rendered HTML or copy raw text"
     ],
-    faqs: [
-      {
-        q: 'Apakah editor ini mendukung GitHub Flavored Markdown (GFM)?',
-        a: 'Ya, tabel, task checklist, coretan kata (strikethrough), dan fenced code blocks didukung penuh.',
-      },
-      {
-        q: 'Bisakah saya mengonversi dan menyalin hasil render ke HTML murni?',
-        a: 'Ya, Anda dapat menyalin teks Markdown asli maupun kode HTML yang sudah ter-compile dengan 1 klik.',
-      },
-      {
-        q: 'Apakah pratinjau (preview) diperbarui secara real-time saat mengetik?',
-        a: 'Pratinjau dirender seketika saat Anda mengetik tanpa jeda atau tombol render manual.',
-      },
-      {
-        q: 'Apakah file Markdown saya tersimpan saat tab browser tertutup?',
-        a: 'Teks Anda diproses di memori browser. Sangat disarankan menyalin atau menyimpan file sebelum menutup tab.',
-      },
+    "howToUse": [
+      "Type or paste Markdown into the left editor.",
+      "See formatted output rendered in the right pane in real time.",
+      "Click Copy HTML to use in your website or CMS."
     ],
+    "faqs": [
+      {
+        "q": "Does this editor support GitHub Flavored Markdown (GFM)?",
+        "a": "Yes, tables, task checklists, strikethrough, and fenced code blocks with language tags are fully supported."
+      },
+      {
+        "q": "Can I export or copy the compiled HTML output?",
+        "a": "Yes, you can copy the raw Markdown source or the rendered HTML markup with one click."
+      },
+      {
+        "q": "Does the preview update in real-time as I type?",
+        "a": "Yes, rendering happens instantaneously with zero debounce lag or manual refresh needed."
+      },
+      {
+        "q": "Is my Markdown content saved if I close the browser tab?",
+        "a": "Content is held in volatile browser memory. We recommend copying or saving your notes before closing."
+      }
+    ]
   },
   {
-    id: 'line-sorter',
-    slug: 'line-sorter',
-    name: 'Pembersih & Pengurut Baris',
-    englishName: 'Line Sorter & Deduplicator',
-    description: 'Hapus baris duplikat, urutkan data secara alfabetis (A-Z / Z-A), bersihkan spasi, dan hapus baris kosong.',
-    englishDescription: 'Sort text lines alphabetically (A-Z / Z-A), remove duplicate lines, trim whitespace, and reorder.',
-    englishLongDescription: 'Comprehensive line organizer to clean up lists, remove duplicates, sort lines, and strip empty spaces.',
-    longDescription: 'Bersihkan daftar email, kata kunci, atau data baris dengan menghapus duplikat dan mengurutkannya secara teratur.',
-    category: 'text',
-    icon: 'ListFilter',
-    keywords: ['sort lines', 'remove duplicates', 'hapus duplikat', 'urutkan baris', 'alphabetical sort'],
-    features: [
-      'Hapus baris duplikat (Case sensitive atau non-sensitive)',
-      'Urutkan secara Alfabetis (A-Z) dan Kebalikan (Z-A)',
-      'Urutkan berdasarkan panjang karakter (Pendek ke Panjang)',
-      'Hapus baris kosong & trim spasi di awal/akhir',
-      'Hitung total baris sebelum dan setelah proses',
+    "id": "line-sorter",
+    "slug": "line-sorter",
+    "name": "Line Sorter & Deduplicator",
+    "englishName": "Line Sorter & Deduplicator",
+    "description": "Sort text lines alphabetically (A-Z / Z-A), remove duplicate lines, trim whitespace, and reorder.",
+    "englishDescription": "Sort text lines alphabetically (A-Z / Z-A), remove duplicate lines, trim whitespace, and reorder.",
+    "longDescription": "Comprehensive line organizer to clean up lists, remove duplicates, sort lines, and strip empty spaces.",
+    "englishLongDescription": "Comprehensive line organizer to clean up lists, remove duplicates, sort lines, and strip empty spaces.",
+    "category": "text",
+    "icon": "ListFilter",
+    "keywords": [
+      "sort lines",
+      "remove duplicates",
+      "hapus duplikat",
+      "urutkan baris",
+      "alphabetical sort"
     ],
-    howToUse: [
-      'Tempel daftar baris atau data Anda di kolom input.',
-      'Pilih aksi yang diinginkan (Hapus Duplikat, Urutkan A-Z, dll).',
-      'Salin hasil yang telah bersih dan terorganisir.',
+    "features": [
+      "Remove duplicate lines (Case-sensitive or case-insensitive)",
+      "Sort alphabetically (A-Z) and Reverse (Z-A)",
+      "Sort by character length (Short to Long / Long to Short)",
+      "Remove blank lines & trim whitespace from edges",
+      "Instant real-time line count tracking"
     ],
-    faqs: [
-      {
-        q: 'Berapa banyak baris teks yang bisa diurutkan sekaligus?',
-        a: 'Puluhan ribu baris dapat diproses dalam hitungan milidetik karena eksekusi murni via JavaScript lokal.',
-      },
-      {
-        q: 'Bagaimana cara menghapus baris duplikat yang teracak?',
-        a: 'Cukup klik tombol "Hapus Duplikat", sistem akan menyaring data unik secara case-sensitive atau case-insensitive.',
-      },
-      {
-        q: 'Bisakah saya mengurutkan berdasarkan panjang karakter baris?',
-        a: 'Ya, tersedia opsi urut abjad (A-Z / Z-A) dan urut berdasarkan panjang karakter terpendek ke terpanjang.',
-      },
-      {
-        q: 'Apakah baris kosong (blank lines) bisa dibersihkan otomatis?',
-        a: 'Ya, ada opsi sekali klik untuk menghapus seluruh baris kosong dan merapikan spasi di awal dan akhir baris.',
-      },
+    "howToUse": [
+      "Paste your list of lines or items into the text area.",
+      "Click the desired action button (Remove Duplicates, Sort A-Z, etc.).",
+      "Copy the cleaned, sorted list with one click."
     ],
+    "faqs": [
+      {
+        "q": "How many lines can this tool sort and clean at once?",
+        "a": "Tens of thousands of lines can be sorted in milliseconds using high-performance local array processing."
+      },
+      {
+        "q": "How does duplicate line removal work?",
+        "a": "Click \"Remove Duplicates\" to filter unique lines, with options for case-sensitive or case-insensitive matching."
+      },
+      {
+        "q": "Can I sort lines by character length?",
+        "a": "Yes, you can sort alphabetically (A-Z / Z-A) or by string length from shortest to longest."
+      },
+      {
+        "q": "Can blank or whitespace-only lines be removed automatically?",
+        "a": "Yes, one click eliminates all empty rows and trims excessive trailing whitespace."
+      }
+    ]
   },
   {
-    id: 'find-replace',
-    slug: 'find-replace',
-    name: 'Pencari & Pengganti Teks (Find & Replace)',
-    englishName: 'Text Find & Replace',
-    description: 'Cari kata atau pola tertentu dalam teks panjang dan ganti dengan kata baru, mendukung Regular Expression (Regex).',
-    englishDescription: 'Find and replace text using standard matching or regular expressions (RegEx) with live preview.',
-    englishLongDescription: 'Powerful text substitution utility supporting case sensitivity, whole words, and regular expression replacement.',
-    longDescription: 'Ganti kata masal dalam teks dengan filter case-sensitive atau pola pencarian canggih menggunakan Regex.',
-    category: 'text',
-    icon: 'Search',
-    keywords: ['find and replace', 'cari dan ganti', 'regex replace', 'replace text'],
-    features: [
-      'Pencarian teks sederhana atau mode Regex',
-      'Pilihan case-sensitive (peka huruf besar/kecil)',
-      'Menampilkan jumlah kemunculan kata yang ditemukan',
-      'Pratinjau highlight kata yang cocok secara visual',
+    "id": "find-replace",
+    "slug": "find-replace",
+    "name": "Text Find & Replace",
+    "englishName": "Text Find & Replace",
+    "description": "Find and replace text using standard matching or regular expressions (RegEx) with live preview.",
+    "englishDescription": "Find and replace text using standard matching or regular expressions (RegEx) with live preview.",
+    "longDescription": "Powerful text substitution utility supporting case sensitivity, whole words, and regular expression replacement.",
+    "englishLongDescription": "Powerful text substitution utility supporting case sensitivity, whole words, and regular expression replacement.",
+    "category": "text",
+    "icon": "Search",
+    "keywords": [
+      "find and replace",
+      "cari dan ganti",
+      "regex replace",
+      "replace text"
     ],
-    howToUse: [
-      'Masukkan teks sumber ke kotak utama.',
-      'Ketik kata yang dicari pada kolom "Cari".',
-      'Ketik kata pengganti pada kolom "Ganti dengan".',
-      'Klik tombol "Ganti Semua" untuk memperbarui teks.',
+    "features": [
+      "Instant search and replace with live match count",
+      "Case-sensitive and whole-word matching options",
+      "Regular expression (RegEx) search support",
+      "Preserves original formatting and line breaks"
     ],
-    faqs: [
-      {
-        q: 'Apakah alat Cari & Ganti ini mendukung Regular Expression (RegEx)?',
-        a: 'Ya, Anda bisa mengaktifkan mode RegEx untuk pencarian pola kompleks seperti nomor telepon, email, atau tag HTML.',
-      },
-      {
-        q: 'Apakah pencarian bersifat Case-Sensitive (membedakan huruf besar/kecil)?',
-        a: 'Anda dapat mengaktifkan atau menonaktifkan tombol pembeda huruf besar/kecil sesuai kebutuhan.',
-      },
-      {
-        q: 'Bisakah saya melihat jumlah kecocokan sebelum melakukan penggantian?',
-        a: 'Ya, jumlah kemunculan kata atau pola yang cocok ditampilkan secara real-time.',
-      },
-      {
-        q: 'Apakah data teks saya tersimpan di server saat proses replace?',
-        a: 'Tidak sama sekali, seluruh operasi replace berlangsung di memori RAM perangkat Anda.',
-      },
+    "howToUse": [
+      "Paste your content into the main text box.",
+      "Enter the search query and the replacement text.",
+      "Click Replace All to apply changes instantly."
     ],
-  },
-
-  // --- KATEGORI 2: PENGEMBANG & KODE ---
-  {
-    id: 'json-formatter',
-    slug: 'json-formatter',
-    name: 'JSON Formatter & Validator',
-    englishName: 'JSON Formatter & Validator',
-    description: 'Rapikan, validasi sintaks, perbaiki error, dan kompres (minify) dokumen JSON dengan tampilan pohon interaktif.',
-    englishDescription: 'Format, validate, beautify, and minify JSON data with instant syntax error detection.',
-    englishLongDescription: 'Zero-latency JSON formatter and validator running entirely client-side to keep your sensitive payloads private.',
-    longDescription: 'Tool pengembang untuk merapikan kode JSON yang berantakan, mendeteksi kesalahan koma atau tanda petik, dan mengompres ukuran file.',
-    category: 'dev',
-    icon: 'Braces',
-    badge: 'Populer',
-    keywords: ['json formatter', 'json validator', 'beautify json', 'minify json', 'format json'],
-    features: [
-      'Format rapi dengan indentasi 2 spasi, 4 spasi, atau Tab',
-      'Minify JSON (kompresi 1 baris tanpa spasi) untuk menghemat bandwidth',
-      'Deteksi error sintaks JSON yang detail dengan penunjuk nomor baris',
-      'Salin output atau unduh sebagai file .json',
-    ],
-    howToUse: [
-      'Tempelkan data JSON mentah pada kolom input.',
-      'Pilih tombol "Format (Beautify)" atau "Minify".',
-      'Jika ada kesalahan sintaks, pesan error penunjuk baris akan muncul secara jelas.',
-    ],
-    faqs: [
+    "faqs": [
       {
-        q: 'Apa yang terjadi jika struktur data JSON yang saya masukkan ada kesalahan sintaks?',
-        a: 'Sistem validator akan langsung menunjukkan letak baris dan posisi karakter yang error secara spesifik.',
+        "q": "Does this Find & Replace tool support Regular Expressions (RegEx)?",
+        "a": "Yes, toggle the RegEx switch to match advanced patterns like emails, phone numbers, or code tags."
       },
       {
-        q: 'Bisakah alat ini mengubah JSON menjadi versi Minified (satu baris)?',
-        a: 'Ya, tersedia opsi Minify untuk mengompres ukuran file JSON sebelum deployment produksi.',
+        "q": "Is matching case-sensitive?",
+        "a": "You can toggle case sensitivity on or off depending on your editing precision needs."
       },
       {
-        q: 'Apakah saya bisa mengatur ukuran spasi indentasi (2 spasi vs 4 spasi)?',
-        a: 'Ya, Anda bebas memilih indentasi 2 spasi atau 4 spasi sesuai standar coding tim Anda.',
+        "q": "Can I preview the number of matches found before replacing?",
+        "a": "Yes, real-time match counters display exactly how many occurrences exist in your document."
       },
       {
-        q: 'Apakah aman memformat JSON yang memuat kredensial atau API key rahasia di sini?',
-        a: '100% aman karena parsing menggunakan JSON.parse bawaan browser tanpa transmisi jaringan.',
-      },
-    ],
+        "q": "Is my text data uploaded to a server during batch replacement?",
+        "a": "Not at all. Replacements execute purely in your local browser memory."
+      }
+    ]
   },
   {
-    id: 'base64-tool',
-    slug: 'base64-tool',
-    name: 'Base64 Encoder & Decoder',
-    englishName: 'Base64 Encoder & Decoder',
-    description: 'Enkripsi teks atau file gambar menjadi string Base64 dan decode string Base64 kembali ke format aslinya.',
-    englishDescription: 'Encode and decode plain text or binary files to and from Base64 string format instantly.',
-    englishLongDescription: 'Secure client-side Base64 encoder and decoder with live character counting and instant clipboard copy.',
-    longDescription: 'Konversi teks dan file biner ke format Base64 yang aman untuk transmisi data serta decode kembali secara instan.',
-    category: 'dev',
-    icon: 'Binary',
-    keywords: ['base64', 'base64 encode', 'base64 decode', 'image to base64', 'konversi base64'],
-    features: [
-      'Encode teks ke Base64 (mendukung Unicode / UTF-8 penuh)',
-      'Decode Base64 kembali menjadi teks terbaca',
-      'Konversi File/Gambar menjadi Base64 Data URL (data:image/...) dengan pratinjau gambar',
-      'Salin kode Base64 siap pakai untuk tag HTML/CSS',
+    "id": "json-formatter",
+    "slug": "json-formatter",
+    "name": "JSON Formatter & Validator",
+    "englishName": "JSON Formatter & Validator",
+    "description": "Format, validate, beautify, and minify JSON data with instant syntax error detection.",
+    "englishDescription": "Format, validate, beautify, and minify JSON data with instant syntax error detection.",
+    "longDescription": "Zero-latency JSON formatter and validator running entirely client-side to keep your sensitive payloads private.",
+    "englishLongDescription": "Zero-latency JSON formatter and validator running entirely client-side to keep your sensitive payloads private.",
+    "category": "dev",
+    "icon": "Braces",
+    "badge": "Popular",
+    "keywords": [
+      "json formatter",
+      "json validator",
+      "beautify json",
+      "minify json",
+      "format json"
     ],
-    howToUse: [
-      'Pilih tab "Teks" atau "File/Gambar".',
-      'Pilih mode Encode atau Decode.',
-      'Masukkan input dan salin hasil konversi Base64.',
+    "features": [
+      "Beautify unformatted or minified JSON with 2 or 4 spaces",
+      "Minify JSON to compact single-line string",
+      "Strict syntax validation with line/column error pointer",
+      "100% private — JSON payloads never leave your browser"
     ],
-    faqs: [
-      {
-        q: 'Apa itu encoding Base64 dan kapan saya membutuhkannya?',
-        a: 'Base64 adalah teknik mengonversi data biner atau teks menjadi karakter ASCII aman untuk transmisi via email atau HTTP header.',
-      },
-      {
-        q: 'Apakah Base64 termasuk metode enkripsi keamanan?',
-        a: 'Bukan. Base64 adalah skema encoding (pengkodean) dua arah untuk kompatibilitas data, bukan enkripsi perlindungan sandi.',
-      },
-      {
-        q: 'Apakah alat ini mendukung karakter UTF-8 khusus seperti emoji dan aksen bahasa?',
-        a: 'Ya, implementasi UTF-8 modern memastikan emoji dan karakter non-ASCII terenkode dan terdekode sempurna.',
-      },
-      {
-        q: 'Bisakah saya mengonversi gambar atau file kecil menjadi string data Base64?',
-        a: 'Ya, alat ini dapat membaca file dan menghasilkan data URI Base64 yang siap disematkan ke kode HTML/CSS.',
-      },
+    "howToUse": [
+      "Paste your JSON data into the editor.",
+      "Click Beautify or Minify to reformat.",
+      "Copy the clean JSON or download as a .json file."
     ],
+    "faqs": [
+      {
+        "q": "What happens if my JSON payload contains syntax errors?",
+        "a": "The real-time validator highlights the exact line and character position of the syntax violation."
+      },
+      {
+        "q": "Can I minify JSON into a single compact string?",
+        "a": "Yes, click Minify to strip unnecessary whitespace and shrink payloads for network efficiency."
+      },
+      {
+        "q": "Can I toggle indentation width between 2 and 4 spaces?",
+        "a": "Yes, choose 2 spaces or 4 spaces to match your engineering team's style guide."
+      },
+      {
+        "q": "Is it safe to format JSON containing API tokens or sensitive customer records?",
+        "a": "100% secure. Parsing runs locally via native browser engines with zero cloud telemetry."
+      }
+    ]
   },
   {
-    id: 'url-encoder',
-    slug: 'url-encoder',
-    name: 'URL Encoder & Decoder',
-    englishName: 'URL Encoder & Decoder',
-    description: 'Encode karakter khusus dalam URL menjadi format persen (%20) yang valid untuk query parameter API atau decode kembali.',
-    englishDescription: 'Encode and decode URL strings and query parameters using standard RFC 3986 percent-encoding.',
-    englishLongDescription: 'Web developer utility to encode special URL characters or decode percent-encoded query strings cleanly.',
-    longDescription: 'Pastikan URL dan query parameter API Anda valid dengan mengonversi karakter spasi, simbol, dan aksen ke format encode URI.',
-    category: 'dev',
-    icon: 'Globe',
-    keywords: ['url encode', 'url decode', 'uri component', 'percent encoding', 'escape url'],
-    features: [
-      'Mode encodeURIComponent (untuk parameter query string)',
-      'Mode encodeURI (untuk URL lengkap)',
-      'Decode otomatis dari format percent-encoding (%20, %26, dll)',
-      'Deteksi otomatis skema protokol HTTP/HTTPS',
+    "id": "base64-tool",
+    "slug": "base64-tool",
+    "name": "Base64 Encoder & Decoder",
+    "englishName": "Base64 Encoder & Decoder",
+    "description": "Encode and decode plain text or binary files to and from Base64 string format instantly.",
+    "englishDescription": "Encode and decode plain text or binary files to and from Base64 string format instantly.",
+    "longDescription": "Secure client-side Base64 encoder and decoder with live character counting and instant clipboard copy.",
+    "englishLongDescription": "Secure client-side Base64 encoder and decoder with live character counting and instant clipboard copy.",
+    "category": "dev",
+    "icon": "Binary",
+    "keywords": [
+      "base64",
+      "base64 encode",
+      "base64 decode",
+      "image to base64",
+      "konversi base64"
     ],
-    howToUse: [
-      'Tempelkan URL atau teks parameter.',
-      'Klik tombol "Encode" atau "Decode".',
-      'Salin hasilnya dengan sekali klik.',
+    "features": [
+      "Encode plain text to Base64 string format",
+      "Decode Base64 strings back to UTF-8 plain text",
+      "Real-time character and byte counting",
+      "Instant clipboard copy and error detection"
     ],
-    faqs: [
-      {
-        q: 'Kapan saya harus menggunakan URL Encode (Percent-Encoding)?',
-        a: 'Saat URL memuat spasi, tanda pagar (#), ampersand (&), atau karakter non-ASCII di dalam parameter query string.',
-      },
-      {
-        q: 'Apa perbedaan encodeURI dan encodeURIComponent?',
-        a: 'encodeURI mempertahankan simbol struktur URL seperti / dan :, sedangkan encodeURIComponent menyandikan seluruh karakter khusus.',
-      },
-      {
-        q: 'Apakah aman mendecode URL yang sangat panjang?',
-        a: 'Sangat aman dan cepat karena diproses langsung oleh JavaScript bawaan peramban Anda.',
-      },
-      {
-        q: 'Mengapa spasi terkadang disandikan sebagai %20 atau tanda tambah +?',
-        a: '%20 adalah standar resmi RFC 3986 untuk URL path, sedangkan + kerap dipakai pada formulir data application/x-www-form-urlencoded.',
-      },
+    "howToUse": [
+      "Enter text or Base64 into the input area.",
+      "Click Encode or Decode.",
+      "Copy the resulting output instantly."
     ],
+    "faqs": [
+      {
+        "q": "What is Base64 encoding and when is it required?",
+        "a": "Base64 converts binary or textual data into safe ASCII characters for reliable HTTP header and email transmissions."
+      },
+      {
+        "q": "Is Base64 a form of cryptographic encryption?",
+        "a": "No. Base64 is an open encoding scheme for data transport compatibility, not a secret cipher or password protection."
+      },
+      {
+        "q": "Does this tool support UTF-8 characters like emojis and non-Latin alphabets?",
+        "a": "Yes, modern UTF-8 buffer handling ensures special symbols, accents, and emojis encode accurately."
+      },
+      {
+        "q": "Can I encode small images or files into Base64 Data URIs?",
+        "a": "Yes, upload small files to generate valid Data URI strings ready for embedding in HTML or CSS."
+      }
+    ]
   },
   {
-    id: 'jwt-decoder',
-    slug: 'jwt-decoder',
-    name: 'JWT Inspector & Decoder',
-    englishName: 'JWT Token Decoder',
-    description: 'Decode dan periksa payload, header, serta masa kedaluwarsa (exp) token JSON Web Token (JWT) tanpa rahasia server.',
-    englishDescription: 'Decode JSON Web Tokens (JWT) to inspect header, payload claims, and expiration date safely.',
-    englishLongDescription: 'Inspect token claims and validity client-side without sending private JWT secrets or credentials to any remote server.',
-    longDescription: 'Inspektur token JWT yang aman untuk pengembang. Menampilkan header, payload, klaim issuer, dan status kedaluwarsa secara interaktif.',
-    category: 'dev',
-    icon: 'Key',
-    badge: 'Pro',
-    keywords: ['jwt decoder', 'json web token', 'decode jwt', 'jwt inspector', 'token parser'],
-    features: [
-      'Memecah JWT menjadi 3 bagian: Header, Payload, dan Signature',
-      'Menampilkan waktu kedaluwarsa (exp) dan issued at (iat) dalam format tanggal manusia',
-      'Indikator visual apakah token masih aktif atau sudah expired',
-      '100% Client-side: Token rahasia Anda tidak pernah meninggalkan komputer',
+    "id": "url-encoder",
+    "slug": "url-encoder",
+    "name": "URL Encoder & Decoder",
+    "englishName": "URL Encoder & Decoder",
+    "description": "Encode and decode URL strings and query parameters using standard RFC 3986 percent-encoding.",
+    "englishDescription": "Encode and decode URL strings and query parameters using standard RFC 3986 percent-encoding.",
+    "longDescription": "Web developer utility to encode special URL characters or decode percent-encoded query strings cleanly.",
+    "englishLongDescription": "Web developer utility to encode special URL characters or decode percent-encoded query strings cleanly.",
+    "category": "dev",
+    "icon": "Globe",
+    "keywords": [
+      "url encode",
+      "url decode",
+      "uri component",
+      "percent encoding",
+      "escape url"
     ],
-    howToUse: [
-      'Tempelkan token JWT (format: header.payload.signature).',
-      'Payload dan Header akan didecode dan diformat otomatis.',
-      'Periksa status masa aktif token pada panel informasi.',
+    "features": [
+      "Encode special characters using RFC 3986 percent-encoding",
+      "Decode percent-encoded URL query parameters back to plain text",
+      "One-click swap between encode and decode mode",
+      "Supports full URLs or isolated query string values"
     ],
-    faqs: [
-      {
-        q: 'Apakah decoder ini mengirimkan token JWT saya ke server?',
-        a: 'Tidak sama sekali. Token didekode 100% di browser Anda menggunakan manipulasi string Base64Url lokal.',
-      },
-      {
-        q: 'Bisakah saya melihat tanggal kadaluarsa (exp) token dalam waktu manusia?',
-        a: 'Ya, timestamp Unix pada payload exp dan iat otomatis dikonversi ke tanggal dan jam lokal yang mudah dibaca.',
-      },
-      {
-        q: 'Apakah alat ini dapat memverifikasi tanda tangan kriptografis token?',
-        a: 'Alat ini berfungsi sebagai decoder dan inspektur payload/header. Untuk verifikasi signature dibutuhkan secret key rahasia di server Anda.',
-      },
-      {
-        q: 'Apa saja 3 bagian utama dalam struktur token JWT?',
-        a: 'JWT terdiri dari Header (algoritma), Payload (klaim data pengguna), dan Signature (tanda tangan keamanan), dipisahkan tanda titik.',
-      },
+    "howToUse": [
+      "Paste your URL or parameter string.",
+      "Select Encode or Decode.",
+      "Copy the sanitized URL string."
     ],
+    "faqs": [
+      {
+        "q": "When is URL Percent-Encoding required?",
+        "a": "Whenever query parameters contain spaces, ampersands (&), hashes (#), or non-ASCII characters that break browser address parsing."
+      },
+      {
+        "q": "What is the difference between encodeURI and encodeURIComponent?",
+        "a": "encodeURI preserves structural symbols like slashes and colons, while encodeURIComponent escapes all punctuation delimiters."
+      },
+      {
+        "q": "Is it safe to decode lengthy URLs with deep query strings?",
+        "a": "Yes, decoding handles deeply nested query strings instantly without any truncation."
+      },
+      {
+        "q": "Why do spaces encode as %20 or +?",
+        "a": "%20 is the canonical RFC 3986 standard for URL paths, while + is historical form data encoding convention."
+      }
+    ]
   },
   {
-    id: 'uuid-generator',
-    slug: 'uuid-generator',
-    name: 'Generator UUID / GUID',
-    englishName: 'UUID / GUID Generator',
-    description: 'Hasilkan ID acak unik berstandar UUID v4 secara tunggal atau batch (hingga 100 ID) dengan opsi huruf besar atau tanpa tanda hubung.',
-    englishDescription: 'Generate cryptographically secure UUID v4 identifiers in bulk with uppercase and hyphen options.',
-    englishLongDescription: 'Batch UUID v4 generator powered by Web Crypto API for distributed systems, databases, and APIs.',
-    longDescription: 'Generator UUID versi 4 berbasis kriptografi acak modern (crypto.randomUUID) untuk primary key database dan identifier unik aplikasi.',
-    category: 'dev',
-    icon: 'Fingerprint',
-    keywords: ['uuid generator', 'guid generator', 'uuid v4', 'unique id', 'random id'],
-    features: [
-      'Menggunakan Web Crypto API untuk keacakan berstandar kriptografi',
-      'Buat 1 hingga 100 UUID sekaligus dalam satu klik',
-      'Pilihan format: Huruf kecil (lowercase) atau Huruf besar (UPPERCASE)',
-      'Opsi menyertakan atau menghapus tanda hubung (-)',
-      'Salin satu per satu atau salin seluruh daftar sekaligus',
+    "id": "jwt-decoder",
+    "slug": "jwt-decoder",
+    "name": "JWT Token Decoder",
+    "englishName": "JWT Token Decoder",
+    "description": "Decode JSON Web Tokens (JWT) to inspect header, payload claims, and expiration date safely.",
+    "englishDescription": "Decode JSON Web Tokens (JWT) to inspect header, payload claims, and expiration date safely.",
+    "longDescription": "Inspect token claims and validity client-side without sending private JWT secrets or credentials to any remote server.",
+    "englishLongDescription": "Inspect token claims and validity client-side without sending private JWT secrets or credentials to any remote server.",
+    "category": "dev",
+    "icon": "Key",
+    "badge": "Pro",
+    "keywords": [
+      "jwt decoder",
+      "json web token",
+      "decode jwt",
+      "jwt inspector",
+      "token parser"
     ],
-    howToUse: [
-      'Pilih jumlah UUID yang ingin dibuat (1 - 100).',
-      'Atur preferensi (Kapitalisasi atau tanda hubung).',
-      'Klik "Generate UUID" dan salin hasilnya.',
+    "features": [
+      "Decode JWT Header and Payload JSON structures",
+      "Human-readable expiration (exp) and issued-at (iat) dates",
+      "Visual token expiration countdown status badge",
+      "100% Client-Side — private claims never touch any server"
     ],
-    faqs: [
-      {
-        q: 'Apa itu UUID versi 4 (v4)?',
-        a: 'UUID v4 adalah pengidentifikasi unik universal 128-bit yang dihasilkan menggunakan bilangan acak kriptografis (cryptographically secure pseudorandom).',
-      },
-      {
-        q: 'Seberapa kecil kemungkinan terjadinya duplikasi (tabrakan) UUID v4?',
-        a: 'Secara matematis peluang tabrakan praktis nol (kurang dari 1 banding miliaran triliun), sangat aman untuk primary key database.',
-      },
-      {
-        q: 'Bisakah saya menghasilkan banyak UUID sekaligus dalam satu klik?',
-        a: 'Ya, Anda dapat menghasilkan hingga 100 UUID sekaligus dalam format standar dengan tanda hubung atau tanpa tanda hubung.',
-      },
-      {
-        q: 'Apakah generator ini menggunakan modul acak aman?',
-        a: 'Ya, generator menggunakan crypto.getRandomValues() bawaan browser yang teruji standar keamanan industri.',
-      },
+    "howToUse": [
+      "Paste your JWT Bearer token into the input box.",
+      "Inspect decoded Header and Payload claims below.",
+      "Check token expiration status and validity."
     ],
+    "faqs": [
+      {
+        "q": "Does this JWT decoder transmit my access token to any cloud server?",
+        "a": "No. Decoding executes 100% client-side by unpacking the Base64Url string in your browser."
+      },
+      {
+        "q": "Can I inspect the token expiration timestamp in readable human time?",
+        "a": "Yes, Unix epoch timestamps in exp and iat claims are converted to your local timezone automatically."
+      },
+      {
+        "q": "Can this tool verify cryptographic token signatures?",
+        "a": "This is an inspection decoder. Cryptographic verification requires your private server signing secret."
+      },
+      {
+        "q": "What are the three distinct sections of a JSON Web Token?",
+        "a": "A JWT consists of a Header (algorithm), a Payload (user claims), and a Signature, separated by dots."
+      }
+    ]
   },
   {
-    id: 'hash-generator',
-    slug: 'hash-generator',
-    name: 'Generator Hash Kriptografi',
-    englishName: 'Crypto Hash Generator',
-    description: 'Hasilkan checksum hash MD5, SHA-1, SHA-256, dan SHA-512 dari teks apa pun secara instan.',
-    englishDescription: 'Calculate cryptographic checksums including MD5, SHA-1, SHA-256, and SHA-512 in real time.',
-    englishLongDescription: 'Multi-algorithm hashing utility to compute and verify message digests client-side without server upload.',
-    longDescription: 'Kalkulator hash kriptografi untuk memverifikasi integritas data, mencocokkan checksum file, dan kebutuhan keamanan.',
-    category: 'dev',
-    icon: 'Hash',
-    keywords: ['hash generator', 'sha256', 'md5', 'sha1', 'sha512', 'checksum', 'crypto hash'],
-    features: [
-      'Kalkulasi serentak: MD5, SHA-1, SHA-256, dan SHA-512',
-      'Live calculation saat Anda mengetik',
-      'Tombol salin terpisah untuk setiap algoritma hash',
-      'Dukungan huruf kecil dan huruf besar pada output heksadesimal',
+    "id": "uuid-generator",
+    "slug": "uuid-generator",
+    "name": "UUID / GUID Generator",
+    "englishName": "UUID / GUID Generator",
+    "description": "Generate cryptographically secure UUID v4 identifiers in bulk with uppercase and hyphen options.",
+    "englishDescription": "Generate cryptographically secure UUID v4 identifiers in bulk with uppercase and hyphen options.",
+    "longDescription": "Batch UUID v4 generator powered by Web Crypto API for distributed systems, databases, and APIs.",
+    "englishLongDescription": "Batch UUID v4 generator powered by Web Crypto API for distributed systems, databases, and APIs.",
+    "category": "dev",
+    "icon": "Fingerprint",
+    "keywords": [
+      "uuid generator",
+      "guid generator",
+      "uuid v4",
+      "unique id",
+      "random id"
     ],
-    howToUse: [
-      'Ketik atau paste teks yang ingin di-hash.',
-      'Nilai hash MD5, SHA-1, SHA-256, dan SHA-512 akan otomatis muncul.',
-      'Klik tombol salin di samping algoritma yang Anda butuhkan.',
+    "features": [
+      "Generate cryptographically random UUID v4 identifiers",
+      "Bulk batch generation up to 100 UUIDs at once",
+      "Uppercase or lowercase output toggle",
+      "Optional hyphen removal formatting"
     ],
-    faqs: [
-      {
-        q: 'Algoritma hash apa saja yang didukung oleh alat ini?',
-        a: 'Mendukung algoritma populer: MD5, SHA-1, SHA-256, dan SHA-512.',
-      },
-      {
-        q: 'Bisakah nilai hash dikembalikan (didekripsi) ke teks asli?',
-        a: 'Tidak. Fungsi hash bersifat satu arah (one-way function) dan dirancang matematis agar tidak dapat dibalik.',
-      },
-      {
-        q: 'Mengapa SHA-256 lebih disarankan daripada MD5 untuk keamanan password?',
-        a: 'MD5 sudah usang dan rentan terhadap serangan tabrakan (collision attack), sedangkan SHA-256 masih sangat aman.',
-      },
-      {
-        q: 'Apakah teks masukan saya dikirim ke server saat hashing?',
-        a: 'Tidak. Seluruh kalkulasi hash dieksekusi secara lokal di dalam browser menggunakan Web Cryptography API.',
-      },
+    "howToUse": [
+      "Specify the number of UUIDs you want to create.",
+      "Choose uppercase or hyphen formatting preferences.",
+      "Click Generate and copy all generated IDs."
     ],
+    "faqs": [
+      {
+        "q": "What is a Version 4 (v4) UUID?",
+        "a": "A UUID v4 is a 128-bit universally unique identifier generated using cryptographically secure pseudorandom numbers."
+      },
+      {
+        "q": "How likely is a UUID v4 collision in production systems?",
+        "a": "The mathematical probability of collision is practically zero, making it universally reliable for distributed database keys."
+      },
+      {
+        "q": "Can I generate batch UUIDs simultaneously?",
+        "a": "Yes, generate up to 100 unique UUIDs at once with or without standard hyphens and uppercase toggles."
+      },
+      {
+        "q": "Does this generator use a cryptographically strong entropy source?",
+        "a": "Yes, it leverages the browser's native crypto.getRandomValues() API for maximum cryptographic randomness."
+      }
+    ]
   },
   {
-    id: 'css-box-shadow',
-    slug: 'css-box-shadow',
-    name: 'Generator CSS Box Shadow',
-    englishName: 'CSS Box Shadow Generator',
-    description: 'Rancang efek bayangan (box shadow) CSS interaktif dengan slider kontrol dan salin kode CSS langsung ke project Anda.',
-    englishDescription: 'Visually configure multi-layered CSS box-shadows with blur, spread, color, and copy clean CSS code.',
-    englishLongDescription: 'Interactive CSS box-shadow builder with real-time preview, inset shadows, opacity, and one-click code copying.',
-    longDescription: 'Buat bayangan elemen modern, efek neomorphic, atau shadow bertumpuk dengan pratinjau langsung dan slider visual.',
-    category: 'dev',
-    icon: 'Layers',
-    keywords: ['box shadow', 'css shadow generator', 'css box shadow', 'drop shadow', 'bayangan css'],
-    features: [
-      'Slider interaktif: Horizontal (X), Vertikal (Y), Blur, dan Spread',
-      'Pilihan bayangan luar atau bayangan dalam (Inset)',
-      'Color picker untuk warna bayangan (RGBA) dan warna kartu',
-      'Salin kode CSS properti box-shadow siap pakai',
-      'Preset bayangan modern (Soft, Elevated, Hard, Glow)',
+    "id": "hash-generator",
+    "slug": "hash-generator",
+    "name": "Crypto Hash Generator",
+    "englishName": "Crypto Hash Generator",
+    "description": "Calculate cryptographic checksums including MD5, SHA-1, SHA-256, and SHA-512 in real time.",
+    "englishDescription": "Calculate cryptographic checksums including MD5, SHA-1, SHA-256, and SHA-512 in real time.",
+    "longDescription": "Multi-algorithm hashing utility to compute and verify message digests client-side without server upload.",
+    "englishLongDescription": "Multi-algorithm hashing utility to compute and verify message digests client-side without server upload.",
+    "category": "dev",
+    "icon": "Hash",
+    "keywords": [
+      "hash generator",
+      "sha256",
+      "md5",
+      "sha1",
+      "sha512",
+      "checksum",
+      "crypto hash"
     ],
-    howToUse: [
-      'Geser slider untuk mengatur offset, kelembutan blur, dan sebaran bayangan.',
-      'Pilih warna bayangan dan transparansi.',
-      'Lihat pratinjau langsung pada kartu preview.',
-      'Salin baris CSS yang dihasilkan ke stylesheet Anda.',
+    "features": [
+      "Calculate MD5, SHA-1, SHA-256, and SHA-512 hashes simultaneously",
+      "Real-time hash recalculation as you type",
+      "Individual copy buttons for each algorithm output",
+      "Client-side cryptographic execution"
     ],
-    faqs: [
-      {
-        q: 'Parameter apa saja yang dapat saya atur pada generator bayangan ini?',
-        a: 'Offset horizontal (X), offset vertikal (Y), blur radius, spread radius, warna bayangan, serta opsi bayangan dalam (inset).',
-      },
-      {
-        q: 'Bisakah saya menambahkan beberapa lapisan bayangan (multiple shadows)?',
-        a: 'Ya, Anda dapat membuat efek bayangan bertumpuk berlapis untuk menghasilkan efek visual yang lembut dan realistis.',
-      },
-      {
-        q: 'Apakah kode CSS yang dihasilkan kompatibel dengan semua browser modern?',
-        a: 'Ya, sintaks CSS box-shadow standar ini didukung 100% oleh semua peramban desktop dan ponsel.',
-      },
-      {
-        q: 'Bagaimana cara menyalin kode CSS bayangan ke proyek saya?',
-        a: 'Cukup klik tombol "Salin CSS" dan tempelkan langsung ke stylesheet atau class Tailwind CSS Anda.',
-      },
+    "howToUse": [
+      "Type or paste your input text into the field.",
+      "View generated hash digests across all algorithms below.",
+      "Click Copy next to your desired hash format."
     ],
+    "faqs": [
+      {
+        "q": "Which cryptographic hash algorithms are supported?",
+        "a": "It supports MD5, SHA-1, SHA-256, and SHA-512 hashes in real-time."
+      },
+      {
+        "q": "Can a generated hash string be decrypted back into plain text?",
+        "a": "No. Cryptographic hash functions are strictly one-way mathematical operations that cannot be inverted."
+      },
+      {
+        "q": "Why is SHA-256 preferred over MD5 for security verifications?",
+        "a": "MD5 is cryptographically broken due to collision vulnerabilities, while SHA-256 provides modern collision resistance."
+      },
+      {
+        "q": "Is plain text uploaded to any server during hashing?",
+        "a": "No. All hash computations run on your CPU using browser-native Web Cryptography implementations."
+      }
+    ]
   },
   {
-    id: 'html-entity',
-    slug: 'html-entity',
-    name: 'HTML Entity Encoder & Decoder',
-    englishName: 'HTML Entity Encoder & Decoder',
-    description: 'Konversi karakter khusus (<, >, &, \", \') menjadi entitas HTML aman (&lt;, &gt;, &amp;) atau decode kembali.',
-    englishDescription: 'Encode special characters into HTML entities (&amp;, &lt;, &gt;) and decode entities back to plain text.',
-    englishLongDescription: 'Prevent XSS vulnerabilities and display symbols properly by converting characters to standard HTML entities.',
-    longDescription: 'Cegah serangan XSS dan masalah rendering web dengan mengubah karakter spesial ke format entitas HTML terstandarisasi.',
-    category: 'dev',
-    icon: 'CodeSquare',
-    keywords: ['html entity', 'encode html', 'decode html', 'escape html', 'html special chars'],
-    features: [
-      'Encode karakter berbahaya ke HTML Named Entities (&amp;, &lt;, &gt;)',
-      'Decode entitas HTML kembali ke karakter teks asli',
-      'Mendukung entitas numerik (&#38;) dan simbol unicode',
-      'Salin cepat ke clipboard',
+    "id": "css-box-shadow",
+    "slug": "css-box-shadow",
+    "name": "CSS Box Shadow Generator",
+    "englishName": "CSS Box Shadow Generator",
+    "description": "Visually configure multi-layered CSS box-shadows with blur, spread, color, and copy clean CSS code.",
+    "englishDescription": "Visually configure multi-layered CSS box-shadows with blur, spread, color, and copy clean CSS code.",
+    "longDescription": "Interactive CSS box-shadow builder with real-time preview, inset shadows, opacity, and one-click code copying.",
+    "englishLongDescription": "Interactive CSS box-shadow builder with real-time preview, inset shadows, opacity, and one-click code copying.",
+    "category": "dev",
+    "icon": "Layers",
+    "keywords": [
+      "box shadow",
+      "css shadow generator",
+      "css box shadow",
+      "drop shadow",
+      "bayangan css"
     ],
-    howToUse: [
-      'Masukkan teks atau kode HTML pada kolom masukan.',
-      'Klik Encode untuk mengamankan karakter atau Decode untuk membaca entitas.',
-      'Salin hasil konversi.',
+    "features": [
+      "Visual interactive shadow control sliders",
+      "Adjust horizontal/vertical offset, blur, and spread",
+      "Inset shadow toggle and color alpha opacity picker",
+      "Copy ready-to-use cross-browser CSS code"
     ],
-    faqs: [
-      {
-        q: 'Apa itu entitas HTML (HTML Entity) dan mengapa wajib digunakan?',
-        a: 'Entitas HTML digunakan untuk menampilkan karakter khusus seperti < (&lt;) dan > (&gt;) agar tidak disalahartikan sebagai tag kode.',
-      },
-      {
-        q: 'Apakah mengonversi karakter ke entitas HTML dapat mencegah serangan XSS?',
-        a: 'Ya, menyandikan karakter <, >, ", dan & adalah salah satu mitigasi utama terhadap Cross-Site Scripting (XSS).',
-      },
-      {
-        q: 'Bisakah saya mendecode kembali entitas HTML menjadi teks biasa?',
-        a: 'Tentu saja, Anda dapat beralih antara mode Encode (ke entitas) dan Decode (kembali ke karakter asli).',
-      },
-      {
-        q: 'Apakah entitas berbasis nama (&amp;) dan angka (&#38;) keduanya didukung?',
-        a: 'Ya, alat ini dapat membaca dan mengenali kedua format entitas standar HTML5.',
-      },
+    "howToUse": [
+      "Adjust sliders to customize your shadow effect.",
+      "Preview the live result on the sample box.",
+      "Click Copy CSS to paste into your stylesheet."
     ],
+    "faqs": [
+      {
+        "q": "What properties can be adjusted on this shadow generator?",
+        "a": "Horizontal offset (X), vertical offset (Y), blur radius, spread radius, shadow color/opacity, and inset mode."
+      },
+      {
+        "q": "Can I stack multiple shadow layers for a realistic effect?",
+        "a": "Yes, stacking subtle layered shadows produces modern, high-end soft elevation aesthetics."
+      },
+      {
+        "q": "Is the generated CSS code universally compatible with all browsers?",
+        "a": "Yes, standard CSS box-shadow syntax works natively across all modern desktop and mobile browsers."
+      },
+      {
+        "q": "How do I apply the generated code into my styling sheet?",
+        "a": "Click \"Copy CSS\" and paste the rule directly into your stylesheet, inline styles, or Tailwind config."
+      }
+    ]
   },
   {
-    id: 'color-converter',
-    slug: 'color-converter',
-    name: 'Konverter Warna & Palet',
-    englishName: 'Color Palette & Converter',
-    description: 'Konversi kode warna antara HEX, RGB, HSL, dan HSV dengan color picker visual dan cek rasio kontras WCAG.',
-    englishDescription: 'Convert color codes between HEX, RGB, HSL, and HSV with color picker and contrast checker.',
-    englishLongDescription: 'Interactive color palette picker and color code converter for UI/UX designers and frontend engineers.',
-    longDescription: 'Peralatan warna lengkap untuk desainer dan developer web: konversi nilai warna instan, pratinjau kontras teks, dan palet variasi.',
-    category: 'dev',
-    icon: 'Palette',
-    badge: 'Populer',
-    keywords: ['color converter', 'hex to rgb', 'rgb to hex', 'hsl converter', 'color picker', 'wcag contrast'],
-    features: [
-      'Konversi simultan: HEX, RGB, HSL, dan HSV',
-      'Color picker visual dengan dukungan alpha/transparansi',
-      'Pemeriksaan rasio kontras teks hitam/putih (WCAG AA & AAA)',
-      'Generator variasi nuansa (shades) dan tints warna otomatis',
+    "id": "html-entity",
+    "slug": "html-entity",
+    "name": "HTML Entity Encoder & Decoder",
+    "englishName": "HTML Entity Encoder & Decoder",
+    "description": "Encode special characters into HTML entities (&amp;, &lt;, &gt;) and decode entities back to plain text.",
+    "englishDescription": "Encode special characters into HTML entities (&amp;, &lt;, &gt;) and decode entities back to plain text.",
+    "longDescription": "Prevent XSS vulnerabilities and display symbols properly by converting characters to standard HTML entities.",
+    "englishLongDescription": "Prevent XSS vulnerabilities and display symbols properly by converting characters to standard HTML entities.",
+    "category": "dev",
+    "icon": "CodeSquare",
+    "keywords": [
+      "html entity",
+      "encode html",
+      "decode html",
+      "escape html",
+      "html special chars"
     ],
-    howToUse: [
-      'Ketik kode warna (misal: #6366f1 atau rgb(99, 102, 241)) atau gunakan color picker.',
-      'Nilai format lainnya akan otomatis dikalkulasi.',
-      'Klik tombol salin pada format yang Anda inginkan.',
+    "features": [
+      "Encode special characters into HTML entities (&amp;, &lt;, &gt;)",
+      "Decode HTML entities back to readable plain text",
+      "Named entity and numeric entity format support",
+      "Prevents XSS vulnerabilities in web output"
     ],
-    faqs: [
-      {
-        q: 'Format warna apa saja yang dapat dikonversi secara timbal balik?',
-        a: 'Mendukung konversi instan antara HEX (#ffffff), RGB (255, 255, 255), dan HSL (0, 0%, 100%).',
-      },
-      {
-        q: 'Apakah alat ini mendukung kanal transparansi (Alpha / HEX8 / RGBA)?',
-        a: 'Ya, Anda dapat mengatur transparansi warna dan melihat hasil nilai RGBA atau kode 8-digit HEX.',
-      },
-      {
-        q: 'Bisakah saya memilih warna langsung menggunakan color picker visual?',
-        a: 'Ya, tersedia color picker interaktif untuk memilih warna secara visual dengan palet lengkap.',
-      },
-      {
-        q: 'Apakah ada rekomendasi kode warna kontras untuk aksesibilitas teks?',
-        a: 'Alat ini menampilkan pratinjau warna teks kontras (putih vs hitam) di atas latar belakang yang dipilih.',
-      },
+    "howToUse": [
+      "Enter raw code or text containing HTML entities.",
+      "Click Encode or Decode.",
+      "Copy the converted string."
     ],
-  },
-
-  // --- KATEGORI 3: MEDIA & GRAFIS ---
-  {
-    id: 'qr-code-generator',
-    slug: 'qr-code-generator',
-    name: 'Generator Kode QR',
-    englishName: 'QR Code Generator',
-    description: 'Buat kode QR kustom untuk Teks, Tautan Website (URL), WiFi, WhatsApp, dan Email dengan unduhan PNG atau SVG beresolusi tinggi.',
-    englishDescription: 'Create custom QR codes for URLs, text, WiFi, email, and phone numbers with PNG download.',
-    englishLongDescription: 'Fast, high-resolution QR Code generator with customizable error correction levels and margin options.',
-    longDescription: 'Generator QR code interaktif dan fleksibel. Sesuaikan warna foreground, background, ukuran, dan unduh langsung gratis.',
-    category: 'media',
-    icon: 'QrCode',
-    badge: 'Populer',
-    keywords: ['qr code', 'bikin qr code', 'generator qr', 'qr code wifi', 'qr whatsapp', 'unduh qr code'],
-    features: [
-      'Mendukung tipe: URL, Teks Bebas, Jaringan WiFi, Pesan WhatsApp, dan Email',
-      'Kustomisasi warna depan (foreground) dan warna latar (background)',
-      'Pilihan ukuran resolusi (256px, 512px, hingga 1024px HD)',
-      'Ekspor dan unduh langsung dalam format PNG atau SVG',
-      'Pratinjau real-time',
-    ],
-    howToUse: [
-      'Pilih jenis data yang ingin dimasukkan (misal URL atau WiFi).',
-      'Ketik isi konten pada form yang disediakan.',
-      'Atur warna dan ukuran sesuai selera.',
-      'Klik "Unduh PNG" atau "Unduh SVG".',
-    ],
-    faqs: [
+    "faqs": [
       {
-        q: 'Apakah QR code yang dibuat memiliki masa kadaluarsa?',
-        a: 'Tidak. QR code statis berlaku selamanya dan tidak akan kadaluarsa karena data tersimpan langsung di dalam pola visualnya.',
+        "q": "What is an HTML entity and why is it essential for web pages?",
+        "a": "HTML entities represent reserved characters like < (&lt;) and > (&gt;) so browsers don't parse them as code tags."
       },
       {
-        q: 'Format unduhan apa yang tersedia untuk hasil QR code?',
-        a: 'Anda dapat mengunduh gambar beresolusi tinggi dalam format PNG (untuk web) atau vektor SVG (untuk cetak besar).',
+        "q": "Does escaping HTML entities protect against Cross-Site Scripting (XSS)?",
+        "a": "Yes, escaping <, >, \", ', & is a fundamental defense against reflective and stored XSS vulnerabilities."
       },
       {
-        q: 'Apa fungsi pengaturan Error Correction Level (Koreksi Kesalahan)?',
-        a: 'Error correction memungkinkan QR code tetap dapat dipindai meskipun sebagian kodenya kotor, tergores, atau tertutup logo.',
+        "q": "Can I decode existing entities back into readable plain characters?",
+        "a": "Yes, switch seamlessly between Encode mode and Decode mode with a single click."
       },
       {
-        q: 'Bisakah saya membuat QR code untuk koneksi Wi-Fi atau teks biasa?',
-        a: 'Ya, alat ini mendukung URL website, teks bebas, nomor WhatsApp, email, hingga kredensial Wi-Fi.',
-      },
-    ],
+        "q": "Are named entities (&copy;) and numeric entities (&#169;) supported?",
+        "a": "Yes, both named and numeric standard HTML5 entities are recognized accurately."
+      }
+    ]
   },
   {
-    id: 'image-to-pdf',
-    slug: 'image-to-pdf',
-    name: 'Konverter JPG & Gambar ke PDF',
-    englishName: 'Image / JPG to PDF Converter',
-    description: 'Ubah foto JPG, PNG, atau WebP menjadi file dokumen PDF berkualitas tinggi dengan pengaturan orientasi dan margin.',
-    englishDescription: 'Convert JPG, PNG, and WebP images into a high-quality PDF document with custom page orientation.',
-    englishLongDescription: 'Batch image-to-PDF converter running 100% in your browser. Reorder pages, select A4/Letter size, and download.',
-    longDescription: 'Konversi batch banyak foto sekaligus menjadi satu dokumen PDF siap cetak. Atur ukuran halaman (A4, Letter, Auto Fit), orientasi, serta urutan halaman dengan mudah.',
-    category: 'media',
-    icon: 'Image',
-    badge: 'Populer',
-    keywords: ['jpg to pdf', 'image to pdf', 'ubah foto ke pdf', 'convert jpg to pdf', 'foto ke dokumen pdf', 'png to pdf'],
-    features: [
-      'Konversi batch banyak gambar (JPG, PNG, WebP) ke satu file PDF',
-      'Atur urutan halaman naik/turun dengan mudah',
-      'Pilihan ukuran kertas: A4, US Letter, atau Auto Fit ukuran gambar',
-      'Pilihan orientasi: Otomatis, Portrait, atau Landscape',
-      '100% Client-side: Foto pribadi Anda tidak pernah diunggah ke server',
+    "id": "color-converter",
+    "slug": "color-converter",
+    "name": "Color Palette & Converter",
+    "englishName": "Color Palette & Converter",
+    "description": "Convert color codes between HEX, RGB, HSL, and HSV with color picker and contrast checker.",
+    "englishDescription": "Convert color codes between HEX, RGB, HSL, and HSV with color picker and contrast checker.",
+    "longDescription": "Interactive color palette picker and color code converter for UI/UX designers and frontend engineers.",
+    "englishLongDescription": "Interactive color palette picker and color code converter for UI/UX designers and frontend engineers.",
+    "category": "dev",
+    "icon": "Palette",
+    "badge": "Popular",
+    "keywords": [
+      "color converter",
+      "hex to rgb",
+      "rgb to hex",
+      "hsl converter",
+      "color picker",
+      "wcag contrast"
     ],
-    howToUse: [
-      'Pilih atau seret satu atau beberapa file gambar ke kotak unggah.',
-      'Atur urutan halaman dan konfigurasi kertas sesuai kebutuhan.',
-      'Klik tombol "Konversi & Unduh PDF".',
+    "features": [
+      "Real-time bidirectional HEX, RGB, HSL, and HSV conversion",
+      "Interactive visual color picker and palette presets",
+      "WCAG contrast ratio checker for light and dark text",
+      "One-click format copying to clipboard"
     ],
-    faqs: [
-      {
-        q: 'Format gambar apa saja yang bisa digabungkan menjadi dokumen PDF?',
-        a: 'Mendukung format gambar umum seperti JPG, JPEG, PNG, dan WebP.',
-      },
-      {
-        q: 'Apakah ada batasan jumlah foto yang bisa dikonversi?',
-        a: 'Anda bisa menambahkan puluhan foto sekaligus dalam satu dokumen PDF sesuai kapasitas memori browser Anda.',
-      },
-      {
-        q: 'Apakah foto dokumen KTP atau ijazah saya aman saat dikonversi di sini?',
-        a: 'Sangat aman. Dokumen Anda tidak pernah diunggah ke internet; file diproses 100% lokal di browser Anda.',
-      },
-      {
-        q: 'Bisakah saya mengatur orientasi halaman PDF (Potret atau Lanskap)?',
-        a: 'Ya, Anda dapat memilih orientasi Potret, Lanskap, atau otomatis mengikuti orientasi foto asli.',
-      },
+    "howToUse": [
+      "Select a color using the picker or type any code format.",
+      "Inspect synchronized values across HEX, RGB, and HSL.",
+      "Click Copy next to your preferred color representation."
     ],
+    "faqs": [
+      {
+        "q": "Which color models are supported for cross-conversion?",
+        "a": "It supports real-time two-way conversion between HEX, RGB, and HSL color models."
+      },
+      {
+        "q": "Does this converter handle opacity and alpha transparency channels?",
+        "a": "Yes, adjust alpha sliders to produce accurate RGBA, HSLA, or 8-digit HEX color codes."
+      },
+      {
+        "q": "Can I choose colors using an interactive visual picker?",
+        "a": "Yes, utilize the integrated system color picker or input direct numeric codes into any field."
+      },
+      {
+        "q": "Does it display text contrast recommendations?",
+        "a": "The preview box automatically renders black and white text over your selected color to verify readability."
+      }
+    ]
   },
   {
-    id: 'word-to-pdf',
-    slug: 'word-to-pdf',
-    name: 'Konverter Word ke PDF',
-    englishName: 'Word to PDF Converter',
-    description: 'Konversi file dokumen Word (.docx) atau teks berformat langsung menjadi file PDF standar A4 siap cetak.',
-    englishDescription: 'Convert Word documents (.docx) or rich text directly into printable A4 PDF files.',
-    englishLongDescription: 'Browser-based DOCX-to-PDF converter. Extracts formatted text and generates standardized PDF documents.',
-    longDescription: 'Alat konversi dokumen Word DOCX ke PDF yang cepat dan praktis. Ekstrak teks, atur jenis font, spasi baris, dan ekspor ke format PDF profesional.',
-    category: 'text',
-    icon: 'FileText',
-    badge: 'Baru',
-    keywords: ['word to pdf', 'docx to pdf', 'convert word to pdf', 'ubah word ke pdf', 'dokumen ke pdf'],
-    features: [
-      'Mendukung file dokumen Microsoft Word (.docx, .doc, .txt)',
-      'Editor teks terintegrasi untuk menyunting isi sebelum dicetak ke PDF',
-      'Pilihan tipografi font resmi (Times New Roman, Helvetica/Arial, Courier)',
-      'Pengaturan spasi baris dan ukuran huruf otomatis',
-      'Privasi dokumen rahasia terjamin tanpa upload cloud',
+    "id": "qr-code-generator",
+    "slug": "qr-code-generator",
+    "name": "QR Code Generator",
+    "englishName": "QR Code Generator",
+    "description": "Create custom QR codes for URLs, text, WiFi, email, and phone numbers with PNG download.",
+    "englishDescription": "Create custom QR codes for URLs, text, WiFi, email, and phone numbers with PNG download.",
+    "longDescription": "Fast, high-resolution QR Code generator with customizable error correction levels and margin options.",
+    "englishLongDescription": "Fast, high-resolution QR Code generator with customizable error correction levels and margin options.",
+    "category": "media",
+    "icon": "QrCode",
+    "badge": "Popular",
+    "keywords": [
+      "qr code",
+      "bikin qr code",
+      "generator qr",
+      "qr code wifi",
+      "qr whatsapp",
+      "unduh qr code"
     ],
-    howToUse: [
-      'Unggah file .docx Anda atau ketik langsung isi dokumen pada editor.',
-      'Sesuaikan gaya font dan ukuran sesuai selera.',
-      'Klik tombol "Unduh PDF" untuk menyimpan dokumen Anda.',
+    "features": [
+      "Generate QR codes for URLs, plain text, WiFi, and contact data",
+      "Customizable error correction levels (L, M, Q, H)",
+      "High-resolution PNG image download",
+      "Instant dynamic rendering without third-party APIs"
     ],
-    faqs: [
-      {
-        q: 'Format file Word apa yang didukung oleh konverter ini?',
-        a: 'Mendukung file Microsoft Word modern berformat .docx.',
-      },
-      {
-        q: 'Apakah konversi memerlukan software Microsoft Office terinstal di komputer?',
-        a: 'Tidak perlu. Konverter menggunakan engine parser web lokal tanpa butuh software tambahan.',
-      },
-      {
-        q: 'Mengapa format tabel atau font tertentu terkadang sedikit bergeser?',
-        a: 'Tata letak dokumen disesuaikan berdasarkan engine rendering HTML standar. Gunakan format dokumen standar untuk hasil paling rapi.',
-      },
-      {
-        q: 'Apakah file Word yang saya masukkan diunggah ke server lain?',
-        a: 'Tidak, seluruh parsing dokumen DOCX dieksekusi murni di dalam memori browser Anda.',
-      },
+    "howToUse": [
+      "Type your URL or message into the content box.",
+      "The QR code updates automatically on the screen.",
+      "Click Download PNG to save your QR image."
     ],
+    "faqs": [
+      {
+        "q": "Do static QR codes generated by this tool ever expire?",
+        "a": "No. Static QR codes encode destination data directly into the matrix pattern and work permanently without expiration."
+      },
+      {
+        "q": "Which download formats are available for the QR code?",
+        "a": "You can export crisp high-resolution PNG images for screens or scalable vector SVG files for billboard printing."
+      },
+      {
+        "q": "What does Error Correction Level accomplish?",
+        "a": "It embeds redundant parity data allowing QR codes to be read even if up to 30% of the surface is damaged or obscured."
+      },
+      {
+        "q": "Can I create QR codes for Wi-Fi access or plain text?",
+        "a": "Yes, it supports web links, phone numbers, WhatsApp links, email templates, and Wi-Fi credentials."
+      }
+    ]
   },
   {
-    id: 'image-compressor',
-    slug: 'image-compressor',
-    name: 'Kompresor & Pengubah Ukuran Gambar',
-    englishName: 'Image Compressor & Resizer',
-    description: 'Kompres ukuran file foto (JPG, PNG, WebP) dan ubah dimensinya langsung di browser tanpa upload ke server.',
-    englishDescription: 'Compress and resize JPG, PNG, and WebP images to reduce file size while maintaining visual quality.',
-    englishLongDescription: 'Client-side image optimizer with quality slider, resolution resizing, and side-by-side file size comparison.',
-    longDescription: 'Kurangi ukuran file gambar secara signifikan dengan mempertahankan kualitas optimal menggunakan teknologi HTML5 Canvas client-side.',
-    category: 'media',
-    icon: 'Minimize2',
-    badge: 'Populer',
-    keywords: ['image compressor', 'kompres foto', 'kecilkan ukuran gambar', 'resize image', 'compress png', 'compress jpg'],
-    features: [
-      '100% Client-side: Foto Anda tidak pernah diunggah ke internet',
-      'Penggeser kualitas kompresi fleksibel (1% - 100%)',
-      'Ubah dimensi piksel (Lebar & Tinggi) dengan rasio aspek terkunci',
-      'Konversi format ke WebP, JPEG, atau PNG',
-      'Perbandingan ukuran file sebelum dan sesudah kompresi',
+    "id": "image-to-pdf",
+    "slug": "image-to-pdf",
+    "name": "Image / JPG to PDF Converter",
+    "englishName": "Image / JPG to PDF Converter",
+    "description": "Convert JPG, PNG, and WebP images into a high-quality PDF document with custom page orientation.",
+    "englishDescription": "Convert JPG, PNG, and WebP images into a high-quality PDF document with custom page orientation.",
+    "longDescription": "Batch image-to-PDF converter running 100% in your browser. Reorder pages, select A4/Letter size, and download.",
+    "englishLongDescription": "Batch image-to-PDF converter running 100% in your browser. Reorder pages, select A4/Letter size, and download.",
+    "category": "media",
+    "icon": "Image",
+    "badge": "Popular",
+    "keywords": [
+      "jpg to pdf",
+      "image to pdf",
+      "ubah foto ke pdf",
+      "convert jpg to pdf",
+      "foto ke dokumen pdf",
+      "png to pdf"
     ],
-    howToUse: [
-      'Unggah atau seret foto ke area dropzone.',
-      'Atur slider kualitas dan ukuran dimensi yang diinginkan.',
-      'Periksa perbandingan ukuran kilobyte yang dihemat.',
-      'Klik tombol "Unduh Gambar Terkompresi".',
+    "features": [
+      "Batch convert multiple JPG, PNG, and WebP images to a single PDF",
+      "Reorder pages with easy drag-and-drop or move buttons",
+      "Standard page formats: A4, US Letter, or Image Auto-Fit",
+      "Orientation modes: Portrait, Landscape, or Auto",
+      "100% Client-side: Your private photos are never uploaded to any server"
     ],
-    faqs: [
-      {
-        q: 'Bagaimana cara kompresor ini memperkecil ukuran file gambar?',
-        a: 'Menggunakan algoritma kompresi cerdas pada HTML5 Canvas yang mengoptimalkan kerapatan piksel tanpa merusak ketajaman visual.',
-      },
-      {
-        q: 'Berapa persentase penghematan ukuran file yang bisa dicapai?',
-        a: 'Rata-rata pengurangan ukuran file mencapai 50% hingga 85% tergantung kualitas yang Anda pilih.',
-      },
-      {
-        q: 'Apakah resolusi dimensi (lebar dan tinggi) foto akan menyusut?',
-        a: 'Dimensi asli tetap dipertahankan kecuali jika Anda memilih opsi resize lebar/tinggi secara manual.',
-      },
-      {
-        q: 'Apakah file foto asli saya akan tertimpa saat mengunduh?',
-        a: 'Tidak, file hasil kompresi diunduh sebagai file baru sehingga file asli Anda di komputer tetap aman.',
-      },
+    "howToUse": [
+      "Drag and drop or select one or multiple photos.",
+      "Arrange page order and select your preferred paper format.",
+      "Click \"Convert & Download PDF\" to get your file."
     ],
+    "faqs": [
+      {
+        "q": "Which image file formats are accepted for PDF conversion?",
+        "a": "JPG, JPEG, PNG, and WebP raster images are all supported natively."
+      },
+      {
+        "q": "Is there a cap on the number of photos I can combine?",
+        "a": "You can merge dozens of images into a single structured PDF bounded only by your browser's RAM."
+      },
+      {
+        "q": "Are sensitive documents like passports or IDs safe from leaks?",
+        "a": "Absolutely. Processing runs 100% client-side with zero cloud transmission or storage."
+      },
+      {
+        "q": "Can I choose page orientation between Portrait and Landscape?",
+        "a": "Yes, toggle Portrait, Landscape, or automatic orientation matching each photo's aspect ratio."
+      }
+    ]
   },
   {
-    id: 'svg-to-png',
-    slug: 'svg-to-png',
-    name: 'Konverter SVG ke PNG',
-    englishName: 'SVG to PNG Converter',
-    description: 'Ubah file grafis vektor SVG atau kode markup SVG menjadi gambar raster PNG berkualitas tinggi dengan latar transparan.',
-    englishDescription: 'Convert SVG vector files or SVG markup code into high-resolution PNG raster images.',
-    englishLongDescription: 'Client-side SVG-to-PNG rasterizer with custom scale factors (1x, 2x, 4x) and transparent background support.',
-    longDescription: 'Konversi file SVG menjadi PNG resolusi tajam (1x, 2x, 4x Retina) siap pakai untuk aplikasi, web, atau presentasi.',
-    category: 'media',
-    icon: 'FileType',
-    keywords: ['svg to png', 'konversi svg', 'convert svg to png', 'vector to raster'],
-    features: [
-      'Mendukung unggah file .svg atau tempel kode <svg> mentah',
-      'Pilihan skala resolusi tajam (1x, 2x, 4x HD)',
-      'Mempertahankan transparansi background',
-      'Pratinjau langsung sebelum diunduh',
+    "id": "word-to-pdf",
+    "slug": "word-to-pdf",
+    "name": "Word to PDF Converter",
+    "englishName": "Word to PDF Converter",
+    "description": "Convert Word documents (.docx) or rich text directly into printable A4 PDF files.",
+    "englishDescription": "Convert Word documents (.docx) or rich text directly into printable A4 PDF files.",
+    "longDescription": "Browser-based DOCX-to-PDF converter. Extracts formatted text and generates standardized PDF documents.",
+    "englishLongDescription": "Browser-based DOCX-to-PDF converter. Extracts formatted text and generates standardized PDF documents.",
+    "category": "text",
+    "icon": "FileText",
+    "badge": "New",
+    "keywords": [
+      "word to pdf",
+      "docx to pdf",
+      "convert word to pdf",
+      "ubah word ke pdf",
+      "dokumen ke pdf"
     ],
-    howToUse: [
-      'Pilih file .svg dari komputer Anda atau paste kode SVG.',
-      'Pilih faktor skala resolusi yang dibutuhkan.',
-      'Klik "Unduh PNG" untuk menyimpan hasilnya.',
+    "features": [
+      "Convert Word .docx files or rich text directly into standard A4 PDF",
+      "Preserves paragraphs, headings, bullet lists, and bold/italic styles",
+      "Adjust font style, line spacing, and margin padding",
+      "100% local: Confidential documents never leave your computer"
     ],
-    faqs: [
-      {
-        q: 'Mengapa saya perlu mengonversi file vektor SVG ke gambar PNG?',
-        a: 'Gambar PNG lebih mudah disematkan pada dokumen Word, presentasi PowerPoint, media sosial, atau aplikasi yang belum mendukung SVG.',
-      },
-      {
-        q: 'Bisakah saya memilih ukuran resolusi PNG yang lebih tinggi agar tidak pecah?',
-        a: 'Ya, Anda dapat menentukan skala pembesaran (1x, 2x, 4x) untuk menghasilkan gambar PNG beresolusi super tajam.',
-      },
-      {
-        q: 'Apakah latar belakang transparan pada file SVG akan tetap transparan di PNG?',
-        a: 'Ya, kanal transparansi (alpha channel) dipertahankan sepenuhnya dalam format PNG output.',
-      },
-      {
-        q: 'Apakah proses konversi vektor ini membutuhkan koneksi internet kencang?',
-        a: 'Tidak, konversi dihitung oleh mesin raster grafis browser Anda sehingga bekerja secara instan bahkan saat offline.',
-      },
+    "howToUse": [
+      "Upload a .docx file or paste formatted document text.",
+      "Preview extracted text and customize font or spacing if desired.",
+      "Click \"Generate & Download PDF\" to download."
     ],
+    "faqs": [
+      {
+        "q": "Which Word file extensions are supported for conversion?",
+        "a": "Modern Microsoft Word files with .docx format are supported."
+      },
+      {
+        "q": "Do I need Microsoft Office or Word installed on my system?",
+        "a": "No. Processing runs entirely via local web parser libraries without third-party software dependencies."
+      },
+      {
+        "q": "Why do complex custom fonts or table margins occasionally shift?",
+        "a": "Documents are converted via standard web rendering. Clean standard typography yields optimal layout fidelity."
+      },
+      {
+        "q": "Is my private Word document uploaded to external cloud servers?",
+        "a": "No. All parsing and PDF rendering happen strictly inside your browser environment."
+      }
+    ]
   },
   {
-    id: 'placeholder-generator',
-    slug: 'placeholder-generator',
-    name: 'Pembuat Placeholder Gambar',
-    englishName: 'Dummy Placeholder Image Generator',
-    description: 'Buat gambar placeholder dummy dengan ukuran kustom, warna latar, dan teks kustom untuk wireframing atau prototipe UI.',
-    englishDescription: 'Generate custom dummy placeholder images with custom dimensions, background colors, and labels.',
-    englishLongDescription: 'Interactive placeholder image creator for wireframes, mockups, and layout testing with PNG download.',
-    longDescription: 'Hasilkan gambar dummy berdimensi spesifik (misal: 800x600) untuk mock up website dan kebutuhan presentasi desain secara cepat.',
-    category: 'media',
-    icon: 'Sparkles',
-    keywords: ['placeholder image', 'dummy image', 'gambar dummy', 'wireframe placeholder', 'mockup image'],
-    features: [
-      'Tentukan dimensi Lebar x Tinggi sesuka hati',
-      'Pilihan warna latar belakang dan warna teks',
-      'Kustomisasi teks label (default: menampilkan dimensi)',
-      'Unduh langsung sebagai format PNG atau SVG',
+    "id": "image-compressor",
+    "slug": "image-compressor",
+    "name": "Image Compressor & Resizer",
+    "englishName": "Image Compressor & Resizer",
+    "description": "Compress and resize JPG, PNG, and WebP images to reduce file size while maintaining visual quality.",
+    "englishDescription": "Compress and resize JPG, PNG, and WebP images to reduce file size while maintaining visual quality.",
+    "longDescription": "Client-side image optimizer with quality slider, resolution resizing, and side-by-side file size comparison.",
+    "englishLongDescription": "Client-side image optimizer with quality slider, resolution resizing, and side-by-side file size comparison.",
+    "category": "media",
+    "icon": "Minimize2",
+    "badge": "Popular",
+    "keywords": [
+      "image compressor",
+      "kompres foto",
+      "kecilkan ukuran gambar",
+      "resize image",
+      "compress png",
+      "compress jpg"
     ],
-    howToUse: [
-      'Masukkan lebar dan tinggi piksel yang diinginkan.',
-      'Pilih warna background dan warna tulisan.',
-      'Tulis teks kustom jika diinginkan.',
-      'Klik tombol unduh.',
+    "features": [
+      "Compress JPG, PNG, and WebP images to reduce file size",
+      "Interactive quality slider with side-by-side visual preview",
+      "Custom width and height resizing dimensions",
+      "Shows exact KB saved and compression percentage"
     ],
-    faqs: [
-      {
-        q: 'Untuk apa gambar placeholder dummy ini biasanya digunakan?',
-        a: 'Untuk prototipe website, wireframe aplikasi mobile, dan mock-up layout sebelum aset grafis final tersedia.',
-      },
-      {
-        q: 'Bisakah saya menyesuaikan teks, warna latar, dan warna font pada gambar?',
-        a: 'Ya, Anda bebas mengubah teks label, warna background, warna font, dan ukuran dimensi (misal: 300x250, 1200x630).',
-      },
-      {
-        q: 'Format apa saja yang bisa diunduh untuk gambar placeholder?',
-        a: 'Anda dapat mengunduh gambar dalam format PNG atau menyalin tautan Data URI Base64 untuk disematkan langsung.',
-      },
-      {
-        q: 'Apakah ada ukuran standar banner iklan yang disediakan?',
-        a: 'Ya, tersedia preset ukuran populer seperti Medium Rectangle (300x250), Leaderboard (728x90), dan Banner Medsos.',
-      },
+    "howToUse": [
+      "Upload an image from your device.",
+      "Adjust the quality slider and dimension settings.",
+      "Click Download to save the optimized image."
     ],
-  },
-
-  // --- KATEGORI 4: KALKULATOR & SATUAN ---
-  {
-    id: 'percentage-calculator',
-    slug: 'percentage-calculator',
-    name: 'Kalkulator Persentase & Diskon',
-    englishName: 'Percentage & Discount Calculator',
-    description: 'Hitung persentase nilai, kenaikan/penurunan persen, diskon belanja bertingkat, dan margin keuntungan secara akurat.',
-    englishDescription: 'Calculate percentage values, percentage increase/decrease, discounts, and ratio comparisons.',
-    englishLongDescription: 'Comprehensive percentage calculator for financial calculations, retail discounts, markups, and statistics.',
-    longDescription: 'Kalkulator multi-fungsi untuk menyelesaikan berbagai skenario perhitungan persentase bisnis, belanja toko, dan akademik.',
-    category: 'calc',
-    icon: 'Percent',
-    badge: 'Populer',
-    keywords: ['kalkulator persentase', 'hitung diskon', 'persen', 'persentase kenaikan', 'discount calculator'],
-    features: [
-      'Berapa X% dari nilai Y?',
-      'Berapa persentase X dari nilai Y?',
-      'Kenaikan atau Penurunan Persentase dari A ke B',
-      'Kalkulator Diskon Belanja (Harga Awal, Diskon %, Diskon Tambahan, dan Total Akhir)',
-    ],
-    howToUse: [
-      'Pilih tab jenis perhitungan yang diinginkan.',
-      'Masukkan angka pada kolom yang tersedia.',
-      'Hasil perhitungan langsung ditampilkan dengan rincian rumusnya.',
-    ],
-    faqs: [
+    "faqs": [
       {
-        q: 'Jenis perhitungan persentase apa saja yang didukung?',
-        a: 'Menghitung persentase dari nilai tertentu, persentase kenaikan/penurunan (growth), dan mencari nilai awal dari diskon.',
+        "q": "How does this compressor reduce file size without losing quality?",
+        "a": "It utilizes browser-native Canvas compression matrices, removing redundant color data while retaining visual sharpness."
       },
       {
-        q: 'Bagaimana rumus menghitung kenaikan persentase?',
-        a: 'Rumusnya adalah: ((Nilai Akhir - Nilai Awal) / Nilai Awal) * 100%.',
+        "q": "What percentage of size reduction can I expect?",
+        "a": "Typically between 50% and 85% compression efficiency depending on selected quality levels."
       },
       {
-        q: 'Bisakah kalkulator ini menghitung persentase bernilai desimal?',
-        a: 'Ya, kalkulator mendukung angka pecahan desimal dengan tingkat presisi tinggi.',
+        "q": "Are the original pixel dimensions (width & height) preserved?",
+        "a": "Yes, original pixel dimensions remain identical unless you explicitly choose to resize them."
       },
       {
-        q: 'Apakah ada riwayat perhitungan yang tersimpan?',
-        a: 'Perhitungan terjadi instan saat Anda mengetik dan hasil dapat disalin ke clipboard dengan 1 klik.',
-      },
-    ],
+        "q": "Will my original file be overwritten upon download?",
+        "a": "No, compressed images download as distinct new files, leaving your source assets untouched."
+      }
+    ]
   },
   {
-    id: 'aspect-ratio',
-    slug: 'aspect-ratio',
-    name: 'Kalkulator Aspek Rasio (Aspect Ratio)',
-    englishName: 'Aspect Ratio Calculator',
-    description: 'Hitung dimensi lebar dan tinggi proporsional berdasarkan rasio aspek standar (16:9, 4:3, 1:1, 21:9, 9:16) untuk video dan gambar.',
-    englishDescription: 'Calculate dimensions (width/height) based on aspect ratios (16:9, 4:3, 1:1, 21:9) with custom scaling.',
-    englishLongDescription: 'Essential aspect ratio calculator for responsive web design, video production, and image cropping.',
-    longDescription: 'Pastikan visual video YouTube, reels Instagram, atau banner website Anda tidak terdistorsi dengan kalkulator rasio otomatis.',
-    category: 'calc',
-    icon: 'Maximize',
-    keywords: ['aspect ratio', 'aspek rasio', '16:9', 'kalkulator rasio', 'proporsi gambar'],
-    features: [
-      'Preset rasio populer: 16:9 (HD Video), 4:3 (Standar), 1:1 (Persegi), 9:16 (Story/TikTok), 21:9 (Ultrawide)',
-      'Hitung dimensi baru secara proporsional saat lebar atau tinggi diubah',
-      'Penyederhana rasio otomatis (misal: 1920x1080 disederhanakan menjadi 16:9)',
-      'Pratinjau visual skala kotak rasio secara real-time',
+    "id": "svg-to-png",
+    "slug": "svg-to-png",
+    "name": "SVG to PNG Converter",
+    "englishName": "SVG to PNG Converter",
+    "description": "Convert SVG vector files or SVG markup code into high-resolution PNG raster images.",
+    "englishDescription": "Convert SVG vector files or SVG markup code into high-resolution PNG raster images.",
+    "longDescription": "Client-side SVG-to-PNG rasterizer with custom scale factors (1x, 2x, 4x) and transparent background support.",
+    "englishLongDescription": "Client-side SVG-to-PNG rasterizer with custom scale factors (1x, 2x, 4x) and transparent background support.",
+    "category": "media",
+    "icon": "FileType",
+    "keywords": [
+      "svg to png",
+      "konversi svg",
+      "convert svg to png",
+      "vector to raster"
     ],
-    howToUse: [
-      'Pilih salah satu preset rasio atau tentukan rasio kustom.',
-      'Ketik nilai Lebar atau Tinggi baru.',
-      'Sisi pasangannya akan otomatis terkalkulasi secara proporsional.',
+    "features": [
+      "Convert SVG vector files or raw SVG code to PNG raster images",
+      "Scale multipliers: 1x, 2x, 3x, and 4x for retina displays",
+      "Transparent or custom solid background color option",
+      "Preserves crisp vector edges at high resolutions"
     ],
-    faqs: [
-      {
-        q: 'Apa itu rasio aspek (Aspect Ratio) pada gambar dan video?',
-        a: 'Perbandingan proporsional antara lebar (width) dan tinggi (height) suatu layar atau media visual (contoh: 16:9, 4:3, 1:1).',
-      },
-      {
-        q: 'Kapan saya harus menggunakan rasio 16:9 vs 9:16?',
-        a: '16:9 adalah standar video horizontal (YouTube, TV, laptop), sedangkan 9:16 adalah rasio video vertikal (TikTok, Instagram Reels, Shorts).',
-      },
-      {
-        q: 'Bagaimana cara menghitung tinggi gambar baru jika lebarnya saya ubah?',
-        a: 'Cukup masukkan rasio awal dan lebar baru Anda, kalkulator akan otomatis menghitung tinggi yang proporsional tanpa membuat gambar gepeng.',
-      },
-      {
-        q: 'Apakah ada preset rasio layar populer yang siap pakai?',
-        a: 'Ya, tersedia preset 16:9 (HD/4K), 4:3 (Klasik), 1:1 (Square Instagram), 21:9 (Ultrawide), dan 9:16 (Story/Reels).',
-      },
+    "howToUse": [
+      "Upload an .svg file or paste raw SVG markup code.",
+      "Select your target resolution multiplier and background style.",
+      "Click Download PNG to save."
     ],
+    "faqs": [
+      {
+        "q": "Why should I convert vector SVG files into raster PNGs?",
+        "a": "PNGs provide universal compatibility for PowerPoint decks, Word docs, email signatures, and platforms without SVG support."
+      },
+      {
+        "q": "Can I render high-DPI output to avoid pixelation on large prints?",
+        "a": "Yes, choose scale multipliers (1x, 2x, 4x) to export ultra-sharp high-resolution raster images."
+      },
+      {
+        "q": "Is transparent background transparency preserved in the output PNG?",
+        "a": "Yes, full alpha channel transparency from the vector source is strictly preserved."
+      },
+      {
+        "q": "Does this vector rasterization require an active internet connection?",
+        "a": "No, rendering is performed natively on your GPU/CPU via browser graphics APIs with instant offline support."
+      }
+    ]
   },
   {
-    id: 'timestamp-converter',
-    slug: 'timestamp-converter',
-    name: 'Konverter Waktu Unix (Timestamp)',
-    englishName: 'Unix Timestamp Converter',
-    description: 'Konversi angka Unix Epoch Timestamp (detik/milidetik) ke tanggal manusia lokal/UTC dan sebaliknya.',
-    englishDescription: 'Convert Unix timestamps (seconds/milliseconds) to human-readable dates and vice-versa in local & UTC.',
-    englishLongDescription: 'Developer timestamp utility with live current Unix time clock, timezone formatting, and ISO string output.',
-    longDescription: 'Alat penting bagi programmer backend dan web untuk menerjemahkan angka timestamp integer ke tanggal dan waktu yang mudah dibaca.',
-    category: 'calc',
-    icon: 'Clock',
-    keywords: ['timestamp converter', 'unix epoch', 'konversi waktu unix', 'epoch to date', 'date to timestamp'],
-    features: [
-      'Jam waktu Unix saat ini yang terus berdetik real-time',
-      'Konversi Timestamp ke Format Tanggal Lokal, UTC, ISO 8601, dan RFC 2822',
-      'Konversi tanggal dan jam kalender kembali menjadi angka Unix timestamp',
-      'Mendukung format Detik (10 digit) dan Milidetik (13 digit)',
+    "id": "placeholder-generator",
+    "slug": "placeholder-generator",
+    "name": "Dummy Placeholder Image Generator",
+    "englishName": "Dummy Placeholder Image Generator",
+    "description": "Generate custom dummy placeholder images with custom dimensions, background colors, and labels.",
+    "englishDescription": "Generate custom dummy placeholder images with custom dimensions, background colors, and labels.",
+    "longDescription": "Interactive placeholder image creator for wireframes, mockups, and layout testing with PNG download.",
+    "englishLongDescription": "Interactive placeholder image creator for wireframes, mockups, and layout testing with PNG download.",
+    "category": "media",
+    "icon": "Sparkles",
+    "keywords": [
+      "placeholder image",
+      "dummy image",
+      "gambar dummy",
+      "wireframe placeholder",
+      "mockup image"
     ],
-    howToUse: [
-      'Ketik angka timestamp untuk melihat tanggalnya, ATAU pilih tanggal di pemilih kalender untuk mendapatkan nilai timestampnya.',
-      'Gunakan tombol "Salin" untuk mengambil nilai timestamp saat ini.',
+    "features": [
+      "Create custom dummy placeholder images with exact dimensions",
+      "Custom background color, text color, and custom label",
+      "Popular preset dimensions (Banner, Square, Thumbnail, Story)",
+      "Instant PNG image download"
     ],
-    faqs: [
-      {
-        q: 'Apa itu Unix Timestamp (Epoch Time)?',
-        a: 'Jumlah detik yang telah berlalu sejak tanggal 1 Januari 1970 pukul 00:00:00 UTC (dikenal sebagai Unix Epoch).',
-      },
-      {
-        q: 'Apakah converter ini mendukung timestamp dalam satuan detik dan milidetik?',
-        a: 'Ya, alat otomatis mendeteksi apakah angka yang dimasukkan berupa detik (10 digit) atau milidetik (13 digit).',
-      },
-      {
-        q: 'Bagaimana cara konversi waktu UTC ke zona waktu lokal saya (WIB/WITA/WIT)?',
-        a: 'Alat otomatis menampilkan waktu dalam UTC sekaligus waktu lokal perangkat komputer Anda secara jelas.',
-      },
-      {
-        q: 'Apakah ada tombol untuk mendapatkan timestamp detik ini sekarang?',
-        a: 'Ya, ada tombol "Saat Ini" yang langsung menampilkan timestamp waktu nyata yang sedang berjalan.',
-      },
+    "howToUse": [
+      "Input target width and height in pixels.",
+      "Pick background and font colors and enter a label.",
+      "Download your PNG placeholder image."
     ],
+    "faqs": [
+      {
+        "q": "What are placeholder dummy images typically used for?",
+        "a": "For UI prototypes, mobile wireframes, and responsive layout templates before production photography is finalized."
+      },
+      {
+        "q": "Can I customize dimensions, label text, and background palettes?",
+        "a": "Yes, customize dimensions (e.g., 300x250, 1200x630), custom text labels, background colors, and typography."
+      },
+      {
+        "q": "Which download and export formats are supported?",
+        "a": "Download standard raster PNG files or copy Base64 Data URIs directly into your HTML/CSS code."
+      },
+      {
+        "q": "Are standard advertising and social media aspect ratios included?",
+        "a": "Yes, popular presets like Leaderboard (728x90), Medium Rectangle (300x250), and OpenGraph banners (1200x630) are preconfigured."
+      }
+    ]
   },
   {
-    id: 'unit-converter',
-    slug: 'unit-converter',
-    name: 'Konverter Satuan Multi-Unit',
-    englishName: 'Universal Unit Converter',
-    description: 'Konversi satuan panjang, berat, suhu, dan kapasitas data digital (Byte, KB, MB, GB, TB) secara komprehensif.',
-    englishDescription: 'Convert measurement units across length, weight/mass, temperature, digital data, and area.',
-    englishLongDescription: 'Universal unit conversion tool supporting metric and imperial systems with high-precision arithmetic.',
-    longDescription: 'Konversi berbagai satuan pengukuran metrik dan imperial dalam satu antarmuka yang cepat dan mudah digunakan.',
-    category: 'calc',
-    icon: 'Scale',
-    keywords: ['unit converter', 'konverter satuan', 'meter ke kaki', 'kg ke lbs', 'celsius ke fahrenheit', 'byte to mb'],
-    features: [
-      'Panjang: Meter, Kilometer, Centimeter, Milimeter, Mil, Yard, Kaki (Feet), Inci',
-      'Berat: Kilogram, Gram, Miligram, Pound (lb), Ons (oz), Ton',
-      'Kapasitas Data: Byte, Kilobyte (KB), Megabyte (MB), Gigabyte (GB), Terabyte (TB)',
-      'Suhu: Celsius, Fahrenheit, Kelvin',
-      'Kalkulasi langsung ke semua unit terkait secara simultan',
+    "id": "percentage-calculator",
+    "slug": "percentage-calculator",
+    "name": "Percentage & Discount Calculator",
+    "englishName": "Percentage & Discount Calculator",
+    "description": "Calculate percentage values, percentage increase/decrease, discounts, and ratio comparisons.",
+    "englishDescription": "Calculate percentage values, percentage increase/decrease, discounts, and ratio comparisons.",
+    "longDescription": "Comprehensive percentage calculator for financial calculations, retail discounts, markups, and statistics.",
+    "englishLongDescription": "Comprehensive percentage calculator for financial calculations, retail discounts, markups, and statistics.",
+    "category": "calc",
+    "icon": "Percent",
+    "badge": "Popular",
+    "keywords": [
+      "kalkulator persentase",
+      "hitung diskon",
+      "persen",
+      "persentase kenaikan",
+      "discount calculator"
     ],
-    howToUse: [
-      'Pilih kategori satuan (Panjang, Berat, Data, atau Suhu).',
-      'Pilih satuan asal dan masukkan nilai angka.',
-      'Lihat hasil konversi ke seluruh unit lainnya secara bersamaan.',
+    "features": [
+      "Calculate what is X% of Y",
+      "Percentage increase and decrease calculation",
+      "Calculate original price before and after discount",
+      "Ratio comparison and profit margin percentage"
     ],
-    faqs: [
-      {
-        q: 'Kategori satuan apa saja yang dapat dikonversi di alat ini?',
-        a: 'Mendukung konversi satuan Panjang (meter, km, inch, foot, mil), Berat (kg, gram, pound, ounce), dan Suhu (Celsius, Fahrenheit, Kelvin).',
-      },
-      {
-        q: 'Bagaimana cara mengonversi suhu dari Celsius ke Fahrenheit?',
-        a: 'Rumusnya adalah (Celsius * 9/5) + 32. Kalkulator ini menghitungnya secara instan dan presisi.',
-      },
-      {
-        q: 'Apakah konversi satuan metrik ke imperial akurat?',
-        a: 'Menggunakan konstanta konversi resmi internasional (NIST) sehingga hasil sangat presisi hingga beberapa desimal.',
-      },
-      {
-        q: 'Bisakah saya membalikkan arah konversi dengan cepat?',
-        a: 'Ya, tersedia tombol tukar (Swap) untuk membalikkan satuan asal dan satuan tujuan secara instan.',
-      },
+    "howToUse": [
+      "Select the percentage formula type you need.",
+      "Enter the numbers in the corresponding fields.",
+      "View the calculated result and step-by-step breakdown immediately."
     ],
+    "faqs": [
+      {
+        "q": "Which percentage calculation formulas are included?",
+        "a": "Percentage of a total, percentage change (increase/decrease), and reverse percentage calculations."
+      },
+      {
+        "q": "What is the standard formula for percentage increase?",
+        "a": "Formula: ((Final Value - Initial Value) / Initial Value) * 100%."
+      },
+      {
+        "q": "Does the calculator accept floating-point decimal numbers?",
+        "a": "Yes, high-precision decimal numbers and fractional percentages are supported seamlessly."
+      },
+      {
+        "q": "How do I copy my percentage calculation results?",
+        "a": "Results update in real-time as you type, and single-click copy buttons let you grab answers instantly."
+      }
+    ]
   },
   {
-    id: 'date-diff',
-    slug: 'date-diff',
-    name: 'Kalkulator Selisih Tanggal & Umur',
-    englishName: 'Date Duration & Age Calculator',
-    description: 'Hitung jumlah hari, minggu, bulan, dan tahun antara dua tanggal kalender atau hitung usia tepat seseorang.',
-    englishDescription: 'Calculate exact time differences between two dates in years, months, weeks, days, hours, and minutes.',
-    englishLongDescription: 'Accurate date duration calculator for project deadlines, age calculation, and schedule planning.',
-    longDescription: 'Hitung durasi tepat antara dua momen waktu, hitung mundur hari libur, atau cari tahu usia akurat dalam hari.',
-    category: 'calc',
-    icon: 'Calendar',
-    keywords: ['date diff', 'selisih tanggal', 'kalkulator umur', 'hitung hari', 'duration between dates'],
-    features: [
-      'Rincian total: Tahun, Bulan, dan Hari yang terlewati',
-      'Konversi alternatif: Total hari saja, total minggu, atau total jam',
-      'Opsi menyertakan hari terakhir (inclusive count)',
-      'Mode kalkulator umur dengan tanggal hari ini otomatis',
+    "id": "aspect-ratio",
+    "slug": "aspect-ratio",
+    "name": "Aspect Ratio Calculator",
+    "englishName": "Aspect Ratio Calculator",
+    "description": "Calculate dimensions (width/height) based on aspect ratios (16:9, 4:3, 1:1, 21:9) with custom scaling.",
+    "englishDescription": "Calculate dimensions (width/height) based on aspect ratios (16:9, 4:3, 1:1, 21:9) with custom scaling.",
+    "longDescription": "Essential aspect ratio calculator for responsive web design, video production, and image cropping.",
+    "englishLongDescription": "Essential aspect ratio calculator for responsive web design, video production, and image cropping.",
+    "category": "calc",
+    "icon": "Maximize",
+    "keywords": [
+      "aspect ratio",
+      "aspek rasio",
+      "16:9",
+      "kalkulator rasio",
+      "proporsi gambar"
     ],
-    howToUse: [
-      'Pilih Tanggal Mulai dan Tanggal Selesai.',
-      'Sistem akan otomatis menghitung selisih waktu secara detail.',
+    "features": [
+      "Calculate dimensions based on standard aspect ratios (16:9, 4:3, 1:1, 21:9)",
+      "Calculate custom aspect ratios from any two numbers",
+      "Resize images or video dimensions while locking proportions",
+      "Visual shape preview with dimension display"
     ],
-    faqs: [
-      {
-        q: 'Untuk apa kalkulator selisih tanggal biasanya digunakan?',
-        a: 'Menghitung usia tepat (tahun, bulan, hari), menghitung durasi masa kerja, hitung mundur proyek, atau jeda waktu antar acara.',
-      },
-      {
-        q: 'Apakah perhitungan memperhitungkan tahun kabisat (Leap Year)?',
-        a: 'Ya, perhitungan kalender akurat secara astronomis dan memperhitungkan tahun kabisat (29 Februari).',
-      },
-      {
-        q: 'Bisakah saya melihat total selisih hanya dalam hari, minggu, atau bulan?',
-        a: 'Ya, alat menampilkan rincian gabungan (X tahun Y bulan Z hari) sekaligus total hari murni.',
-      },
-      {
-        q: 'Bisakah saya menghitung tanggal masa depan dengan menambah hari tertentu?',
-        a: 'Ya, Anda bisa menentukan tanggal mulai dan melihat tanggal berapa setelah ditambah durasi tertentu.',
-      },
+    "howToUse": [
+      "Select a common ratio or enter width and height.",
+      "Change either dimension to automatically scale the other.",
+      "Copy the calculated pixel dimensions."
     ],
-  },
-
-  // --- KATEGORI 5: KEAMANAN & UTILITAS ---
-  {
-    id: 'password-generator',
-    slug: 'password-generator',
-    name: 'Generator Kata Sandi Kuat',
-    englishName: 'Strong Password Generator',
-    description: 'Hasilkan kata sandi acak yang aman dan tahan serangan brute-force dengan indikator kekuatan kata sandi.',
-    englishDescription: 'Generate cryptographically strong random passwords with custom length and character sets.',
-    englishLongDescription: 'Protect your accounts with randomized passwords generated locally via Web Cryptography API.',
-    longDescription: 'Lindungi akun Anda dengan password acak berkekuatan tinggi menggunakan Web Cryptography API dengan set karakter fleksibel.',
-    category: 'security',
-    icon: 'Lock',
-    badge: 'Populer',
-    keywords: ['password generator', 'kata sandi acak', 'generate password', 'strong password', 'bikin sandi'],
-    features: [
-      'Panjang sandi fleksibel (6 hingga 64 karakter)',
-      'Opsi menyertakan Huruf Besar (A-Z), Huruf Kecil (a-z), Angka (0-9), dan Simbol (!@#$%^&*)',
-      'Opsi menghindari karakter yang mirip / membingungkan (seperti i, l, 1, L, o, 0, O)',
-      'Indikator skor kekuatan sandi (Sangat Lemah hingga Sangat Kuat)',
-      'Dihasilkan secara lokal, tidak pernah disimpan atau ditransmisikan',
-    ],
-    howToUse: [
-      'Tentukan panjang password yang diinginkan menggunakan slider.',
-      'Centang jenis karakter yang ingin disertakan.',
-      'Klik tombol "Buat Sandi Baru".',
-      'Klik tombol salin untuk menyimpannya di password manager Anda.',
-    ],
-    faqs: [
+    "faqs": [
       {
-        q: 'Bagaimana cara generator ini memastikan kata sandi yang dibuat benar-benar acak?',
-        a: 'Menggunakan fungsi crypto.getRandomValues() bawaan browser yang menghasilkan entropi kriptografi tingkat tinggi, bukan fungsi acak biasa.',
+        "q": "What does Aspect Ratio represent in digital screens and media?",
+        "a": "It is the proportional relationship between the width and height of an image or display canvas (e.g., 16:9, 4:3, 1:1)."
       },
       {
-        q: 'Berapa panjang kata sandi yang disarankan untuk akun penting?',
-        a: 'Para pakar keamanan siber menyarankan panjang minimal 14 hingga 16 karakter dengan kombinasi huruf besar, kecil, angka, dan simbol.',
+        "q": "When should I pick 16:9 versus 9:16 aspect ratios?",
+        "a": "16:9 is standard for widescreen monitors and YouTube, while 9:16 is optimized for vertical TikTok, Reels, and Shorts videos."
       },
       {
-        q: 'Apakah kata sandi yang baru saja saya buat disimpan di database website ini?',
-        a: 'Tidak pernah. Generator bekerja 100% di memori browser lokal dan langsung hilang saat tab ditutup.',
+        "q": "How do I calculate proportional height when resizing images?",
+        "a": "Enter the target width; the calculator computes the exact proportional height preventing image distortion."
       },
       {
-        q: 'Mengapa sebaiknya saya menghindari karakter ambigu (seperti 0, O, l, 1)?',
-        a: 'Karakter ambigu mudah salah ketik saat dibaca di layar atau kertas. Alat ini menyediakan opsi untuk mengecualikannya.',
-      },
-    ],
+        "q": "Are industry-standard screen presets available?",
+        "a": "Yes, standard presets including 16:9 (HD/4K), 4:3 (Traditional), 1:1 (Square), 21:9 (Cinematic Ultrawide), and 9:16 (Stories) are included."
+      }
+    ]
   },
   {
-    id: 'device-inspector',
-    slug: 'device-inspector',
-    name: 'Inspektur Perangkat & Browser',
-    englishName: 'Device & Browser Inspector',
-    description: 'Deteksi informasi teknis perangkat Anda: browser, sistem operasi, resolusi layar, kedalaman warna, dan dukungan hardware.',
-    englishDescription: 'Inspect your browser user-agent, screen resolution, pixel ratio, OS, and network connectivity.',
-    englishLongDescription: 'Real-time client device and browser diagnostics tool for web developers and QA testing.',
-    longDescription: 'Lihat informasi sistem dan browser lengkap untuk keperluan debugging web, troubleshooting tampilan, atau pengecekan hardware.',
-    category: 'security',
-    icon: 'Monitor',
-    keywords: ['device inspector', 'user agent', 'cek browser', 'resolusi layar', 'hardware info', 'screen resolution'],
-    features: [
-      'Informasi User-Agent dan Vendor Browser',
-      'Sistem Operasi dan Arsitektur Platform',
-      'Resolusi Layar (Screen Resolution & Viewport Window)',
-      'Kedalaman Warna, Rasio Piksel Perangkat (DPR)',
-      'Status Konektivitas Jaringan & Bahasa Preferensi',
+    "id": "timestamp-converter",
+    "slug": "timestamp-converter",
+    "name": "Unix Timestamp Converter",
+    "englishName": "Unix Timestamp Converter",
+    "description": "Convert Unix timestamps (seconds/milliseconds) to human-readable dates and vice-versa in local & UTC.",
+    "englishDescription": "Convert Unix timestamps (seconds/milliseconds) to human-readable dates and vice-versa in local & UTC.",
+    "longDescription": "Developer timestamp utility with live current Unix time clock, timezone formatting, and ISO string output.",
+    "englishLongDescription": "Developer timestamp utility with live current Unix time clock, timezone formatting, and ISO string output.",
+    "category": "calc",
+    "icon": "Clock",
+    "keywords": [
+      "timestamp converter",
+      "unix epoch",
+      "konversi waktu unix",
+      "epoch to date",
+      "date to timestamp"
     ],
-    howToUse: [
-      'Buka halaman tool ini, informasi sistem akan langsung terdeteksi otomatis.',
-      'Klik tombol "Salin Info Lengkap" jika ingin membagikan data debugging ke tim support atau developer.',
+    "features": [
+      "Convert Unix timestamp (seconds and milliseconds) to human date",
+      "Convert human calendar date/time to Unix epoch seconds",
+      "Live ticking clock showing current Unix timestamp",
+      "Local time, UTC time, and ISO 8601 formatting"
     ],
-    faqs: [
-      {
-        q: 'Informasi apa saja yang dapat dideteksi oleh Device Inspector?',
-        a: 'Resolusi layar (viewport & screen), kedalaman warna, sistem operasi, nama peramban (browser), status koneksi online, dan orientasi layar.',
-      },
-      {
-        q: 'Apakah alat ini dapat mendeteksi apakah perangkat memiliki layar sentuh (Touchscreen)?',
-        a: 'Ya, alat memeriksa titik sentuh maksimum (maxTouchPoints) untuk mendeteksi kapabilitas layar sentuh.',
-      },
-      {
-        q: 'Mengapa resolusi jendela browser berbeda dengan resolusi layar fisik laptop?',
-        a: 'Karena jendela browser dikurangi area taskbar sistem operasi, address bar, dan rasio penskalaan DPI (Device Pixel Ratio).',
-      },
-      {
-        q: 'Apakah data spesifikasi perangkat saya dikirim ke pihak ketiga?',
-        a: 'Tidak. Seluruh informasi dibaca langsung dari objek JavaScript navigator dan window lokal tanpa pelacak.',
-      },
+    "howToUse": [
+      "Enter a Unix timestamp number or pick a calendar date.",
+      "View formatted date strings in local time and UTC.",
+      "Click Copy to grab timestamp or formatted date."
     ],
+    "faqs": [
+      {
+        "q": "What is a Unix Epoch Timestamp?",
+        "a": "It represents the total count of elapsed seconds since January 1, 1970 at 00:00:00 UTC, the universal timestamp benchmark."
+      },
+      {
+        "q": "Does this tool support both seconds and milliseconds?",
+        "a": "Yes, it automatically parses whether your input is 10 digits (seconds) or 13 digits (milliseconds)."
+      },
+      {
+        "q": "How does it convert UTC timestamps to local device timezones?",
+        "a": "It calculates and displays both the global UTC time and your localized system time simultaneously."
+      },
+      {
+        "q": "Can I grab the current live Unix timestamp with one click?",
+        "a": "Yes, a dedicated \"Current Time\" button generates live updating epoch timestamps instantly."
+      }
+    ]
   },
   {
-    id: 'subnet-calculator',
-    slug: 'subnet-calculator',
-    name: 'Kalkulator Subnet IPv4 (CIDR)',
-    englishName: 'IPv4 Subnet & CIDR Calculator',
-    description: 'Hitung subnet mask, alamat network, IP broadcast, dan rentang alamat host yang dapat dipakai dari notasi IP/CIDR.',
-    englishDescription: 'Calculate IPv4 subnets, CIDR masks, network addresses, broadcast addresses, and usable host ranges.',
-    englishLongDescription: 'Network engineer utility to compute IP ranges, subnet masks, wildcard masks, and host capacities.',
-    longDescription: 'Peralatan teknisi jaringan dan sysadmin untuk merancang pembagian jaringan IPv4, menghitung netmask, dan kapasitas host.',
-    category: 'security',
-    icon: 'Network',
-    keywords: ['subnet calculator', 'cidr calculator', 'ipv4 subnet', 'network mask', 'broadcast ip', 'hitung ip'],
-    features: [
-      'Mendukung notasi CIDR /0 hingga /32',
-      'Kalkulasi Alamat Network dan Alamat Broadcast',
-      'Rentang IP Host Usable (IP pertama hingga IP terakhir)',
-      'Jumlah total host dan usable host per subnet',
-      'Subnet Mask format desimal dan format biner',
+    "id": "unit-converter",
+    "slug": "unit-converter",
+    "name": "Universal Unit Converter",
+    "englishName": "Universal Unit Converter",
+    "description": "Convert measurement units across length, weight/mass, temperature, digital data, and area.",
+    "englishDescription": "Convert measurement units across length, weight/mass, temperature, digital data, and area.",
+    "longDescription": "Universal unit conversion tool supporting metric and imperial systems with high-precision arithmetic.",
+    "englishLongDescription": "Universal unit conversion tool supporting metric and imperial systems with high-precision arithmetic.",
+    "category": "calc",
+    "icon": "Scale",
+    "keywords": [
+      "unit converter",
+      "konverter satuan",
+      "meter ke kaki",
+      "kg ke lbs",
+      "celsius ke fahrenheit",
+      "byte to mb"
     ],
-    howToUse: [
-      'Masukkan alamat IP (contoh: 192.168.1.50).',
-      'Pilih prefix CIDR (contoh: /24).',
-      'Rincian subnetting akan langsung terhitung secara otomatis.',
+    "features": [
+      "Convert units across Length, Weight, Temperature, and Digital Data",
+      "Supports Metric and Imperial measurement systems",
+      "High-precision mathematical conversion factors",
+      "Instant two-way calculation"
     ],
-    faqs: [
-      {
-        q: 'Apa itu notasi CIDR (Classless Inter-Domain Routing)?',
-        a: 'Notasi ringkas alamat IP yang diikuti tanda garis miring dan panjang prefix bit subnet mask (contoh: 192.168.1.0/24).',
-      },
-      {
-        q: 'Informasi apa saja yang dihasilkan oleh kalkulator subnet ini?',
-        a: 'Network Address, Broadcast Address, Subnet Mask desimal, rentang IP Host yang dapat digunakan, dan total jumlah host valid.',
-      },
-      {
-        q: 'Berapa jumlah host yang dapat digunakan pada subnet mask /24?',
-        a: 'Subnet /24 memiliki total 256 alamat IP, dengan 254 host valid (karena 1 untuk network address dan 1 untuk broadcast address).',
-      },
-      {
-        q: 'Apakah kalkulator ini mendukung subnetting kelas A, B, dan C privat?',
-        a: 'Ya, mendukung seluruh prefix CIDR dari /0 hingga /32 untuk alamat IPv4 publik maupun privat.',
-      },
+    "howToUse": [
+      "Choose the measurement category (e.g. Length or Weight).",
+      "Select your source unit and destination unit.",
+      "Enter a value to see the converted result instantly."
     ],
+    "faqs": [
+      {
+        "q": "Which measurement categories are supported?",
+        "a": "Length (meters, km, inches, feet, miles), Mass/Weight (kg, grams, pounds, ounces), and Temperature (Celsius, Fahrenheit, Kelvin)."
+      },
+      {
+        "q": "What is the standard formula to convert Celsius to Fahrenheit?",
+        "a": "Formula: (Celsius * 9/5) + 32. The converter calculates this instantly with decimal accuracy."
+      },
+      {
+        "q": "Are metric-to-imperial conversion ratios scientifically accurate?",
+        "a": "Yes, calculations rely on official NIST international conversion constants for exact precision."
+      },
+      {
+        "q": "Can I swap input and output units with a single shortcut?",
+        "a": "Yes, click the Swap button to reverse conversion directions instantly."
+      }
+    ]
   },
   {
-    id: 'meta-tag-generator',
-    slug: 'meta-tag-generator',
-    name: 'Generator Meta Tag & Open Graph',
-    englishName: 'SEO Meta Tag & Open Graph Generator',
-    description: 'Hasilkan tag meta SEO standar, Open Graph (Facebook), dan Twitter Card lengkap dengan live preview tampilan Google SERP.',
-    englishDescription: 'Generate SEO meta tags, Open Graph (Facebook/LinkedIn), and Twitter Cards with live snippet preview.',
-    englishLongDescription: 'All-in-one SEO and social card generator to maximize click-through rates and search engine rankings.',
-    longDescription: 'Optimalkan visibilitas artikel dan website Anda di mesin pencari dan media sosial dengan kode meta tag yang presisi.',
-    category: 'security',
-    icon: 'Share2',
-    badge: 'Pro',
-    keywords: ['meta tag generator', 'open graph', 'seo tags', 'twitter card', 'meta tags html', 'serp preview'],
-    features: [
-      'Meta tags penting: Title, Description, Canonical URL, Robots',
-      'Open Graph tags untuk share media sosial Facebook, WhatsApp, LinkedIn',
-      'Twitter Card tags untuk pratinjau kartu Twitter/X',
-      'Live preview tampilan hasil pencarian Google (SERP Preview)',
-      'Salin blok kode HTML siap tempel ke bagian <head>',
+    "id": "date-diff",
+    "slug": "date-diff",
+    "name": "Date Duration & Age Calculator",
+    "englishName": "Date Duration & Age Calculator",
+    "description": "Calculate exact time differences between two dates in years, months, weeks, days, hours, and minutes.",
+    "englishDescription": "Calculate exact time differences between two dates in years, months, weeks, days, hours, and minutes.",
+    "longDescription": "Accurate date duration calculator for project deadlines, age calculation, and schedule planning.",
+    "englishLongDescription": "Accurate date duration calculator for project deadlines, age calculation, and schedule planning.",
+    "category": "calc",
+    "icon": "Calendar",
+    "keywords": [
+      "date diff",
+      "selisih tanggal",
+      "kalkulator umur",
+      "hitung hari",
+      "duration between dates"
     ],
-    howToUse: [
-      'Isi informasi judul website, deskripsi, URL, dan tautan gambar thumbnail.',
-      'Periksa pratinjau kartu sosial dan cuplikan Google.',
-      'Klik tombol "Salin Semua Tag HTML" dan paste ke dalam tag <head> situs Anda.',
+    "features": [
+      "Calculate exact duration between two dates",
+      "Results broken down in years, months, weeks, days, hours, and minutes",
+      "Total day count calculation for project milestones",
+      "Optional inclusion of start and end days"
     ],
-    faqs: [
-      {
-        q: 'Mengapa meta tag penting untuk visibilitas website di Google dan media sosial?',
-        a: 'Meta tag memberi tahu mesin pencari judul dan deskripsi yang harus ditampilkan pada hasil pencarian, serta thumbnail saat link dibagikan di medsos.',
-      },
-      {
-        q: 'Apa perbedaan meta tag standar SEO dan Open Graph (OG)?',
-        a: 'Meta tag standar dibaca oleh search engine seperti Google, sedangkan Open Graph dibaca oleh platform sosial seperti Facebook, WhatsApp, LinkedIn, dan Twitter.',
-      },
-      {
-        q: 'Berapa ukuran ideal gambar Open Graph (og:image)?',
-        a: 'Ukuran yang paling direkomendasikan adalah 1200 x 630 piksel dengan rasio aspek 1.91:1 agar tidak terpotong saat dibagikan.',
-      },
-      {
-        q: 'Bagaimana cara memasang kode meta tag yang sudah dihasilkan?',
-        a: 'Salin kode HTML yang dibuat dan tempelkan ke dalam bagian <head> ... </head> pada dokumen website Anda.',
-      },
+    "howToUse": [
+      "Pick the starting date from the calendar.",
+      "Pick the ending date.",
+      "Read the detailed time elapsed breakdown below."
     ],
+    "faqs": [
+      {
+        "q": "What are common practical uses for date difference calculators?",
+        "a": "Calculating precise age (years, months, days), employment tenure, project deadlines, or countdown intervals."
+      },
+      {
+        "q": "Does the calculation account for leap years and month lengths?",
+        "a": "Yes, calendar calculations strictly account for leap years (February 29) and variable month lengths."
+      },
+      {
+        "q": "Can I view total duration purely in days or weeks?",
+        "a": "Yes, it provides both a decomposed summary (X years, Y months, Z days) and total cumulative days."
+      },
+      {
+        "q": "Can I project a future date by adding a specific number of days?",
+        "a": "Yes, enter an origin date and add or subtract day offsets to find the exact target calendar date."
+      }
+    ]
   },
   {
-    id: 'qris-generator',
-    slug: 'qris-generator',
-    name: 'QRIS Generator & Dinamisasi',
-    englishName: 'QRIS Code Generator & Dynamic Converter',
-    description: 'Buat kode QRIS pembayaran nasional atau suntikkan nominal tagihan ke QRIS statis Anda sesuai standar EMVCo Bank Indonesia.',
-    englishDescription: 'Generate dynamic QRIS with custom transaction amounts, fees, and valid EMVCo CRC-16 checksums.',
-    englishLongDescription: 'Standard-compliant QRIS generator and static-to-dynamic injector following Bank Indonesia & ASPI specifications.',
-    longDescription: 'Generator QRIS lengkap untuk UMKM dan pengembang bisnis. Buat QRIS baru atau ubah QRIS statis dari bank/e-wallet Anda menjadi QRIS dinamis ber-nominal otomatis dengan kalkulasi checksum CRC-16 berstandar ASPI.',
-    category: 'media',
-    icon: 'QrCode',
-    badge: 'Populer',
-    keywords: ['qris generator', 'buat qris', 'qris dinamis', 'qris nominal', 'emvco qris', 'qris bca mandiri gopay', 'crc16 qris', 'cetak qris'],
-    features: [
-      'Buat QRIS baru dengan nama merchant, kota, kode pos, dan NMID',
-      'Fitur ubah QRIS Statis ke Dinamis (menyuntikkan nominal otomatis)',
-      'Kalkulasi checksum CRC16-CCITT standar EMVCo Bank Indonesia',
-      'Desain resmi standar pembayaran nasional siap cetak',
-      'Unduh pratinjau gambar QRIS resolusi tinggi (PNG)',
-      '100% Client-side tanpa perantara pihak ketiga',
+    "id": "password-generator",
+    "slug": "password-generator",
+    "name": "Strong Password Generator",
+    "englishName": "Strong Password Generator",
+    "description": "Generate cryptographically strong random passwords with custom length and character sets.",
+    "englishDescription": "Generate cryptographically strong random passwords with custom length and character sets.",
+    "longDescription": "Protect your accounts with randomized passwords generated locally via Web Cryptography API.",
+    "englishLongDescription": "Protect your accounts with randomized passwords generated locally via Web Cryptography API.",
+    "category": "security",
+    "icon": "Lock",
+    "badge": "Popular",
+    "keywords": [
+      "password generator",
+      "kata sandi acak",
+      "generate password",
+      "strong password",
+      "bikin sandi"
     ],
-    howToUse: [
-      'Pilih mode: "Buat QRIS Baru" atau "QRIS Statis ke Dinamis".',
-      'Isi nama merchant, NMID, dan nominal transaksi yang diinginkan.',
-      'Sistem menghitung payload dan merender QR Code secara instan.',
-      'Klik tombol "Unduh Gambar QRIS" atau salin string payload EMVCo.',
+    "features": [
+      "Cryptographically secure random password generation",
+      "Custom length slider from 6 to 64 characters",
+      "Toggles for uppercase, lowercase, numbers, and symbols",
+      "Password strength meter and entropy calculation"
     ],
-    faqs: [
-      {
-        q: 'Apa perbedaan QRIS statis dan QRIS dinamis yang dihasilkan tool ini?',
-        a: 'QRIS statis mengharuskan pembeli mengetik nominal sendiri, sedangkan QRIS dinamis sudah mengunci nominal pembayaran otomatis di aplikasi perbankan.',
-      },
-      {
-        q: 'Apakah modifikasi QRIS dinamis ini resmi dan aman digunakan?',
-        a: 'Ya, format mengikuti spesifikasi resmi EMVCo Tag 54 dan Tag 63 (CRC-16), asalkan merchant name dan NMID tetap milik rekening resmi Anda.',
-      },
-      {
-        q: 'Mengapa aplikasi kasir atau toko online lebih menyukai QRIS dinamis?',
-        a: 'Meniadakan salah transfer, mencegah kurang bayar dari pelanggan, dan mempercepat rekonsiliasi kasir.',
-      },
-      {
-        q: 'Bagaimana cara menggunakan kode QRIS yang sudah dibuat?',
-        a: 'Tampilkan kode QR di layar kasir, kirim sebagai gambar via WhatsApp, atau sematkan ke file struk/invoice PDF tagihan Anda.',
-      },
+    "howToUse": [
+      "Choose your desired character length.",
+      "Check or uncheck numbers, symbols, and letter sets.",
+      "Click Generate and copy your secure password."
     ],
+    "faqs": [
+      {
+        "q": "How does this generator guarantee true cryptographic randomness?",
+        "a": "It utilizes crypto.getRandomValues() from the browser Web Cryptography API rather than weak Math.random()."
+      },
+      {
+        "q": "What is the recommended minimum password length for secure accounts?",
+        "a": "Cybersecurity authorities recommend at least 14 to 16 characters mixing uppercase, lowercase, numbers, and symbols."
+      },
+      {
+        "q": "Are generated passwords saved, cached, or transmitted to any database?",
+        "a": "Never. Passwords exist purely in transient browser memory and vanish as soon as the tab is closed."
+      },
+      {
+        "q": "Why should I exclude ambiguous characters like 0, O, l, and 1?",
+        "a": "Ambiguous characters are easily misread on mobile screens or paper notes. A dedicated toggle removes them safely."
+      }
+    ]
   },
   {
-    id: 'url-shortener',
-    slug: 'url-shortener',
-    name: 'Pemendek URL & Tautan Cepat',
-    englishName: 'Fast URL Shortener & Link Generator',
-    description: 'Perpendek tautan panjang menjadi link ringkas yang mudah dibagikan, lengkap dengan QR Code instan dan riwayat klik lokal.',
-    englishDescription: 'Shorten long links instantly with one-click copy, download QR code, and local history tracking.',
-    englishLongDescription: 'Fast, privacy-friendly URL shortener with zero ad redirects, instant QR code generator, and local history log.',
-    longDescription: 'Alat pemendek tautan web cepat tanpa login dan tanpa iklan perantara. Hasilkan tautan pendek beserta QR code resolusi tinggi yang dapat langsung diunduh untuk brosur, WhatsApp, atau media sosial Anda.',
-    category: 'dev',
-    icon: 'Link',
-    badge: 'Baru',
-    keywords: ['pemendek url', 'perpendek url', 'url shortener', 'short link', 'tinyurl', 'link ringkas', 'link pendek', 'qr link'],
-    features: [
-      'Perpendek link web apa pun secara instan',
-      'Dukungan kustom alias (jika tersedia)',
-      'Pembuatan QR Code otomatis untuk setiap tautan pendek',
-      'Riwayat tautan tersimpan aman di peramban lokal (localStorage)',
-      'Salin tautan dan unduh QR Code dengan satu klik',
-      'Tanpa iklan pengalih (direct redirection)',
+    "id": "device-inspector",
+    "slug": "device-inspector",
+    "name": "Device & Browser Inspector",
+    "englishName": "Device & Browser Inspector",
+    "description": "Inspect your browser user-agent, screen resolution, pixel ratio, OS, and network connectivity.",
+    "englishDescription": "Inspect your browser user-agent, screen resolution, pixel ratio, OS, and network connectivity.",
+    "longDescription": "Real-time client device and browser diagnostics tool for web developers and QA testing.",
+    "englishLongDescription": "Real-time client device and browser diagnostics tool for web developers and QA testing.",
+    "category": "security",
+    "icon": "Monitor",
+    "keywords": [
+      "device inspector",
+      "user agent",
+      "cek browser",
+      "resolusi layar",
+      "hardware info",
+      "screen resolution"
     ],
-    howToUse: [
-      'Tempelkan URL panjang yang ingin Anda perpendek.',
-      'Opsional: masukkan nama alias khusus yang Anda inginkan.',
-      'Klik "Perpendek Tautan Sekarang".',
-      'Salin link pendek atau unduh gambar QR Code untuk dibagikan.',
+    "features": [
+      "Inspect screen resolution, viewport size, and pixel ratio",
+      "Detect browser user-agent and operating system",
+      "Device orientation and touch screen capability check",
+      "Network connection type and online status"
     ],
-    faqs: [
-      {
-        q: 'Mengapa link pendek lebih disukai daripada URL panjang?',
-        a: 'Link pendek lebih rapi saat dibagikan di media sosial, bio profil, brosur cetak, dan pesan SMS.',
-      },
-      {
-        q: 'Apakah link pendek yang dihasilkan memiliki masa aktif terbatas?',
-        a: 'Link pendek publik berlaku secara permanen selama domain penyedia pemendek tautan tetap aktif.',
-      },
-      {
-        q: 'Apakah tautan saya akan diarahkan langsung ke halaman tujuan tanpa halaman iklan perantara?',
-        a: 'Ya, tautan langsung mengarahkan pengunjung via redirect 302/301 tanpa jeda iklan yang mengganggu.',
-      },
-      {
-        q: 'Bisakah saya memendekkan tautan WhatsApp dengan pesan otomatis?',
-        a: 'Tentu saja, masukkan link https://wa.me/... lengkap dengan parameter teksnya, sistem akan memendekkannya dengan rapi.',
-      },
+    "howToUse": [
+      "Open the page on any phone, tablet, or desktop.",
+      "Read detailed technical hardware and display metrics.",
+      "Click Copy All Specs to share diagnostics with support."
     ],
+    "faqs": [
+      {
+        "q": "What hardware and software properties are detected?",
+        "a": "Screen resolution (viewport and native), device pixel ratio, color depth, OS family, browser agent, network status, and orientation."
+      },
+      {
+        "q": "Can this tool detect whether my laptop or monitor has touchscreen capabilities?",
+        "a": "Yes, it queries navigator.maxTouchPoints to verify hardware touchscreen and stylus support."
+      },
+      {
+        "q": "Why does the browser viewport resolution differ from physical monitor specs?",
+        "a": "Viewport dimensions account for browser toolbars, OS taskbars, and high-DPI scaling multipliers."
+      },
+      {
+        "q": "Is my hardware telemetry transmitted to any analytics network?",
+        "a": "No. All hardware data is queried directly from local client-side window and navigator DOM APIs."
+      }
+    ]
   },
   {
-    id: 'barcode-generator',
-    slug: 'barcode-generator',
-    name: 'Generator Barcode (Semua Format)',
-    englishName: 'Universal Barcode Generator',
-    description: 'Buat barcode Code 128, EAN-13, EAN-8, UPC-A, Code 39, dan ITF-14 siap cetak dalam format vektor SVG atau PNG resolusi tinggi.',
-    englishDescription: 'Generate custom printable barcodes including Code 128, EAN-13, EAN-8, UPC, Code 39 in vector SVG or high-resolution PNG.',
-    englishLongDescription: 'Universal client-side barcode maker for retail, warehouse, and inventory management with full mobile-friendly layout and high-DPI print export.',
-    longDescription: 'Alat pembuat barcode produk, inventaris gudang, dan retail lengkap. Mendukung berbagai standar internasional dengan kustomisasi warna, ketebalan garis, ukuran, dan teks label bawah.',
-    category: 'media',
-    icon: 'Barcode',
-    badge: 'Baru',
-    keywords: ['barcode generator', 'buat barcode', 'code 128', 'ean 13', 'upc', 'code 39', 'cetak barcode', 'barcode toko'],
-    features: [
-      'Mendukung Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14, dan Pharmacode',
-      'Unduh format vektor SVG (skala bebas tanpa pecah) dan PNG resolusi tinggi',
-      'Tampilan adaptif otomatis untuk layar smartphone dan desktop',
-      'Kustomisasi warna garis barcode, latar belakang, tinggi, dan ukuran font',
-      '100% Client-side tanpa pengiriman data ke server',
+    "id": "subnet-calculator",
+    "slug": "subnet-calculator",
+    "name": "IPv4 Subnet & CIDR Calculator",
+    "englishName": "IPv4 Subnet & CIDR Calculator",
+    "description": "Calculate IPv4 subnets, CIDR masks, network addresses, broadcast addresses, and usable host ranges.",
+    "englishDescription": "Calculate IPv4 subnets, CIDR masks, network addresses, broadcast addresses, and usable host ranges.",
+    "longDescription": "Network engineer utility to compute IP ranges, subnet masks, wildcard masks, and host capacities.",
+    "englishLongDescription": "Network engineer utility to compute IP ranges, subnet masks, wildcard masks, and host capacities.",
+    "category": "security",
+    "icon": "Network",
+    "keywords": [
+      "subnet calculator",
+      "cidr calculator",
+      "ipv4 subnet",
+      "network mask",
+      "broadcast ip",
+      "hitung ip"
     ],
-    howToUse: [
-      'Ketik teks atau nomor kode barang yang ingin dibuatkan barcode.',
-      'Pilih standar simbologi format (misal EAN-13 untuk produk toko, Code 128 untuk umum).',
-      'Atur tinggi, ketebalan garis, dan warna sesuai kebutuhan kemasan Anda.',
-      'Klik tombol "Unduh Gambar PNG" atau "SVG Vector" untuk mencetak label.',
+    "features": [
+      "Calculate IPv4 subnets from IP and CIDR mask (/0 to /32)",
+      "Computes subnet mask, network address, and broadcast address",
+      "Usable host IP address range and total host capacity",
+      "Displays wildcard mask and binary representation"
     ],
-    faqs: [
-      {
-        q: 'Format barcode apa saja yang dapat dihasilkan?',
-        a: 'Mendukung Code 128 (alfanumerik), EAN-13 & EAN-8 (produk retail), UPC-A (standar AS), Code 39, ITF-14, dan Pharmacode.',
-      },
-      {
-        q: 'Format barcode mana yang paling cocok untuk inventaris barang gudang?',
-        a: 'Code 128 adalah pilihan paling fleksibel karena mendukung kombinasi huruf kapital, huruf kecil, dan angka.',
-      },
-      {
-        q: 'Mengapa format EAN-13 mewajibkan tepat 12 atau 13 digit angka?',
-        a: 'EAN-13 adalah standar retail global di mana digit ke-13 merupakan angka checksum verifikasi resmi.',
-      },
-      {
-        q: 'Format unduhan apa yang tersedia untuk mencetak barcode?',
-        a: 'Anda dapat mengunduh gambar PNG berkualitas tajam atau SVG vektor agar hasil cetak tidak buram saat di-print pada label stiker.',
-      },
+    "howToUse": [
+      "Enter an IPv4 address (e.g. 192.168.1.1).",
+      "Select a CIDR prefix length (e.g. /24).",
+      "View comprehensive subnet network parameters below."
     ],
+    "faqs": [
+      {
+        "q": "What does CIDR notation represent in computer networking?",
+        "a": "It denotes an IP address accompanied by a slash and the subnet prefix bit length (e.g., 192.168.1.0/24)."
+      },
+      {
+        "q": "What network parameters does this calculator compute?",
+        "a": "Network address, broadcast address, dotted-decimal subnet mask, usable host range, and total allocatable hosts."
+      },
+      {
+        "q": "How many usable hosts exist in a standard /24 subnet?",
+        "a": "A /24 subnet contains 256 addresses with 254 usable host IPs (allocating 1 for network ID and 1 for broadcast)."
+      },
+      {
+        "q": "Does it support full Class A, B, and C private IPv4 ranges?",
+        "a": "Yes, it supports the entire CIDR range from /0 through /32 across all IPv4 allocations."
+      }
+    ]
   },
   {
-    id: 'invoice-generator',
-    slug: 'invoice-generator',
-    name: 'Generator Faktur & Nota Kasir',
-    englishName: 'Free Invoice & Receipt Maker',
-    description: 'Buat faktur penagihan, kwitansi, atau nota pembayaran profesional siap cetak dan unduh dokumen PDF secara gratis tanpa watermark.',
-    englishDescription: 'Create clean professional invoices and receipts with instant printable view and high-quality PDF download without watermark.',
-    englishLongDescription: 'Simple, privacy-friendly online invoice generator for freelancers, small businesses, and shops with multi-currency and auto tax calculations.',
-    longDescription: 'Aplikasi pembuat invoice dan nota penjualan interaktif untuk toko online, freelancer, dan UMKM. Lengkap dengan rincian biaya, kalkulasi otomatis PPN/diskon, catatan rekening pembayaran, serta ekspor PDF resmi.',
-    category: 'calc',
-    icon: 'Receipt',
-    badge: 'Baru',
-    keywords: ['invoice generator', 'buat nota', 'faktur penjualan', 'kwitansi', 'cetak invoice', 'nota toko', 'tagihan pdf'],
-    features: [
-      'Desain faktur bersih, elegan, dan profesional tanpa watermark',
-      'Hitung otomatis subtotal, potongan diskon, PPN, dan grand total',
-      'Mendukung multi mata uang: Rupiah (Rp), USD ($), EUR (€), SGD (S$), GBP (£)',
-      'Unduh langsung dokumen PDF ukuran standar A4 atau cetak via printer browser',
-      'Data invoice sepenuhnya privat dan diproses di memori browser lokal',
+    "id": "meta-tag-generator",
+    "slug": "meta-tag-generator",
+    "name": "SEO Meta Tag & Open Graph Generator",
+    "englishName": "SEO Meta Tag & Open Graph Generator",
+    "description": "Generate SEO meta tags, Open Graph (Facebook/LinkedIn), and Twitter Cards with live snippet preview.",
+    "englishDescription": "Generate SEO meta tags, Open Graph (Facebook/LinkedIn), and Twitter Cards with live snippet preview.",
+    "longDescription": "All-in-one SEO and social card generator to maximize click-through rates and search engine rankings.",
+    "englishLongDescription": "All-in-one SEO and social card generator to maximize click-through rates and search engine rankings.",
+    "category": "security",
+    "icon": "Share2",
+    "badge": "Pro",
+    "keywords": [
+      "meta tag generator",
+      "open graph",
+      "seo tags",
+      "twitter card",
+      "meta tags html",
+      "serp preview"
     ],
-    howToUse: [
-      'Isi nomor invoice, tanggal terbit, dan tanggal jatuh tempo pembayaran.',
-      'Lengkapi identitas usaha Anda (nama, alamat, kontak) dan identitas klien pemesan.',
-      'Tambahkan daftar barang atau jasa beserta jumlah (qty) dan harga satuan.',
-      'Atur persentase pajak atau potongan diskon jika ada.',
-      'Klik "Unduh Dokumen PDF" untuk mengirimkan tagihan ke klien Anda.',
+    "features": [
+      "Generate HTML title, description, and keyword tags",
+      "Open Graph meta tags for Facebook and LinkedIn",
+      "Twitter Card meta tags with large image preview",
+      "Copy clean HTML tags ready for your website <head>"
     ],
-    faqs: [
-      {
-        q: 'Apakah data invoice dan detail keuangan bisnis saya diunggah ke server?',
-        a: 'Tidak sama sekali. Seluruh proses pembuatan invoice diproses 100% lokal di memori browser Anda demi privasi finansial.',
-      },
-      {
-        q: 'Format ekspor apa saja yang didukung untuk menyimpan invoice?',
-        a: 'Anda dapat mengunduh invoice dalam format dokumen PDF profesional atau file gambar JPG beresolusi tinggi (1240px).',
-      },
-      {
-        q: 'Bisakah saya menambahkan komponen pajak (PPN) dan potongan diskon?',
-        a: 'Ya, Anda dapat menentukan persentase pajak dan nominal potongan diskon yang otomatis dikalkulasi ke total akhir.',
-      },
-      {
-        q: 'Mata uang apa saja yang didukung dalam invoice?',
-        a: 'Mendukung Rupiah (Rp), Dolar ($), Euro (€), Poundsterling (£), dan berbagai simbol mata uang global lainnya.',
-      },
+    "howToUse": [
+      "Fill in your website title, description, URL, and image URL.",
+      "Preview your social share cards in real time.",
+      "Click Copy Meta Tags to paste into your HTML head."
     ],
+    "faqs": [
+      {
+        "q": "Why are meta tags crucial for SEO and social media previews?",
+        "a": "They specify title snippets, search descriptions for Google, and rich image preview cards when shared on social networks."
+      },
+      {
+        "q": "What is the difference between standard SEO tags and Open Graph (OG)?",
+        "a": "Standard meta tags serve search engine crawlers, while Open Graph tags define card previews for WhatsApp, Facebook, LinkedIn, and Twitter."
+      },
+      {
+        "q": "What is the recommended pixel resolution for Open Graph images (og:image)?",
+        "a": "The industry standard is 1200 x 630 pixels (1.91:1 aspect ratio) for crisp display across all social feeds."
+      },
+      {
+        "q": "Where should I paste the generated snippet in my website source?",
+        "a": "Copy the generated HTML tags and paste them directly into the <head> block of your HTML or layout component."
+      }
+    ]
   },
   {
-    id: 'discount-calculator',
-    slug: 'discount-calculator',
-    name: 'Kalkulator Diskon & Margin Laba',
-    englishName: 'Discount & Profit Margin Calculator',
-    description: 'Hitung potongan harga diskon bertingkat (50% + 20%), voucher flat, PPN, serta kalkulasi margin keuntungan dan mark-up harga jual barang.',
-    englishDescription: 'Calculate tiered discounts, coupon savings, sales tax, profit margin percentage, and optimal selling markup price.',
-    englishLongDescription: 'Essential financial calculator for shoppers and merchants: calculate real final prices after discounts and optimal profit margins from cost.',
-    longDescription: 'Kalkulator finansial serbaguna untuk pembeli dan pemilik usaha: hitung harga riil belanjaan setelah diskon bertingkat, serta tentukan harga jual terbaik berdasarkan target margin keuntungan bersih Anda.',
-    category: 'calc',
-    icon: 'TrendingUp',
-    badge: 'Baru',
-    keywords: ['kalkulator diskon', 'hitung diskon bertingkat', 'margin laba', 'markup harga', 'hitung ppn', 'profit margin'],
-    features: [
-      'Kalkulasi diskon bertingkat (misal diskon 50% lalu tambahan 20%)',
-      'Hitung potongan voucher nominal tetap (flat) dan pajak PPN',
-      'Rincian nominal uang yang berhasil dihemat dan persentase potongan riil',
-      'Mode kalkulator margin laba & markup harga jual berdasarkan modal HPP',
+    "id": "qris-generator",
+    "slug": "qris-generator",
+    "name": "QRIS Code Generator & Dynamic Converter",
+    "englishName": "QRIS Code Generator & Dynamic Converter",
+    "description": "Generate dynamic QRIS with custom transaction amounts, fees, and valid EMVCo CRC-16 checksums.",
+    "englishDescription": "Generate dynamic QRIS with custom transaction amounts, fees, and valid EMVCo CRC-16 checksums.",
+    "longDescription": "Standard-compliant QRIS generator and static-to-dynamic injector following Bank Indonesia & ASPI specifications.",
+    "englishLongDescription": "Standard-compliant QRIS generator and static-to-dynamic injector following Bank Indonesia & ASPI specifications.",
+    "category": "media",
+    "icon": "QrCode",
+    "badge": "Popular",
+    "keywords": [
+      "qris generator",
+      "buat qris",
+      "qris dinamis",
+      "qris nominal",
+      "emvco qris",
+      "qris bca mandiri gopay",
+      "crc16 qris",
+      "cetak qris"
     ],
-    howToUse: [
-      'Pilih tab "Kalkulator Diskon & Promo" atau "Margin Laba & Markup".',
-      'Masukkan harga awal atau modal belanja produk Anda.',
-      'Tentukan persentase diskon atau target persentase keuntungan.',
-      'Lihat harga akhir dan rincian perhitungannya secara instan.',
+    "features": [
+      "Generate dynamic QRIS with custom transaction amounts and fees",
+      "Convert static QRIS to dynamic QRIS with valid CRC-16 checksum",
+      "Compliant with Bank Indonesia & ASPI EMVCo standard specifications",
+      "Official card preview layout with instant PNG download"
     ],
-    faqs: [
-      {
-        q: 'Apakah kalkulator ini mendukung perhitungan diskon bertingkat (misal: Diskon 50% + 20%)?',
-        a: 'Ya, alat dapat menghitung diskon ganda bertingkat secara akurat sesuai standar ritel modern.',
-      },
-      {
-        q: 'Bagaimana cara menghitung harga sebelum diskon jika saya hanya tahu harga akhirnya?',
-        a: 'Gunakan mode perhitungan balik (Reverse Discount) untuk mencari harga asli dari harga yang sudah terpotong.',
-      },
-      {
-        q: 'Apa perbedaan Margin dan Markup pada perhitungan harga jual?',
-        a: 'Markup adalah persentase keuntungan di atas harga modal, sedangkan Margin adalah persentase keuntungan dari total harga jual.',
-      },
-      {
-        q: 'Bisakah saya menghitung jumlah hemat yang didapatkan pembeli?',
-        a: 'Ya, kalkulator langsung menampilkan nominal uang yang dihemat pembeli secara terpisah dari total harga bayar.',
-      },
+    "howToUse": [
+      "Select \"Create New QRIS\" or \"Static to Dynamic QRIS\".",
+      "Input merchant name, city, and transaction amount.",
+      "Click Download QRIS to save your payment QR code."
     ],
+    "faqs": [
+      {
+        "q": "What is the difference between static QRIS and this dynamic QRIS generator?",
+        "a": "Static QRIS requires customers to manually type the transfer amount, while dynamic QRIS locks the exact amount automatically."
+      },
+      {
+        "q": "Is modifying payload tags compliant with payment standards?",
+        "a": "Yes, it strictly adheres to the official EMVCo Tag 54 specification and recalculates Tag 63 CRC-16 checksums faithfully."
+      },
+      {
+        "q": "Why do online stores and cashier points prefer dynamic QRIS?",
+        "a": "It eliminates payment typos, underpayments, and speeds up daily transaction reconciliation."
+      },
+      {
+        "q": "How can I deliver the generated QRIS to my customers?",
+        "a": "Display the code at checkout counters, share it as a high-res image via messaging apps, or embed it on invoices."
+      }
+    ]
   },
   {
-    id: 'pdf-merger',
-    slug: 'pdf-merger',
-    name: 'Penggabung & Pemisah PDF',
-    englishName: 'PDF Merger & Page Splitter',
-    description: 'Gabungkan beberapa file PDF menjadi satu dokumen utuh atau ekstrak nomor halaman tertentu secara instan dan 100% aman di peramban Anda.',
-    englishDescription: 'Merge multiple PDF files into one single document or extract selected page ranges safely in your browser offline.',
-    englishLongDescription: 'Client-side PDF combiner and page extractor using web assembly. Your confidential documents are never sent across the network.',
-    longDescription: 'Solusi lengkap manajemen dokumen PDF tanpa software tambahan. Susun urutan file PDF dengan mudah, gabungkan menjadi satu arsip, atau pisahkan halaman tertentu tanpa risiko kebocoran data privasi.',
-    category: 'media',
-    icon: 'Combine',
-    badge: 'Baru',
-    keywords: ['gabung pdf', 'merge pdf', 'pisah pdf', 'split pdf', 'combine pdf', 'ekstrak halaman pdf'],
-    features: [
-      'Gabungkan banyak file dokumen PDF menjadi satu file utuh',
-      'Atur urutan dokumen naik/turun dengan tombol navigasi mudah',
-      'Mode pisah (split): ambil halaman spesifik (contoh: 1-3, 5, 8)',
-      '100% diproses di browser via teknologi pdf-lib tanpa upload ke server',
+    "id": "url-shortener",
+    "slug": "url-shortener",
+    "name": "Fast URL Shortener & Link Generator",
+    "englishName": "Fast URL Shortener & Link Generator",
+    "description": "Shorten long links instantly with one-click copy, download QR code, and local history tracking.",
+    "englishDescription": "Shorten long links instantly with one-click copy, download QR code, and local history tracking.",
+    "longDescription": "Fast, privacy-friendly URL shortener with zero ad redirects, instant QR code generator, and local history log.",
+    "englishLongDescription": "Fast, privacy-friendly URL shortener with zero ad redirects, instant QR code generator, and local history log.",
+    "category": "dev",
+    "icon": "Link",
+    "badge": "New",
+    "keywords": [
+      "pemendek url",
+      "perpendek url",
+      "url shortener",
+      "short link",
+      "tinyurl",
+      "link ringkas",
+      "link pendek",
+      "qr link"
     ],
-    howToUse: [
-      'Pilih mode "Gabung PDF" atau "Pisah Halaman".',
-      'Unggah file dokumen PDF dari perangkat Anda.',
-      'Atur urutan file atau tentukan nomor halaman yang ingin diekstrak.',
-      'Klik tombol aksi untuk mengunduh dokumen PDF baru Anda.',
+    "features": [
+      "Shorten long links instantly with one click",
+      "Automatic downloadable QR code for shortened link",
+      "Local link history saved in your browser",
+      "Zero advertising redirect pages or delay countdowns"
     ],
-    faqs: [
-      {
-        q: 'Berapa banyak file PDF yang bisa digabungkan sekaligus?',
-        a: 'Anda dapat menggabungkan puluhan file PDF sekaligus sesuai kapasitas RAM dan peramban komputer Anda.',
-      },
-      {
-        q: 'Apakah dokumen rahasia saya aman saat digabung di sini?',
-        a: 'Sangat aman. File PDF diproses 100% di memori browser Anda menggunakan WebAssembly lokal tanpa upload ke server.',
-      },
-      {
-        q: 'Bisakah saya memisahkan (split) halaman tertentu dari satu file PDF?',
-        a: 'Ya, tersedia mode Split untuk mengekstrak rentang halaman tertentu (misalnya halaman 1-5 atau halaman ganjil).',
-      },
-      {
-        q: 'Apakah urutan halaman dokumen bisa diatur sebelum digabungkan?',
-        a: 'Ya, Anda dapat menaikkan, menurunkan, atau menghapus urutan file sebelum menekan tombol gabungkan.',
-      },
+    "howToUse": [
+      "Paste your long URL into the input field.",
+      "Click \"Shorten URL\" to get your compact link.",
+      "Copy the shortened link or download the generated QR code."
     ],
+    "faqs": [
+      {
+        "q": "Why are shortened links preferable to lengthy URLs?",
+        "a": "Short links look clean in social media bios, print collateral, SMS campaigns, and messaging chats."
+      },
+      {
+        "q": "Do shortened links created here have an expiration date?",
+        "a": "No, shortened URLs remain active indefinitely as long as public domain shortener backbones operate."
+      },
+      {
+        "q": "Does the shortened link redirect directly without landing ads?",
+        "a": "Yes, redirection uses direct 301/302 redirects sending users straight to your destination without interstitial ads."
+      },
+      {
+        "q": "Can I shorten WhatsApp click-to-chat links containing prefilled messages?",
+        "a": "Yes, paste any full https://wa.me/... URL with encoded parameters to generate a clean short link."
+      }
+    ]
   },
   {
-    id: 'webp-converter',
-    slug: 'webp-converter',
-    name: 'Konverter Gambar WebP, PNG & JPG',
-    englishName: 'WebP, PNG & JPG Image Converter',
-    description: 'Ubah format gambar WebP ke JPG/PNG atau sebaliknya secara batch massal dengan pengaturan kompresi kualitas gambar yang presisi.',
-    englishDescription: 'Convert WebP images to PNG, JPG or vice versa in bulk with fine quality compression controls.',
-    englishLongDescription: 'Lightning-fast client-side image format transformer supporting modern WebP, PNG, and JPEG with instant batch downloading.',
-    longDescription: 'Konversikan gambar WebP modern ke format yang kompatibel dengan berbagai aplikasi (JPG/PNG) atau kompres gambar foto Anda menjadi format WebP agar website Anda memuat lebih cepat.',
-    category: 'media',
-    icon: 'Image',
-    badge: 'Baru',
-    keywords: ['webp to png', 'webp to jpg', 'ubah format webp', 'konverter webp', 'gambar webp', 'png to webp'],
-    features: [
-      'Konversi dua arah: WebP ➔ PNG/JPG dan sebaliknya',
-      'Mendukung konversi banyak gambar sekaligus (Batch Convert)',
-      'Slider kualitas kompresi untuk menghemat ukuran file hingga 80%',
-      'Unduh satu per satu atau unduh semua gambar hasil konversi',
+    "id": "barcode-generator",
+    "slug": "barcode-generator",
+    "name": "Universal Barcode Generator",
+    "englishName": "Universal Barcode Generator",
+    "description": "Generate custom printable barcodes including Code 128, EAN-13, EAN-8, UPC, Code 39 in vector SVG or high-resolution PNG.",
+    "englishDescription": "Generate custom printable barcodes including Code 128, EAN-13, EAN-8, UPC, Code 39 in vector SVG or high-resolution PNG.",
+    "longDescription": "Universal client-side barcode maker for retail, warehouse, and inventory management with full mobile-friendly layout and high-DPI print export.",
+    "englishLongDescription": "Universal client-side barcode maker for retail, warehouse, and inventory management with full mobile-friendly layout and high-DPI print export.",
+    "category": "media",
+    "icon": "Barcode",
+    "badge": "New",
+    "keywords": [
+      "barcode generator",
+      "buat barcode",
+      "code 128",
+      "ean 13",
+      "upc",
+      "code 39",
+      "cetak barcode",
+      "barcode toko"
     ],
-    howToUse: [
-      'Pilih format keluaran yang diinginkan (WebP, PNG, atau JPG).',
-      'Sesuaikan slider kualitas gambar jika diperlukan.',
-      'Unggah atau seret satu atau beberapa gambar sekaligus.',
-      'Unduh gambar hasil konversi yang telah dioptimasi.',
+    "features": [
+      "Supports Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14, and Pharmacode",
+      "Download sharp vector SVG or high-resolution PNG",
+      "Full responsive display optimized for both mobile smartphones and desktop screens",
+      "Custom bar colors, background colors, height, and display text toggle",
+      "100% Client-side — private and secure"
     ],
-    faqs: [
-      {
-        q: 'Apa keuntungan utama mengubah gambar JPG atau PNG ke format WebP?',
-        a: 'Format WebP menghasilkan ukuran file 25% hingga 35% lebih kecil dengan kualitas visual yang tetap jernih dan tajam.',
-      },
-      {
-        q: 'Apakah browser modern sudah mendukung format WebP secara universal?',
-        a: 'Ya, lebih dari 97% peramban global (Chrome, Safari, Firefox, Edge, Opera) sudah mendukung WebP sepenuhnya.',
-      },
-      {
-        q: 'Bisakah saya mengonversi banyak gambar sekaligus (Batch Convert)?',
-        a: 'Ya, Anda dapat mengunggah banyak file gambar sekaligus dan mengunduhnya secara bersamaan.',
-      },
-      {
-        q: 'Apakah kanal transparansi pada file PNG tetap dipertahankan saat diubah ke WebP?',
-        a: 'Ya, format WebP mendukung kanal transparansi penuh (alpha channel) sama seperti PNG.',
-      },
+    "howToUse": [
+      "Enter the product code, number, or inventory text.",
+      "Choose the desired barcode symbology standard.",
+      "Adjust height, bar width, and colors as needed.",
+      "Click \"Download High-Res PNG\" or \"SVG Vector\" to save for printing."
     ],
+    "faqs": [
+      {
+        "q": "Which barcode formats are supported by this generator?",
+        "a": "Code 128 (alphanumeric), EAN-13 & EAN-8 (retail goods), UPC-A (US standard), Code 39, ITF-14, and Pharmacode."
+      },
+      {
+        "q": "Which barcode symbology is best for warehouse inventory?",
+        "a": "Code 128 is widely favored for enterprise inventory because it encodes letters, numbers, and symbols compactly."
+      },
+      {
+        "q": "Why does EAN-13 strictly require 12 or 13 digits?",
+        "a": "EAN-13 is an international retail standard where the 13th digit is a mathematically calculated check digit."
+      },
+      {
+        "q": "What download formats are provided for barcode printing?",
+        "a": "You can export crisp PNG bitmaps or resolution-independent SVG vector files for high-DPI label printers."
+      }
+    ]
   },
   {
-    id: 'css-gradient',
-    slug: 'css-gradient',
-    name: 'Generator CSS Gradient & Glassmorphism',
-    englishName: 'CSS Gradient & Glassmorphism Generator',
-    description: 'Desain efek gradasi warna modern (Linear & Radial) dan efek kartu kaca transparan (Glassmorphism blur) dengan kode CSS instan siap salin.',
-    englishDescription: 'Design modern linear/radial CSS gradients and frosted glassmorphism blur cards with instant copy-ready CSS code.',
-    englishLongDescription: 'Visual CSS gradient builder and glassmorphism designer with presets, 360-degree angle control, multi-color stops, and backdrop blur.',
-    longDescription: 'Generator visual efek CSS untuk pengembang web dan desainer antarmuka. Buat latar belakang gradasi warna menarik serta efek kartu frosted glass dengan blur dan border glow modern.',
-    category: 'dev',
-    icon: 'Palette',
-    badge: 'Baru',
-    keywords: ['css gradient', 'generator gradasi', 'glassmorphism css', 'frosted glass', 'background css', 'linear gradient'],
-    features: [
-      'Mendukung tipe gradasi Linear (sudut 0-360 derajat) dan Radial',
-      'Dukungan hingga 3 titik warna berbeda dengan color picker akurat',
-      'Fitur kartu Glassmorphism dengan slider backdrop blur, transparansi, dan glow',
-      'Koleksi preset warna modern populer dan tombol acak warna cepat',
-      'Salin kode CSS bersih dengan 1 klik',
+    "id": "invoice-generator",
+    "slug": "invoice-generator",
+    "name": "Free Invoice & Receipt Maker",
+    "englishName": "Free Invoice & Receipt Maker",
+    "description": "Create clean professional invoices and receipts with instant printable view and high-quality PDF download without watermark.",
+    "englishDescription": "Create clean professional invoices and receipts with instant printable view and high-quality PDF download without watermark.",
+    "longDescription": "Simple, privacy-friendly online invoice generator for freelancers, small businesses, and shops with multi-currency and auto tax calculations.",
+    "englishLongDescription": "Simple, privacy-friendly online invoice generator for freelancers, small businesses, and shops with multi-currency and auto tax calculations.",
+    "category": "calc",
+    "icon": "Receipt",
+    "badge": "New",
+    "keywords": [
+      "invoice generator",
+      "buat nota",
+      "faktur penjualan",
+      "kwitansi",
+      "cetak invoice",
+      "nota toko",
+      "tagihan pdf"
     ],
-    howToUse: [
-      'Pilih tipe gradasi (Linear atau Radial) dan atur sudut rotasi derajat.',
-      'Sesuaikan warna gradasi pada kotak pemilih warna.',
-      'Aktifkan efek Glassmorphism jika ingin menambahkan kartu kaca blur.',
-      'Klik tombol "Salin Kode CSS" untuk ditempelkan ke file stylesheet Anda.',
+    "features": [
+      "Clean, watermark-free professional invoice layout",
+      "Automatic calculations for subtotal, tiered discounts, taxes, and grand totals",
+      "Supports multiple currencies: USD ($), EUR (€), IDR (Rp), SGD (S$), GBP (£)",
+      "Direct A4 PDF download or browser print mode",
+      "Runs completely client-side in your browser for absolute privacy"
     ],
-    faqs: [
-      {
-        q: 'Jenis gradient apa saja yang dapat dibuat dengan generator ini?',
-        a: 'Mendukung Linear Gradient (garis lurus dengan sudut derajat kustom) dan Radial Gradient (lingkaran memusat).',
-      },
-      {
-        q: 'Apakah ada preset efek Glassmorphism modern?',
-        a: 'Ya, tersedia preset efek kaca buram (glassmorphism) lengkap dengan konfigurasi backdrop-filter: blur().',
-      },
-      {
-        q: 'Bisakah saya menambahkan lebih dari dua titik warna (color stops)?',
-        a: 'Ya, Anda bebas menambah, menggeser posisi persentase, dan menghapus titik warna sesuai kreasi desain.',
-      },
-      {
-        q: 'Bagaimana cara menyalin kode gradient ke proyek Tailwind CSS?',
-        a: 'Anda dapat menyalin kode CSS murni (background: linear-gradient(...)) atau utility class Tailwind yang siap pakai.',
-      },
+    "howToUse": [
+      "Enter invoice number, issue date, and due date.",
+      "Fill in your business details and the client contact information.",
+      "Add items, descriptions, quantity, and unit price.",
+      "Set tax rate or discount percentage if applicable.",
+      "Click \"Download PDF\" to generate and save your official invoice."
     ],
+    "faqs": [
+      {
+        "q": "Is my financial or customer invoicing data stored on external servers?",
+        "a": "No. All invoice creation and calculations run purely inside your browser memory for total business confidentiality."
+      },
+      {
+        "q": "Which export formats are available for completed invoices?",
+        "a": "You can export print-ready PDF documents or sharp high-resolution JPG images (1240px width)."
+      },
+      {
+        "q": "Can I configure tax rates and discount subtotals?",
+        "a": "Yes, enter tax percentages and discount values to have grand totals computed automatically."
+      },
+      {
+        "q": "Which global currency symbols can be selected?",
+        "a": "It supports Indonesian Rupiah (Rp), US Dollar ($), Euro (€), British Pound (£), and other major global currencies."
+      }
+    ]
   },
   {
-    id: 'json-to-csv',
-    slug: 'json-to-csv',
-    name: 'Konverter JSON ke CSV & Excel',
-    englishName: 'JSON to CSV & Excel Converter',
-    description: 'Ubah data array JSON menjadi tabel file CSV untuk Microsoft Excel, atau ubah teks CSV kembali menjadi objek JSON secara dua arah.',
-    englishDescription: 'Convert JSON array data to CSV spreadsheet for Microsoft Excel, or parse CSV text back to structured JSON format.',
-    englishLongDescription: 'Bidirectional JSON and CSV data transformer with automatic column discovery, preview data table, and instant file export.',
-    longDescription: 'Alat pengubah data terstruktur untuk developer dan data analyst: ekstrak kolom dari objek JSON menjadi file CSV yang kompatibel dengan Excel & Google Sheets, atau parsing baris CSV menjadi format JSON.',
-    category: 'dev',
-    icon: 'FileSpreadsheet',
-    badge: 'Baru',
-    keywords: ['json to csv', 'csv to json', 'konversi json ke excel', 'parse json csv', 'tabel json'],
-    features: [
-      'Konversi dua arah: JSON ➔ CSV dan CSV ➔ JSON',
-      'Deteksi kolom otomatis untuk array data objek kompleks',
-      'Pratinjau tabel interaktif dengan jumlah baris dan kolom yang rapi',
-      'Ekspor hasil langsung sebagai file .csv atau .json',
+    "id": "discount-calculator",
+    "slug": "discount-calculator",
+    "name": "Discount & Profit Margin Calculator",
+    "englishName": "Discount & Profit Margin Calculator",
+    "description": "Calculate tiered discounts, coupon savings, sales tax, profit margin percentage, and optimal selling markup price.",
+    "englishDescription": "Calculate tiered discounts, coupon savings, sales tax, profit margin percentage, and optimal selling markup price.",
+    "longDescription": "Essential financial calculator for shoppers and merchants: calculate real final prices after discounts and optimal profit margins from cost.",
+    "englishLongDescription": "Essential financial calculator for shoppers and merchants: calculate real final prices after discounts and optimal profit margins from cost.",
+    "category": "calc",
+    "icon": "TrendingUp",
+    "badge": "New",
+    "keywords": [
+      "kalkulator diskon",
+      "hitung diskon bertingkat",
+      "margin laba",
+      "markup harga",
+      "hitung ppn",
+      "profit margin"
     ],
-    howToUse: [
-      'Tempelkan teks data JSON atau CSV ke dalam kotak editor masukan.',
-      'Hasil konversi dan pratinjau tabel akan otomatis terbuat secara real-time.',
-      'Klik "Salin" atau "Unduh File" untuk menyimpan data ke perangkat Anda.',
+    "features": [
+      "Calculate multi-tier compounded discounts (e.g. 50% + 20%)",
+      "Flat voucher coupon deduction and tax/VAT calculation",
+      "Summary of total savings and effective real discount percentage",
+      "Profit margin & selling price markup calculator based on cost (COGS)"
     ],
-    faqs: [
-      {
-        q: 'Apakah alat ini mendukung konversi dua arah (JSON ke CSV dan CSV ke JSON)?',
-        a: 'Ya, Anda dapat mengonversi data JSON array menjadi file tabel CSV, atau sebaliknya dari CSV ke JSON terformat.',
-      },
-      {
-        q: 'Bagaimana alat ini menangani data bertingkat (nested objects)?',
-        a: 'Objek bertingkat diratakan (flattened) menggunakan notasi titik pada header kolom untuk menjaga keterbacaan data tabel.',
-      },
-      {
-        q: 'Bisakah hasil konversi langsung diunduh sebagai file .csv?',
-        a: 'Ya, Anda dapat menyalin teks hasil konversi ke clipboard atau mengunduhnya langsung sebagai file .csv atau .json.',
-      },
-      {
-        q: 'Apakah data bisnis sensitif yang saya masukkan aman dari kebocoran?',
-        a: '100% aman karena parsing dan pembentukan tabel dikerjakan sepenuhnya di browser tanpa request ke server.',
-      },
+    "howToUse": [
+      "Select between \"Discounts & Promo\" or \"Profit Margin & Markup\" tabs.",
+      "Enter the base retail price or your product cost.",
+      "Set discount tiers or target profit margins.",
+      "Review the final net payable amount and detailed step-by-step breakdown."
     ],
+    "faqs": [
+      {
+        "q": "Does this calculator support tiered multi-stage discounts (e.g., 50% + 20%)?",
+        "a": "Yes, it computes compound tiered retail discounts accurately without manual multi-step calculations."
+      },
+      {
+        "q": "Can I calculate original prices from a discounted tag (Reverse Discount)?",
+        "a": "Yes, input the final discounted price and discount percentage to find the original pre-sale figure."
+      },
+      {
+        "q": "What is the fundamental difference between Margin and Markup?",
+        "a": "Markup is profit percentage added over cost, while Margin is profit percentage relative to total selling price."
+      },
+      {
+        "q": "Does it display the exact monetary savings amount?",
+        "a": "Yes, the tool calculates both the final payable price and the exact cash amount saved."
+      }
+    ]
   },
   {
-    id: 'cron-builder',
-    slug: 'cron-builder',
-    name: 'Pembuat Jadwal Cron (Cron Builder)',
-    englishName: 'Cron Expression Schedule Builder',
-    description: 'Buat dan pahami ekspresi jadwal Cron Job untuk server Linux dan cloud workflow secara visual dengan penjelasan bahasa manusia yang mudah dimengerti.',
-    englishDescription: 'Generate and understand cron schedule expressions visually with clear natural human-readable descriptions and quick presets.',
-    englishLongDescription: 'Visual cron expression generator with 5 time parameters, common schedule presets, and human-friendly translations for DevOps engineers.',
-    longDescription: 'Alat perancang jadwal eksekusi otomatis Cron Job untuk pengembang sistem dan DevOps. Susun sintaks 5 parameter (menit, jam, tanggal, bulan, hari) dengan penjelasan kalimat alami tanpa perlu menghafal rumus regex.',
-    category: 'dev',
-    icon: 'Clock',
-    badge: 'Baru',
-    keywords: ['cron builder', 'cron expression', 'jadwal cron', 'crontab generator', 'cron job', 'linux cron'],
-    features: [
-      'Editor visual 5 parameter waktu standar: Menit, Jam, Tanggal, Bulan, dan Hari',
-      'Penerjemah sintaks cron ke kalimat bahasa manusia yang mudah dipahami',
-      'Koleksi preset umum (Setiap menit, Setiap 15 menit, Setiap hari tengah malam, dll)',
-      'Salin sintaks satu klik langsung ke file crontab atau GitHub Actions',
+    "id": "pdf-merger",
+    "slug": "pdf-merger",
+    "name": "PDF Merger & Page Splitter",
+    "englishName": "PDF Merger & Page Splitter",
+    "description": "Merge multiple PDF files into one single document or extract selected page ranges safely in your browser offline.",
+    "englishDescription": "Merge multiple PDF files into one single document or extract selected page ranges safely in your browser offline.",
+    "longDescription": "Client-side PDF combiner and page extractor using web assembly. Your confidential documents are never sent across the network.",
+    "englishLongDescription": "Client-side PDF combiner and page extractor using web assembly. Your confidential documents are never sent across the network.",
+    "category": "media",
+    "icon": "Combine",
+    "badge": "New",
+    "keywords": [
+      "gabung pdf",
+      "merge pdf",
+      "pisah pdf",
+      "split pdf",
+      "combine pdf",
+      "ekstrak halaman pdf"
     ],
-    howToUse: [
-      'Pilih salah satu preset cepat atau atur 5 kotak input waktu secara manual.',
-      'Baca penjelasan waktu eksekusi pada kotak terjemahan kalimat bahasa manusia.',
-      'Klik tombol "Salin Sintaks" untuk digunakan di konfigurasi server Anda.',
+    "features": [
+      "Combine multiple PDF documents into one single file",
+      "Easily reorder files up or down before merging",
+      "Split & extract specific pages or custom ranges (e.g. 1-3, 5, 8)",
+      "100% processed in browser with zero server uploads"
     ],
-    faqs: [
-      {
-        q: 'Standar cron apa saja yang didukung oleh pembuat jadwal ini?',
-        a: 'Menghasilkan format 5 kolom standar Linux crontab (Menit, Jam, Hari, Bulan, Hari dalam Minggu) yang kompatibel secara universal.',
-      },
-      {
-        q: 'Apakah ekspresi cron diterjemahkan ke dalam bahasa manusia yang mudah dipahami?',
-        a: 'Ya, setiap perubahan ekspresi langsung dijelaskan dalam kalimat bahasa Indonesia dan Inggris secara real-time.',
-      },
-      {
-        q: 'Bisakah jadwal yang dibuat digunakan pada GitHub Actions atau AWS EventBridge?',
-        a: 'Ya, sintaks 5-field ini kompatibel dengan GitHub Actions, AWS EventBridge, GCP Cloud Scheduler, dan Kubernetes CronJob.',
-      },
-      {
-        q: 'Apakah ada preset jadwal populer seperti tengah malam atau mingguan?',
-        a: 'Ya, tersedia preset sekali klik seperti "Setiap 15 Menit", "Setiap Jam", "Tengah Malam Setiap Hari", dan "Setiap Minggu".',
-      },
+    "howToUse": [
+      "Choose whether to \"Merge PDFs\" or \"Split / Extract\".",
+      "Upload your PDF documents from your device.",
+      "Reorder documents or input page numbers to extract.",
+      "Click the action button to process and download your new PDF."
     ],
+    "faqs": [
+      {
+        "q": "How many PDF files can be merged into a single document?",
+        "a": "You can combine dozens of PDFs simultaneously bounded only by your local browser memory limits."
+      },
+      {
+        "q": "Are private financial or legal PDF files kept confidential?",
+        "a": "100% private. File merging executes purely on your CPU via local WebAssembly without uploading files anywhere."
+      },
+      {
+        "q": "Can I split or extract specific pages from a master PDF?",
+        "a": "Yes, the Split feature lets you extract custom page ranges (e.g., pages 1-5 or individual pages) cleanly."
+      },
+      {
+        "q": "Can I reorder PDF files before initiating the merge process?",
+        "a": "Yes, arrange, reorder, or remove files in your queue easily before compiling the final document."
+      }
+    ]
   },
+  {
+    "id": "webp-converter",
+    "slug": "webp-converter",
+    "name": "WebP, PNG & JPG Image Converter",
+    "englishName": "WebP, PNG & JPG Image Converter",
+    "description": "Convert WebP images to PNG, JPG or vice versa in bulk with fine quality compression controls.",
+    "englishDescription": "Convert WebP images to PNG, JPG or vice versa in bulk with fine quality compression controls.",
+    "longDescription": "Lightning-fast client-side image format transformer supporting modern WebP, PNG, and JPEG with instant batch downloading.",
+    "englishLongDescription": "Lightning-fast client-side image format transformer supporting modern WebP, PNG, and JPEG with instant batch downloading.",
+    "category": "media",
+    "icon": "Image",
+    "badge": "New",
+    "keywords": [
+      "webp to png",
+      "webp to jpg",
+      "ubah format webp",
+      "konverter webp",
+      "gambar webp",
+      "png to webp"
+    ],
+    "features": [
+      "Bidirectional conversion: WebP to PNG/JPG and PNG/JPG to WebP",
+      "Batch conversion of multiple image files at once",
+      "Compression quality slider to reduce file sizes up to 80%",
+      "Download individual images or batch download all converted files"
+    ],
+    "howToUse": [
+      "Select your desired output format (WebP, PNG, or JPG).",
+      "Adjust the image quality slider.",
+      "Upload or drag and drop your image files.",
+      "Download your converted optimized images."
+    ],
+    "faqs": [
+      {
+        "q": "What are the primary benefits of converting JPG and PNG images to WebP?",
+        "a": "WebP delivers 25% to 35% smaller file sizes while preserving crisp visual clarity for faster web page loads."
+      },
+      {
+        "q": "Do modern web browsers natively support the WebP image format?",
+        "a": "Yes, over 97% of modern browsers worldwide (Chrome, Safari, Edge, Firefox, mobile browsers) fully support WebP."
+      },
+      {
+        "q": "Can I batch convert multiple images at the same time?",
+        "a": "Yes, upload multiple images together and batch convert them instantly with one click."
+      },
+      {
+        "q": "Is alpha transparency preserved when converting transparent PNGs to WebP?",
+        "a": "Yes, WebP includes lossless alpha channel support, keeping transparent backgrounds intact."
+      }
+    ]
+  },
+  {
+    "id": "css-gradient",
+    "slug": "css-gradient",
+    "name": "CSS Gradient & Glassmorphism Generator",
+    "englishName": "CSS Gradient & Glassmorphism Generator",
+    "description": "Design modern linear/radial CSS gradients and frosted glassmorphism blur cards with instant copy-ready CSS code.",
+    "englishDescription": "Design modern linear/radial CSS gradients and frosted glassmorphism blur cards with instant copy-ready CSS code.",
+    "longDescription": "Visual CSS gradient builder and glassmorphism designer with presets, 360-degree angle control, multi-color stops, and backdrop blur.",
+    "englishLongDescription": "Visual CSS gradient builder and glassmorphism designer with presets, 360-degree angle control, multi-color stops, and backdrop blur.",
+    "category": "dev",
+    "icon": "Palette",
+    "badge": "New",
+    "keywords": [
+      "css gradient",
+      "generator gradasi",
+      "glassmorphism css",
+      "frosted glass",
+      "background css",
+      "linear gradient"
+    ],
+    "features": [
+      "Linear (0-360 degree angle) and Radial gradient modes",
+      "Up to 3 color stops with precise color pickers",
+      "Glassmorphism frosted glass overlay with blur, opacity, and glow border",
+      "Curated modern color presets and random palette generator",
+      "One-click CSS code copy for immediate use in stylesheets"
+    ],
+    "howToUse": [
+      "Select Linear or Radial gradient and set the direction angle.",
+      "Customize color stops or click a preset.",
+      "Toggle Glassmorphism if you want a frosted glass card effect.",
+      "Click \"Copy CSS Code\" to paste directly into your project."
+    ],
+    "faqs": [
+      {
+        "q": "Which CSS gradient types can be generated?",
+        "a": "It supports Linear Gradients (with custom degree angles) and Radial Gradients (circular spreading)."
+      },
+      {
+        "q": "Does it include modern Glassmorphism presets?",
+        "a": "Yes, preset blurred glass effects with CSS backdrop-filter: blur() configurations are built-in."
+      },
+      {
+        "q": "Can I add multiple color stops to create complex palettes?",
+        "a": "Yes, add, slide, and remove color stops freely to design rich multi-tone gradients."
+      },
+      {
+        "q": "How do I apply the generated gradient into my Tailwind CSS project?",
+        "a": "Copy standard CSS rules or grab preformatted inline styles and Tailwind utility classes directly."
+      }
+    ]
+  },
+  {
+    "id": "json-to-csv",
+    "slug": "json-to-csv",
+    "name": "JSON to CSV & Excel Converter",
+    "englishName": "JSON to CSV & Excel Converter",
+    "description": "Convert JSON array data to CSV spreadsheet for Microsoft Excel, or parse CSV text back to structured JSON format.",
+    "englishDescription": "Convert JSON array data to CSV spreadsheet for Microsoft Excel, or parse CSV text back to structured JSON format.",
+    "longDescription": "Bidirectional JSON and CSV data transformer with automatic column discovery, preview data table, and instant file export.",
+    "englishLongDescription": "Bidirectional JSON and CSV data transformer with automatic column discovery, preview data table, and instant file export.",
+    "category": "dev",
+    "icon": "FileSpreadsheet",
+    "badge": "New",
+    "keywords": [
+      "json to csv",
+      "csv to json",
+      "konversi json ke excel",
+      "parse json csv",
+      "tabel json"
+    ],
+    "features": [
+      "Two-way conversion: JSON to CSV and CSV to JSON",
+      "Automatic column discovery for complex nested object arrays",
+      "Interactive preview table displaying row counts and structured columns",
+      "Direct file export as .csv or .json"
+    ],
+    "howToUse": [
+      "Paste your JSON array or CSV text into the editor.",
+      "Review the real-time conversion and interactive table preview.",
+      "Click \"Copy\" or \"Download File\" to save your data."
+    ],
+    "faqs": [
+      {
+        "q": "Does this tool support two-way conversion between JSON and CSV?",
+        "a": "Yes, seamlessly convert JSON arrays into CSV spreadsheets or parse raw CSV back into formatted JSON."
+      },
+      {
+        "q": "How does the converter handle nested JSON objects?",
+        "a": "Nested fields are intelligently flattened using dot notation in headers to preserve table column clarity."
+      },
+      {
+        "q": "Can I export the output directly as a downloadable .csv file?",
+        "a": "Yes, copy the output to your clipboard or download it directly as an Excel-compatible .csv file."
+      },
+      {
+        "q": "Is confidential corporate tabular data safe from leaks?",
+        "a": "100% secure. Parsing and table rendering run in browser memory without sending data to external APIs."
+      }
+    ]
+  },
+  {
+    "id": "cron-builder",
+    "slug": "cron-builder",
+    "name": "Cron Expression Schedule Builder",
+    "englishName": "Cron Expression Schedule Builder",
+    "description": "Generate and understand cron schedule expressions visually with clear natural human-readable descriptions and quick presets.",
+    "englishDescription": "Generate and understand cron schedule expressions visually with clear natural human-readable descriptions and quick presets.",
+    "longDescription": "Visual cron expression generator with 5 time parameters, common schedule presets, and human-friendly translations for DevOps engineers.",
+    "englishLongDescription": "Visual cron expression generator with 5 time parameters, common schedule presets, and human-friendly translations for DevOps engineers.",
+    "category": "dev",
+    "icon": "Clock",
+    "badge": "New",
+    "keywords": [
+      "cron builder",
+      "cron expression",
+      "jadwal cron",
+      "crontab generator",
+      "cron job",
+      "linux cron"
+    ],
+    "features": [
+      "Visual editor for 5 standard cron parameters: Minute, Hour, Day, Month, Weekday",
+      "Instant human-readable English and Indonesian schedule description",
+      "Common cron presets (Every minute, Every 15 min, Midnight, Weekly, Monthly)",
+      "One-click copy to crontab, GitHub Actions, or cloud schedulers"
+    ],
+    "howToUse": [
+      "Select a quick preset or adjust individual time sliders.",
+      "Read the clear natural language schedule explanation.",
+      "Click \"Copy Syntax\" to paste into your server configuration."
+    ],
+    "faqs": [
+      {
+        "q": "Which cron standards are supported by this builder?",
+        "a": "It produces standard universal 5-field Linux crontab syntax (Minute, Hour, Day, Month, Day of Week)."
+      },
+      {
+        "q": "Does it translate complex cron syntax into human-readable text?",
+        "a": "Yes, real-time natural language explanations in both English and Indonesian describe the exact schedule."
+      },
+      {
+        "q": "Can the generated expressions be deployed in GitHub Actions or AWS EventBridge?",
+        "a": "Yes, standard 5-field cron syntax is compatible with GitHub Actions, AWS, GCP, and Kubernetes CronJobs."
+      },
+      {
+        "q": "Are common recurring presets included for rapid scheduling?",
+        "a": "Yes, one-click presets like \"Every 15 Minutes\", \"Hourly\", \"Midnight Daily\", and \"Weekly Rotation\" are preconfigured."
+      }
+    ]
+  }
 ];
 
 export function getToolBySlug(slug: string): ToolItem | undefined {

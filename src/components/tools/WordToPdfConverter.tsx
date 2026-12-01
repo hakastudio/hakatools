@@ -15,26 +15,26 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 
-const DEFAULT_DOC_TEXT = `SURAT PERNYATAAN & DOKUMEN RESMI
+const DEFAULT_DOC_TEXT = `OFFICIAL DECLARATION & DOCUMENT STATEMENT
 
-Yang bertanda tangan di bawah ini:
-Nama        : Budi Santoso
-Pekerjaan   : Pengembang Web & Konten
-Alamat      : Jakarta, Indonesia
+The undersigned below:
+Name        : Alex Johnson
+Occupation  : Web & Content Developer
+Location    : San Francisco, CA
 
-Dengan ini menyatakan bahwa dokumen ini telah dikonversi secara digital menggunakan teknologi HakaTools.net secara aman, cepat, dan 100% diproses di sisi klien tanpa penyimpanan server.
+Hereby states that this document has been digitally converted using HakaTools.net securely, instantaneously, and 100% client-side in browser memory without remote server storage.
 
-Demikian pernyataan ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya.
+This statement is prepared cleanly for official and administrative purposes.
 
-Jakarta, 28 November 2026
-Hormat saya,
+December 1, 2026
+Sincerely,
 
 
-(Budi Santoso)`;
+(Alex Johnson)`;
 
 export function WordToPdfConverter() {
   const [docText, setDocText] = useState(DEFAULT_DOC_TEXT);
-  const [filename, setFilename] = useState('dokumen-word.pdf');
+  const [filename, setFilename] = useState('word-document.pdf');
   const [fontFamily, setFontFamily] = useState<'helvetica' | 'times' | 'courier'>('times');
   const [fontSize, setFontSize] = useState<number>(12);
   const [lineSpacing, setLineSpacing] = useState<number>(6); // mm
@@ -47,7 +47,7 @@ export function WordToPdfConverter() {
     if (!file) return;
 
     if (!file.name.endsWith('.docx') && !file.name.endsWith('.doc') && !file.name.endsWith('.txt')) {
-      showToast('Harap unggah file berformat .docx, .doc, atau .txt', 'error');
+      showToast('Please upload a .docx, .doc, or .txt file', 'error');
       return;
     }
 
@@ -59,19 +59,19 @@ export function WordToPdfConverter() {
       if (file.name.endsWith('.txt')) {
         const text = await file.text();
         setDocText(text);
-        showToast('File teks berhasil dimuat!', 'success');
+        showToast('Text file loaded successfully!', 'success');
       } else {
         const arrayBuffer = await file.arrayBuffer();
         const result = await mammoth.extractRawText({ arrayBuffer });
         if (result.value) {
           setDocText(result.value);
-          showToast(`File ${file.name} berhasil dibaca!`, 'success');
+          showToast(`File ${file.name} parsed successfully!`, 'success');
         } else {
-          showToast('Tidak dapat mengekstrak teks dari file Word tersebut.', 'error');
+          showToast('Unable to extract text from that Word document.', 'error');
         }
       }
     } catch (err: any) {
-      showToast('Gagal membaca file: ' + (err.message || 'Error parsing'), 'error');
+      showToast('Failed to read file: ' + (err.message || 'Parsing error'), 'error');
     } finally {
       setIsProcessing(false);
       e.target.value = '';
@@ -80,7 +80,7 @@ export function WordToPdfConverter() {
 
   const handleConvertToPdf = () => {
     if (!docText.trim()) {
-      showToast('Teks dokumen masih kosong.', 'error');
+      showToast('Document text is empty.', 'error');
       return;
     }
 
@@ -127,9 +127,9 @@ export function WordToPdfConverter() {
       });
 
       doc.save(filename.endsWith('.pdf') ? filename : `${filename}.pdf`);
-      showToast('File PDF dari Word berhasil dibuat dan diunduh!', 'success');
+      showToast('PDF file generated and downloaded successfully!', 'success');
     } catch (err: any) {
-      showToast('Gagal membuat PDF: ' + err.message, 'error');
+      showToast('Failed to generate PDF: ' + err.message, 'error');
     }
   };
 
@@ -141,10 +141,10 @@ export function WordToPdfConverter() {
           <Upload className="w-6 h-6" />
         </div>
         <span className="text-base font-bold text-slate-800 dark:text-slate-100">
-          {loadedFileName ? `File Terpilih: ${loadedFileName}` : 'Unggah File Word (.docx, .doc, .txt)'}
+          {loadedFileName ? `Selected File: ${loadedFileName}` : 'Upload Word File (.docx, .doc, .txt)'}
         </span>
         <span className="text-xs text-slate-400 mt-1 max-w-md">
-          Atau Anda dapat langsung mengedit / mengetik teks dokumen pada editor di bawah ini sebelum diekspor ke PDF.
+          Or directly type and edit document text in the editor below before exporting to PDF.
         </span>
         <input
           type="file"
@@ -158,7 +158,7 @@ export function WordToPdfConverter() {
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Jenis Font:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Font Family:</span>
             <select
               value={fontFamily}
               onChange={(e) => setFontFamily(e.target.value as any)}
@@ -171,29 +171,29 @@ export function WordToPdfConverter() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Ukuran Font:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Font Size:</span>
             <select
               value={fontSize}
               onChange={(e) => setFontSize(Number(e.target.value))}
               className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
             >
-              <option value={10}>10 pt (Kecil)</option>
-              <option value={12}>12 pt (Standar Dokumen)</option>
-              <option value={14}>14 pt (Sedang)</option>
-              <option value={16}>16 pt (Besar)</option>
+              <option value={10}>10 pt (Small)</option>
+              <option value={12}>12 pt (Standard Document)</option>
+              <option value={14}>14 pt (Medium)</option>
+              <option value={16}>16 pt (Large)</option>
             </select>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Spasi Baris:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Line Spacing:</span>
             <select
               value={lineSpacing}
               onChange={(e) => setLineSpacing(Number(e.target.value))}
               className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold"
             >
-              <option value={5}>Rapat (5 mm)</option>
-              <option value={6}>Standar 1.15 (6 mm)</option>
-              <option value={7.5}>1.5 Spasi (7.5 mm)</option>
+              <option value={5}>Tight (5 mm)</option>
+              <option value={6}>Standard 1.15 (6 mm)</option>
+              <option value={7.5}>1.5 Spacing (7.5 mm)</option>
             </select>
           </div>
         </div>
@@ -204,7 +204,7 @@ export function WordToPdfConverter() {
             value={filename}
             onChange={(e) => setFilename(e.target.value)}
             className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-xs w-44"
-            placeholder="nama-file.pdf"
+            placeholder="filename.pdf"
           />
           <button
             onClick={handleConvertToPdf}
@@ -212,7 +212,7 @@ export function WordToPdfConverter() {
             className="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
           >
             <Download className="w-4 h-4" />
-            Unduh PDF
+            Download PDF
           </button>
         </div>
       </div>
@@ -222,15 +222,15 @@ export function WordToPdfConverter() {
         <div className="flex items-center justify-between px-5 py-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-xs text-slate-500 font-medium">
           <span className="flex items-center gap-1.5">
             <FileText className="w-4 h-4 text-orange-500" />
-            Teks Dokumen Siap Cetak (A4 Standard)
+            Print-Ready Document Text (A4 Standard)
           </span>
-          <span>{docText.length} Karakter</span>
+          <span>{docText.length} Characters</span>
         </div>
         <textarea
           rows={15}
           value={docText}
           onChange={(e) => setDocText(e.target.value)}
-          placeholder="Ketik atau tempel teks dokumen Word di sini..."
+          placeholder="Type or paste your Word document text here..."
           style={{
             fontFamily:
               fontFamily === 'times'
