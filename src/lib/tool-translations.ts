@@ -1322,6 +1322,38 @@ export const TOOL_EN_DETAILS: Record<string, ToolEnDetails> = {
       },
     ],
   },
+  'resume-builder': {
+    features: [
+      'True selectable vector text PDF export (A4 & US Letter) readable by Workday, Greenhouse, Lever, and Taleo',
+      'Single-column layout with standard ATS-recognized headings (Summary, Work Experience, Projects, Education, Skills, Certifications)',
+      'One-click "Copy ATS Text" to verify exact plain-text parsing order',
+      'Automatic local browser draft saving so you never lose edits, with zero server uploads',
+    ],
+    howToUse: [
+      'Choose your paper format (A4 or US Letter), font style (Sans-Serif or Classic Serif), and heading color.',
+      'Fill in your contact header, summary, work experience bullets, education, and skills (or start from the built-in sample).',
+      'Review the live single-column ATS preview in real time.',
+      'Click "Download PDF" for a clean watermark-free CV or "Copy ATS Text" to inspect raw parser output.',
+    ],
+    faqs: [
+      {
+        q: 'Why does this resume builder produce better ATS compatibility than graphic design tools?',
+        a: 'Graphic design tools often export flattened images or multi-column text boxes that scramble reading order in Applicant Tracking Systems. This builder renders a linear, single-column vector PDF with selectable text and standard section headers.',
+      },
+      {
+        q: 'Does the exported PDF contain any HakaTools watermark or require sign-up?',
+        a: 'No. Your exported PDF is 100% watermark-free, free to download unlimited times, and requires zero account creation.',
+      },
+      {
+        q: 'Is my personal contact information or work history uploaded to a server?',
+        a: "Never. Everything runs 100% locally in your browser, and drafts are stored only in your device's localStorage.",
+      },
+      {
+        q: 'Can I export both A4 and US Letter sizes?',
+        a: 'Yes. Switch between A4 (standard internationally) and US Letter (standard in North America) at any time before exporting your PDF.',
+      },
+    ],
+  },
 };
 
 export function getLocalizedToolFeatures(toolId: string, defaultFeatures: string[], lang: 'id' | 'en'): string[] {

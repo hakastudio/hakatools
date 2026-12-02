@@ -2118,6 +2118,57 @@ export const TOOLS_LIST: ToolItem[] = [
         "a": "Yes, one-click presets like \"Every 15 Minutes\", \"Hourly\", \"Midnight Daily\", and \"Weekly Rotation\" are preconfigured."
       }
     ]
+  },
+  {
+    "id": "resume-builder",
+    "slug": "resume-builder",
+    "name": "ATS-Friendly Resume & CV Builder",
+    "englishName": "ATS-Friendly Resume & CV Builder",
+    "description": "Create a clean, single-column ATS-compliant resume or CV with selectable PDF export directly in your browser.",
+    "englishDescription": "Create a clean, single-column ATS-compliant resume or CV with selectable PDF export directly in your browser.",
+    "longDescription": "Build an Applicant Tracking System (ATS) ready resume or CV using a structured single-column layout, standard headings, selectable vector text PDF export (A4/Letter), plain-text ATS verification copy, and local browser auto-save with zero server uploads.",
+    "englishLongDescription": "Build an Applicant Tracking System (ATS) ready resume or CV using a structured single-column layout, standard headings, selectable vector text PDF export (A4/Letter), plain-text ATS verification copy, and local browser auto-save with zero server uploads.",
+    "category": "text",
+    "icon": "FileText",
+    "badge": "New",
+    "keywords": [
+      "ats resume builder",
+      "ats cv maker",
+      "free resume builder pdf",
+      "single column resume",
+      "cv creator no watermark",
+      "applicant tracking system resume"
+    ],
+    "features": [
+      "True selectable vector text PDF export (A4 & US Letter) readable by Workday, Greenhouse, Lever, and Taleo",
+      "Single-column layout with standard ATS-recognized headings (Summary, Work Experience, Projects, Education, Skills, Certifications)",
+      "One-click \"Copy ATS Text\" to verify exact plain-text parsing order",
+      "Automatic local browser draft saving so you never lose edits, with zero server uploads"
+    ],
+    "howToUse": [
+      "Choose your paper format (A4 or US Letter), font style (Sans-Serif or Classic Serif), and heading color.",
+      "Fill in your contact header, summary, work experience bullets, education, and skills (or start from the built-in sample).",
+      "Review the live single-column ATS preview in real time.",
+      "Click \"Download PDF\" for a clean watermark-free CV or \"Copy ATS Text\" to inspect raw parser output."
+    ],
+    "faqs": [
+      {
+        "q": "Why does this resume builder produce better ATS compatibility than graphic design tools?",
+        "a": "Graphic design tools often export flattened images or multi-column text boxes that scramble reading order in Applicant Tracking Systems. This builder renders a linear, single-column vector PDF with selectable text and standard section headers."
+      },
+      {
+        "q": "Does the exported PDF contain any HakaTools watermark or require sign-up?",
+        "a": "No. Your exported PDF is 100% watermark-free, free to download unlimited times, and requires zero account creation."
+      },
+      {
+        "q": "Is my personal contact information or work history uploaded to a server?",
+        "a": "Never. Everything runs 100% locally in your browser, and drafts are stored only in your device's localStorage."
+      },
+      {
+        "q": "Can I export both A4 and US Letter sizes?",
+        "a": "Yes. Switch between A4 (standard internationally) and US Letter (standard in North America) at any time before exporting your PDF."
+      }
+    ]
   }
 ];
 

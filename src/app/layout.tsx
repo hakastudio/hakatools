@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | HakaTools.net',
   },
   description:
-    'HakaTools.net — 42+ free online micro-tools for developers, writers, and businesses. JPG to PDF, Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, password generator. 100% client-side, zero server uploads.',
+    'HakaTools.net — 43+ free online micro-tools for developers, writers, and businesses. JPG to PDF, Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, JSON formatter, QR code. 100% client-side, zero server uploads.',
   keywords: [
     'hakatools',
     'hakatools.net',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'HakaTools.net — Free Online Micro-Tools Suite',
     description:
-      '42+ free client-side tools: JPG/Word to PDF, QRIS generator, URL shortener, JSON formatter, QR code, image compressor, and more. Zero server uploads.',
+      '43+ free client-side tools: JPG/Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, JSON formatter, QR code, image compressor, and more. Zero server uploads.',
     url: 'https://hakatools.net',
     siteName: 'HakaTools.net',
     locale: 'en_US',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@hakatools',
     title: 'HakaTools.net — Free Online Micro-Tools',
-    description: '42+ free micro tools: JPG to PDF, QRIS, URL Shortener, JSON, QR Code — zero server uploads.',
+    description: '43+ free micro tools: JPG to PDF, ATS Resume Builder, QRIS, URL Shortener, JSON — zero server uploads.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -120,7 +120,7 @@ export default function RootLayout({
     '@type': 'WebSite',
     name: 'HakaTools.net',
     url: 'https://hakatools.net',
-    description: '42+ free online micro-tools: JPG to PDF, Word to PDF, QRIS generator, URL shortener, QR code, JSON formatter, and more. 100% client-side processing.',
+    description: '43+ free online micro-tools: JPG to PDF, Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, QR code, JSON formatter, and more. 100% client-side processing.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {

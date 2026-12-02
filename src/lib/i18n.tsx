@@ -21,7 +21,7 @@ const enTranslations: Record<string, string> = {
   'nav.shortcuts': 'Browse Categories',
 
   // Hero
-  'hero.badge': 'HakaTools v2.0 • 42+ Fast Micro-Tools & PDF Converter',
+  'hero.badge': 'HakaTools v2.0 • 43+ Fast Micro-Tools & PDF Converter',
   'hero.title_pre': 'All-in-One Online Micro-Tools',
   'hero.title_accent': 'Fast & Complete',
   'hero.subtitle':
@@ -30,7 +30,7 @@ const enTranslations: Record<string, string> = {
   'hero.cta_faq': 'FAQ & Privacy',
 
   // Stats
-  'stat.tools_count': '42+',
+  'stat.tools_count': '43+',
   'stat.tools_label': 'Ready-to-Use Tools',
   'stat.latency_val': '0 ms',
   'stat.latency_label': 'Server Latency',
@@ -110,7 +110,7 @@ const enTranslations: Record<string, string> = {
   'blog.other_articles': 'Other Recommended Guides',
   'blog.related_topics': 'Related Topics:',
   'blog.home': 'Home',
-  'blog.cta_title': 'Try 42+ Free Micro-Tools Directly in Your Browser',
+  'blog.cta_title': 'Try 43+ Free Micro-Tools Directly in Your Browser',
   'blog.cta_desc': 'All utilities run 100% client-side inside browser memory without uploading any files to remote servers.',
   'blog.cta_btn': 'Explore All Tools',
 
@@ -118,7 +118,7 @@ const enTranslations: Record<string, string> = {
   'footer.privacy_guarantee': '100% Privacy Guaranteed (Zero Server Upload)',
   'footer.privacy_desc':
     'All text formatting, image processing, PDF conversions, QRIS codes, and calculations run strictly inside your browser.',
-  'footer.active_tools': '42+ Tools Available',
+  'footer.active_tools': '43+ Tools Available',
   'footer.desc':
     'The fastest client-side micro-tools suite for developers, writers, and businesses. Free forever with zero server retention.',
   'footer.category_title': 'Tool Categories',
@@ -182,10 +182,10 @@ const enTranslations: Record<string, string> = {
   'about.val_speed': 'Speed',
   'about.val_speed_desc': 'Zero network latency — all processing is instant on your device.',
   'about.val_free': 'Forever Free',
-  'about.val_free_desc': 'All 42+ tools are free with no limits, no subscriptions.',
+  'about.val_free_desc': 'All 43+ tools are free with no limits, no subscriptions.',
   'about.val_open': 'Open Web',
   'about.val_open_desc': 'Built on standard Web APIs — no proprietary runtimes.',
-  'about.tools_count': '42+',
+  'about.tools_count': '43+',
   'about.tools_label': 'Free Tools',
   'about.users_count': '100%',
   'about.users_label': 'Client-Side',

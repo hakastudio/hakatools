@@ -6,7 +6,7 @@ import { Share2, Globe } from 'lucide-react';
 
 export function MetaTagGenerator() {
   const [title, setTitle] = useState('HakaTools.net — Free Online Micro-Tools Suite');
-  const [description, setDescription] = useState('Collection of 42+ fast micro-tools for text manipulation, JSON formatting, image compression, QR codes, and secure password generation.');
+  const [description, setDescription] = useState('Collection of 43+ fast micro-tools for text manipulation, JSON formatting, image compression, QR codes, and secure password generation.');
   const [url, setUrl] = useState('https://hakatools.net');
   const [imageUrl, setImageUrl] = useState('https://hakatools.net/og-image.png');
 

@@ -48,6 +48,7 @@ import { WebpConverter } from './WebpConverter';
 import { CssGradientGenerator } from './CssGradientGenerator';
 import { JsonToCsvConverter } from './JsonToCsvConverter';
 import { CronBuilder } from './CronBuilder';
+import { ResumeBuilder } from './ResumeBuilder';
 
 interface ToolRendererProps {
   slug: string;
@@ -144,6 +145,8 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
       return <JsonToCsvConverter />;
     case 'cron-builder':
       return <CronBuilder />;
+    case 'resume-builder':
+      return <ResumeBuilder />;
 
     default:
       return (
