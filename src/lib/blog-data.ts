@@ -591,6 +591,227 @@ export const BLOG_POSTS: BlogPost[] = [
         }
       ]
     }
+  },
+  {
+    "slug": "how-to-pass-ats-with-a-single-column-resume",
+    "title": "How to Pass Applicant Tracking Systems (ATS) With a Clean Single-Column Resume",
+    "titleEn": "How to Pass Applicant Tracking Systems (ATS) With a Clean Single-Column Resume",
+    "excerpt": "Learn why graphic multi-column CVs get rejected by automated hiring software and how clean single-column vector PDF formatting dramatically improves recruiter visibility.",
+    "excerptEn": "Learn why graphic multi-column CVs get rejected by automated hiring software and how clean single-column vector PDF formatting dramatically improves recruiter visibility.",
+    "category": "Career & Productivity",
+    "categoryEn": "Career & Productivity",
+    "categorySlug": "career",
+    "author": {
+      "name": "HakaTools Editorial Team",
+      "role": "Career Workflow Specialist",
+      "roleEn": "Career Workflow Specialist"
+    },
+    "date": "December 2, 2026",
+    "dateEn": "December 2, 2026",
+    "readTime": "5 min read",
+    "readTimeEn": "5 min read",
+    "tags": ["ATS Resume", "CV Formatting", "Job Search", "PDF Export"],
+    "tagsEn": ["ATS Resume", "CV Formatting", "Job Search", "PDF Export"],
+    "relatedTool": {
+      "name": "ATS-Friendly Resume & CV Builder",
+      "nameEn": "ATS-Friendly Resume & CV Builder",
+      "slug": "resume-builder",
+      "description": "Build a clean, single-column ATS-compliant resume with selectable vector PDF export directly in your browser.",
+      "descriptionEn": "Build a clean, single-column ATS-compliant resume with selectable vector PDF export directly in your browser."
+    },
+    "content": {
+      "lead": "Over 90% of mid-to-large employers rely on Applicant Tracking Systems (ATS) such as Workday, Greenhouse, Lever, or Taleo to parse resumes before a human recruiter ever reviews them. Yet qualified candidates routinely get filtered out simply because their PDF layout confuses text extractors.",
+      "leadEn": "Over 90% of mid-to-large employers rely on Applicant Tracking Systems (ATS) such as Workday, Greenhouse, Lever, or Taleo to parse resumes before a human recruiter ever reviews them. Yet qualified candidates routinely get filtered out simply because their PDF layout confuses text extractors.",
+      "sections": [
+        {
+          "heading": "Why Fancy Two-Column Templates Fail ATS Parsers",
+          "headingEn": "Why Fancy Two-Column Templates Fail ATS Parsers",
+          "paragraphs": [
+            "Design tools frequently wrap sidebars, skill progress bars, and icons inside floating vector layers or flattened canvas images. When an ATS reads PDF coordinates left-to-right, top-to-bottom, lines from your left sidebar often merge directly into sentences from your work history.",
+            "Even worse, star ratings or percentage bars next to skill names carry zero machine-readable meaning. Instead of registering 'TypeScript: 5 Years', the parser captures fragmented characters."
+          ],
+          "paragraphsEn": [
+            "Design tools frequently wrap sidebars, skill progress bars, and icons inside floating vector layers or flattened canvas images. When an ATS reads PDF coordinates left-to-right, top-to-bottom, lines from your left sidebar often merge directly into sentences from your work history.",
+            "Even worse, star ratings or percentage bars next to skill names carry zero machine-readable meaning. Instead of registering 'TypeScript: 5 Years', the parser captures fragmented characters."
+          ]
+        },
+        {
+          "heading": "Four Non-Negotiable Rules for ATS Compatibility",
+          "headingEn": "Four Non-Negotiable Rules for ATS Compatibility",
+          "paragraphs": [
+            "Keeping your layout strictly structured guarantees both software parsers and busy hiring managers can scan your qualifications in seconds."
+          ],
+          "paragraphsEn": [
+            "Keeping your layout strictly structured guarantees both software parsers and busy hiring managers can scan your qualifications in seconds."
+          ],
+          "list": [
+            "Use a linear single-column structure from top to bottom without floating text boxes.",
+            "Stick to predictable section headings: Professional Summary, Work Experience, Projects, Education, Skills, and Certifications.",
+            "Export as a true selectable text PDF (A4 or US Letter), never a rasterized JPEG-inside-PDF.",
+            "Lead every bullet point with measurable outcomes (e.g., 'Reduced API latency by 45%' rather than vague duties)."
+          ],
+          "listEn": [
+            "Use a linear single-column structure from top to bottom without floating text boxes.",
+            "Stick to predictable section headings: Professional Summary, Work Experience, Projects, Education, Skills, and Certifications.",
+            "Export as a true selectable text PDF (A4 or US Letter), never a rasterized JPEG-inside-PDF.",
+            "Lead every bullet point with measurable outcomes (e.g., 'Reduced API latency by 45%' rather than vague duties)."
+          ],
+          "callout": {
+            "title": "Quick 10-Second Verification Test",
+            "titleEn": "Quick 10-Second Verification Test",
+            "text": "Open your finished PDF, press Ctrl+A / Cmd+A, and paste the text into a plain text editor. If the reading order looks logical from header to skills, ATS parsers will read it cleanly too.",
+            "textEn": "Open your finished PDF, press Ctrl+A / Cmd+A, and paste the text into a plain text editor. If the reading order looks logical from header to skills, ATS parsers will read it cleanly too.",
+            "type": "tip"
+          }
+        },
+        {
+          "heading": "Protecting Your Privacy While Building Your CV",
+          "headingEn": "Protecting Your Privacy While Building Your CV",
+          "paragraphs": [
+            "Your resume contains sensitive personally identifiable information—phone number, home city, email, employment timeline, and education history. Using a client-side builder keeps drafts stored strictly in your browser without creating remote cloud profiles."
+          ],
+          "paragraphsEn": [
+            "Your resume contains sensitive personally identifiable information—phone number, home city, email, employment timeline, and education history. Using a client-side builder keeps drafts stored strictly in your browser without creating remote cloud profiles."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "freelance-invoicing-checklist-faster-payments",
+    "title": "The Freelancer Invoicing Checklist: How Clear Billing Gets You Paid Faster",
+    "titleEn": "The Freelancer Invoicing Checklist: How Clear Billing Gets You Paid Faster",
+    "excerpt": "Avoid delayed client payouts caused by missing tax lines, unclear due dates, or vague item descriptions. Follow this practical billing structure for freelance projects.",
+    "excerptEn": "Avoid delayed client payouts caused by missing tax lines, unclear due dates, or vague item descriptions. Follow this practical billing structure for freelance projects.",
+    "category": "Business & Finance",
+    "categoryEn": "Business & Finance",
+    "categorySlug": "business",
+    "author": {
+      "name": "HakaTools Editorial Team",
+      "role": "Operations & Billing Analyst",
+      "roleEn": "Operations & Billing Analyst"
+    },
+    "date": "December 2, 2026",
+    "dateEn": "December 2, 2026",
+    "readTime": "4 min read",
+    "readTimeEn": "4 min read",
+    "tags": ["Freelancing", "Invoicing", "Small Business", "PDF Billing"],
+    "tagsEn": ["Freelancing", "Invoicing", "Small Business", "PDF Billing"],
+    "relatedTool": {
+      "name": "Free Invoice & Receipt Maker",
+      "nameEn": "Free Invoice & Receipt Maker",
+      "slug": "invoice-generator",
+      "description": "Create clean professional invoices and download watermark-free PDF or JPG copies directly in your browser.",
+      "descriptionEn": "Create clean professional invoices and download watermark-free PDF or JPG copies directly in your browser."
+    },
+    "content": {
+      "lead": "Nothing stalls freelance cash flow faster than an invoice bouncing back from a client's accounts payable team because a field was missing. A clear, standardized invoice reduces back-and-forth emails and speeds up approval.",
+      "leadEn": "Nothing stalls freelance cash flow faster than an invoice bouncing back from a client's accounts payable team because a field was missing. A clear, standardized invoice reduces back-and-forth emails and speeds up approval.",
+      "sections": [
+        {
+          "heading": "Essential Elements Every Client Accounting Team Checks",
+          "headingEn": "Essential Elements Every Client Accounting Team Checks",
+          "paragraphs": [
+            "Corporate finance departments process dozens of vendor bills weekly. Including standardized metadata right at the top ensures your document enters the payout queue on the first pass."
+          ],
+          "paragraphsEn": [
+            "Corporate finance departments process dozens of vendor bills weekly. Including standardized metadata right at the top ensures your document enters the payout queue on the first pass."
+          ],
+          "list": [
+            "Unique sequential invoice number (e.g., INV-2026-014) for clean audit reconciliation.",
+            "Explicit Issue Date and Due Date (such as Net-7 or Net-14) instead of 'Due upon receipt'.",
+            "Itemized deliverables with quantities and unit rates rather than a single lump-sum label.",
+            "Explicit tax rate, approved discounts, currency symbol, and exact payment instructions."
+          ],
+          "listEn": [
+            "Unique sequential invoice number (e.g., INV-2026-014) for clean audit reconciliation.",
+            "Explicit Issue Date and Due Date (such as Net-7 or Net-14) instead of 'Due upon receipt'.",
+            "Itemized deliverables with quantities and unit rates rather than a single lump-sum label.",
+            "Explicit tax rate, approved discounts, currency symbol, and exact payment instructions."
+          ]
+        },
+        {
+          "heading": "When to Send PDF vs JPG Invoices",
+          "headingEn": "When to Send PDF vs JPG Invoices",
+          "paragraphs": [
+            "Always attach a crisp PDF for email threads and corporate bookkeeping systems so line items stay searchable. When confirming quick milestone payments via messaging apps like WhatsApp or Slack, sending a lightweight JPG preview lets clients inspect totals immediately on mobile screens."
+          ],
+          "paragraphsEn": [
+            "Always attach a crisp PDF for email threads and corporate bookkeeping systems so line items stay searchable. When confirming quick milestone payments via messaging apps like WhatsApp or Slack, sending a lightweight JPG preview lets clients inspect totals immediately on mobile screens."
+          ],
+          "callout": {
+            "title": "Keep Client Data Off Cloud SaaS",
+            "titleEn": "Keep Client Data Off Cloud SaaS",
+            "text": "Generating invoices locally in your browser ensures sensitive banking account numbers, client addresses, and project rates are never stored on third-party accounting servers.",
+            "textEn": "Generating invoices locally in your browser ensures sensitive banking account numbers, client addresses, and project rates are never stored on third-party accounting servers.",
+            "type": "info"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "json-to-csv-data-workflows-for-analysts",
+    "title": "JSON vs CSV: Practical Data Conversion Workflows for Developers and Analysts",
+    "titleEn": "JSON vs CSV: Practical Data Conversion Workflows for Developers and Analysts",
+    "excerpt": "Learn when to keep hierarchical JSON API payloads and how to flatten structured records into clean CSV spreadsheets without leaking proprietary datasets.",
+    "excerptEn": "Learn when to keep hierarchical JSON API payloads and how to flatten structured records into clean CSV spreadsheets without leaking proprietary datasets.",
+    "category": "Web Development",
+    "categoryEn": "Web Development",
+    "categorySlug": "dev",
+    "author": {
+      "name": "HakaTools Editorial Team",
+      "role": "Data Systems Engineer",
+      "roleEn": "Data Systems Engineer"
+    },
+    "date": "December 2, 2026",
+    "dateEn": "December 2, 2026",
+    "readTime": "4 min read",
+    "readTimeEn": "4 min read",
+    "tags": ["JSON", "CSV", "Excel", "Data Engineering"],
+    "tagsEn": ["JSON", "CSV", "Excel", "Data Engineering"],
+    "relatedTool": {
+      "name": "JSON to CSV & Excel Converter",
+      "nameEn": "JSON to CSV & Excel Converter",
+      "slug": "json-to-csv",
+      "description": "Convert JSON arrays to CSV spreadsheets or parse CSV back to JSON with an interactive table preview.",
+      "descriptionEn": "Convert JSON arrays to CSV spreadsheets or parse CSV back to JSON with an interactive table preview."
+    },
+    "content": {
+      "lead": "Modern REST and GraphQL APIs speak JSON natively, while finance teams, operations managers, and BI analysts work inside Excel and Google Sheets. Bridging the two cleanly saves hours of manual data wrangling.",
+      "leadEn": "Modern REST and GraphQL APIs speak JSON natively, while finance teams, operations managers, and BI analysts work inside Excel and Google Sheets. Bridging the two cleanly saves hours of manual data wrangling.",
+      "sections": [
+        {
+          "heading": "Common Pitfalls When Converting JSON to CSV",
+          "headingEn": "Common Pitfalls When Converting JSON to CSV",
+          "paragraphs": [
+            "Naive string splitting often breaks as soon as text fields contain embedded commas, quotation marks, or inconsistent optional keys across array objects.",
+            "Proper RFC-4180 CSV escaping wraps fields in double quotes and doubles internal quote marks while collecting the union of all object keys across rows so columns align accurately."
+          ],
+          "paragraphsEn": [
+            "Naive string splitting often breaks as soon as text fields contain embedded commas, quotation marks, or inconsistent optional keys across array objects.",
+            "Proper RFC-4180 CSV escaping wraps fields in double quotes and doubles internal quote marks while collecting the union of all object keys across rows so columns align accurately."
+          ],
+          "callout": {
+            "title": "Never Paste Customer Exports Into Public Converters",
+            "titleEn": "Never Paste Customer Exports Into Public Converters",
+            "text": "API responses often hold customer emails, order totals, or internal IDs. Always run JSON-to-CSV transformations inside an offline browser-based tool rather than uploading files to remote backends.",
+            "textEn": "API responses often hold customer emails, order totals, or internal IDs. Always run JSON-to-CSV transformations inside an offline browser-based tool rather than uploading files to remote backends.",
+            "type": "warning"
+          }
+        },
+        {
+          "heading": "Round-Tripping Spreadsheets Back Into JSON",
+          "headingEn": "Round-Tripping Spreadsheets Back Into JSON",
+          "paragraphs": [
+            "Once stakeholders edit pricing tiers or product catalogs in a spreadsheet, switching directions from CSV back to JSON turns clean header rows into ready-to-import configuration arrays within seconds."
+          ],
+          "paragraphsEn": [
+            "Once stakeholders edit pricing tiers or product catalogs in a spreadsheet, switching directions from CSV back to JSON turns clean header rows into ready-to-import configuration arrays within seconds."
+          ]
+        }
+      ]
+    }
   }
 ];
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BlogPost, getLocalizedBlogPost } from '@/lib/blog-data';
 import { useLanguage } from '@/lib/i18n';
@@ -27,12 +27,35 @@ export function BlogPostDetailContent({
   relatedPosts,
 }: BlogPostDetailContentProps) {
   const { lang, t } = useLanguage();
+  const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setReadProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      setReadProgress(pct);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const localizedPost = getLocalizedBlogPost(post, lang);
   const localizedRelated = relatedPosts.map((p) => getLocalizedBlogPost(p, lang));
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#090d14] text-zinc-900 dark:text-zinc-100 transition-colors">
+      {/* Sticky Reading Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
+        <div
+          className="h-full bg-orange-600 transition-[width] duration-75"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
       {/* Article Header & Breadcrumbs */}
       <div className="border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md py-8 sm:py-12 px-4">
         <div className="max-w-4xl mx-auto">

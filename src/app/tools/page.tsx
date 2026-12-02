@@ -1,22 +1,83 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { Search, Star, Filter, FolderKanban } from 'lucide-react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import Link from 'next/link';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { Search, Star, FolderKanban, History, ArrowRight } from 'lucide-react';
 import { TOOLS_LIST, CATEGORIES } from '@/lib/tools-data';
 import { ToolCard } from '@/components/ui/ToolCard';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import { useLanguage } from '@/lib/i18n';
 
-export default function ToolsCatalogPage() {
-  const { lang, t } = useLanguage();
+const RECENT_STORAGE_KEY = 'hakatools_recent';
+
+function ToolsCatalogContent() {
+  const { t } = useLanguage();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
   const [mounted, setMounted] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setMounted(true);
+    try {
+      const recents = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) || '[]');
+      if (Array.isArray(recents)) {
+        setRecentIds(recents);
+      }
+    } catch {
+      // ignore
+    }
   }, []);
+
+  // Sync URL query params (?category=...&q=...) from Footer links or Google SearchAction
+  useEffect(() => {
+    const catParam = searchParams.get('category');
+    const qParam = searchParams.get('q');
+
+    if (catParam && CATEGORIES.some((c) => c.id === catParam)) {
+      setSelectedCategory(catParam);
+    } else if (!catParam) {
+      setSelectedCategory('all');
+    }
+
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
+  }, [searchParams]);
+
+  const handleCategoryChange = (catId: string) => {
+    setSelectedCategory(catId);
+    const params = new URLSearchParams(searchParams.toString());
+    if (catId === 'all') {
+      params.delete('category');
+    } else {
+      params.set('category', catId);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `/tools?${qs}` : '/tools', { scroll: false });
+  };
+
+  const recentTools = useMemo(() => {
+    if (!mounted || recentIds.length === 0) return [];
+    return recentIds
+      .map((id) => TOOLS_LIST.find((tool) => tool.id === id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+      .slice(0, 4);
+  }, [recentIds, mounted]);
+
+  const clearRecent = () => {
+    setRecentIds([]);
+    try {
+      localStorage.removeItem(RECENT_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   const filteredTools = useMemo(() => {
     let list = TOOLS_LIST;
@@ -60,6 +121,44 @@ export default function ToolsCatalogPage() {
         </p>
       </div>
 
+      {/* Recently Used Strip */}
+      {recentTools.length > 0 && (
+        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 shadow-2xs space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+              <History className="w-3.5 h-3.5 text-orange-500" />
+              Recently Used Tools
+            </div>
+            <button
+              type="button"
+              onClick={clearRecent}
+              className="text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+            >
+              Clear
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {recentTools.map((tool) => (
+              <Link
+                key={tool.id}
+                href={`/tools/${tool.slug}`}
+                className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-850/60 hover:border-orange-500/50 hover:bg-orange-50/40 dark:hover:bg-orange-950/20 transition-all group"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+                    <DynamicIcon name={tool.icon} className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-orange-600 dark:group-hover:text-orange-400">
+                    {tool.englishName || tool.name}
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-orange-500 shrink-0" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Filter and Search Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs">
         {/* Search */}
@@ -91,7 +190,7 @@ export default function ToolsCatalogPage() {
       {/* Category Tabs (Horizontal swipe on mobile, flex-wrap on desktop) */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar">
         <button
-          onClick={() => setSelectedCategory('all')}
+          onClick={() => handleCategoryChange('all')}
           className={`shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
             selectedCategory === 'all'
               ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
@@ -105,7 +204,7 @@ export default function ToolsCatalogPage() {
           return (
             <button
               key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => handleCategoryChange(cat.id)}
               className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 selectedCategory === cat.id
                   ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
@@ -138,8 +237,8 @@ export default function ToolsCatalogPage() {
           <button
             onClick={() => {
               setSearchQuery('');
-              setSelectedCategory('all');
               setFavoritesOnly(false);
+              handleCategoryChange('all');
             }}
             className="px-4 py-2 text-xs font-semibold rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition-colors"
           >
@@ -148,5 +247,19 @@ export default function ToolsCatalogPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ToolsCatalogPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-xs text-zinc-500">
+          Loading tools catalog...
+        </div>
+      }
+    >
+      <ToolsCatalogContent />
+    </Suspense>
   );
 }
