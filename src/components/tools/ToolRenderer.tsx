@@ -49,6 +49,12 @@ import { CssGradientGenerator } from './CssGradientGenerator';
 import { JsonToCsvConverter } from './JsonToCsvConverter';
 import { CronBuilder } from './CronBuilder';
 import { ResumeBuilder } from './ResumeBuilder';
+import { PdfToJpgConverter } from './PdfToJpgConverter';
+import { CompressPdfTool } from './CompressPdfTool';
+import { OrganizeRotatePdfTool } from './OrganizeRotatePdfTool';
+import { WatermarkPdfTool } from './WatermarkPdfTool';
+import { PdfPageNumbersTool } from './PdfPageNumbersTool';
+import { SignPdfTool } from './SignPdfTool';
 
 interface ToolRendererProps {
   slug: string;
@@ -147,6 +153,18 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
       return <CronBuilder />;
     case 'resume-builder':
       return <ResumeBuilder />;
+    case 'pdf-to-jpg':
+      return <PdfToJpgConverter />;
+    case 'compress-pdf':
+      return <CompressPdfTool />;
+    case 'organize-pdf':
+      return <OrganizeRotatePdfTool />;
+    case 'watermark-pdf':
+      return <WatermarkPdfTool />;
+    case 'pdf-page-numbers':
+      return <PdfPageNumbersTool />;
+    case 'sign-pdf':
+      return <SignPdfTool />;
 
     default:
       return (

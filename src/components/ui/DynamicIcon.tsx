@@ -44,6 +44,10 @@ import {
   Tag,
   Scissors,
   TrendingUp,
+  RotateCw,
+  PenTool,
+  Stamp,
+  FileImage,
   LucideProps,
 } from 'lucide-react';
 
@@ -91,6 +95,10 @@ const iconMap: Record<string, React.ComponentType<LucideProps>> = {
   Tag,
   Scissors,
   TrendingUp,
+  RotateCw,
+  PenTool,
+  Stamp,
+  FileImage,
 };
 
 interface DynamicIconProps extends LucideProps {

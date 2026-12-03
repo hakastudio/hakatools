@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | HakaTools.net',
   },
   description:
-    'HakaTools.net — 43+ free online micro-tools for developers, writers, and businesses. JPG to PDF, Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, JSON formatter, QR code. 100% client-side, zero server uploads.',
+    'HakaTools.net — 49+ free online micro-tools for developers, writers, and businesses. Compress PDF, PDF to JPG, Sign PDF, ATS Resume Builder, QRIS generator, JSON formatter. 100% client-side, zero server uploads.',
   keywords: [
     'hakatools',
     'hakatools.net',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'HakaTools.net — Free Online Micro-Tools Suite',
     description:
-      '43+ free client-side tools: JPG/Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, JSON formatter, QR code, image compressor, and more. Zero server uploads.',
+      '49+ free client-side tools: Compress PDF, PDF to JPG, Sign PDF, ATS Resume Builder, QRIS generator, URL shortener, JSON formatter, and more. Zero server uploads.',
     url: 'https://hakatools.net',
     siteName: 'HakaTools.net',
     locale: 'en_US',
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@hakatools',
     title: 'HakaTools.net — Free Online Micro-Tools',
-    description: '43+ free micro tools: JPG to PDF, ATS Resume Builder, QRIS, URL Shortener, JSON — zero server uploads.',
+    description: '49+ free micro tools: Compress PDF, PDF to JPG, Sign PDF, ATS Resume Builder, JSON — zero server uploads.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -120,7 +120,7 @@ export default function RootLayout({
     '@type': 'WebSite',
     name: 'HakaTools.net',
     url: 'https://hakatools.net',
-    description: '43+ free online micro-tools: JPG to PDF, Word to PDF, ATS Resume Builder, QRIS generator, URL shortener, QR code, JSON formatter, and more. 100% client-side processing.',
+    description: '49+ free online micro-tools: Compress PDF, PDF to JPG, Sign PDF, ATS Resume Builder, QRIS generator, JSON formatter, and more. 100% client-side processing.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {

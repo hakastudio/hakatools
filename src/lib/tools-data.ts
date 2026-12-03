@@ -2169,6 +2169,307 @@ export const TOOLS_LIST: ToolItem[] = [
         "a": "Yes. Switch between A4 (standard internationally) and US Letter (standard in North America) at any time before exporting your PDF."
       }
     ]
+  },
+  {
+    "id": "pdf-to-jpg",
+    "slug": "pdf-to-jpg",
+    "name": "PDF to JPG & PNG Converter",
+    "englishName": "PDF to JPG & PNG Converter",
+    "description": "Convert every PDF page into crisp JPG or PNG images directly in your browser with custom resolution scaling.",
+    "englishDescription": "Convert every PDF page into crisp JPG or PNG images directly in your browser with custom resolution scaling.",
+    "longDescription": "Render PDF documents into downloadable high-resolution JPG or lossless PNG image files completely offline inside your browser using Mozilla PDF.js with zero remote file uploads.",
+    "englishLongDescription": "Render PDF documents into downloadable high-resolution JPG or lossless PNG image files completely offline inside your browser using Mozilla PDF.js with zero remote file uploads.",
+    "category": "media",
+    "icon": "FileImage",
+    "badge": "New",
+    "keywords": [
+      "pdf to jpg",
+      "pdf to png",
+      "convert pdf to image",
+      "extract pdf pages as images",
+      "pdf renderer",
+      "pdf to jpeg"
+    ],
+    "features": [
+      "Supports both compressed JPG and lossless PNG output formats",
+      "Adjustable render resolution scale (1.0x Standard, 1.5x HD, 2.0x Ultra High-Res)",
+      "Live grid preview of every page with exact pixel dimensions and estimated size",
+      "Download individual pages or trigger batch download of all converted pages"
+    ],
+    "howToUse": [
+      "Select your desired image format (JPG or PNG) and resolution scale.",
+      "Click or drop your PDF document into the upload zone.",
+      "Inspect each rendered page card and dimensions.",
+      "Click \"Download JPG/PNG\" on individual pages or \"Download All\"."
+    ],
+    "faqs": [
+      {
+        "q": "Are my confidential PDF files uploaded to a server during conversion?",
+        "a": "No. Pages are decoded and rasterized locally inside your browser using WebAssembly and HTML5 Canvas."
+      },
+      {
+        "q": "Can I convert multi-page PDFs into separate image files?",
+        "a": "Yes. Every page of your PDF is rendered into its own image card so you can download one page or all pages at once."
+      },
+      {
+        "q": "Which output format should I choose: JPG or PNG?",
+        "a": "Choose JPG for smaller file sizes and photographs, or PNG for crisp text screenshots and lossless graphics."
+      },
+      {
+        "q": "How do I get sharper text output in the converted images?",
+        "a": "Switch the Render Resolution setting to 1.5x HD or 2.0x Ultra High-Res and click \"Re-render Pages\"."
+      }
+    ]
+  },
+  {
+    "id": "compress-pdf",
+    "slug": "compress-pdf",
+    "name": "Compress PDF Optimizer",
+    "englishName": "Compress PDF Optimizer",
+    "description": "Shrink heavy PDF documents in your browser using lossless stream trimming or balanced image quality optimization.",
+    "englishDescription": "Shrink heavy PDF documents in your browser using lossless stream trimming or balanced image quality optimization.",
+    "longDescription": "Reduce oversized PDF files to meet email attachment or portal upload limits directly on your device. Choose between lossless metadata/object stream trimming or adjustable DPI image compression.",
+    "englishLongDescription": "Reduce oversized PDF files to meet email attachment or portal upload limits directly on your device. Choose between lossless metadata/object stream trimming or adjustable DPI image compression.",
+    "category": "media",
+    "icon": "Minimize2",
+    "badge": "New",
+    "keywords": [
+      "compress pdf",
+      "reduce pdf size",
+      "shrink pdf online",
+      "pdf compressor client side",
+      "optimize pdf",
+      "smaller pdf"
+    ],
+    "features": [
+      "Four optimization presets: Lossless Stream Trim, Light, Recommended, and Strong Compression",
+      "Instant before-and-after file size comparison with percentage savings",
+      "100% private in-browser execution — sensitive contracts and IDs never leave your device",
+      "Preserves original page dimensions and orientation across all pages"
+    ],
+    "howToUse": [
+      "Pick a compression preset (use Lossless for pure text PDFs, or Balanced/Strong for image-heavy scans).",
+      "Select or drag your PDF document into the dropzone.",
+      "Click \"Compress & Download PDF\" and review the size reduction summary."
+    ],
+    "faqs": [
+      {
+        "q": "Which compression mode preserves selectable vector text?",
+        "a": "Lossless Stream Trim keeps all vector text, fonts, and selectable content intact while stripping redundant metadata and packing object streams."
+      },
+      {
+        "q": "When should I use Balanced or Strong Compression instead of Lossless?",
+        "a": "Use Balanced or Strong Compression for scanned PDFs, image portfolios, or photo exports where large embedded images dominate file size."
+      },
+      {
+        "q": "Why might an already compressed text PDF shrink only slightly?",
+        "a": "Text-only PDFs are already tiny. Image optimization yields the largest savings (often 40% to 80%) on scanned documents and slide decks."
+      },
+      {
+        "q": "Is there a file count limit or watermark?",
+        "a": "No. You can compress unlimited PDF files free of charge with zero watermarks."
+      }
+    ]
+  },
+  {
+    "id": "organize-pdf",
+    "slug": "organize-pdf",
+    "name": "Rotate & Organize PDF Pages",
+    "englishName": "Rotate & Organize PDF Pages",
+    "description": "Visually reorder, rotate 90°/180°, duplicate, reverse, or delete individual PDF pages locally.",
+    "englishDescription": "Visually reorder, rotate 90°/180°, duplicate, reverse, or delete individual PDF pages locally.",
+    "longDescription": "Inspect visual page thumbnails of any PDF document, fix upside-down scans with one-click rotation, rearrange page order, duplicate sheets, or remove unwanted pages before saving a clean new PDF.",
+    "englishLongDescription": "Inspect visual page thumbnails of any PDF document, fix upside-down scans with one-click rotation, rearrange page order, duplicate sheets, or remove unwanted pages before saving a clean new PDF.",
+    "category": "media",
+    "icon": "RotateCw",
+    "badge": "New",
+    "keywords": [
+      "rotate pdf",
+      "organize pdf",
+      "reorder pdf pages",
+      "delete pdf pages",
+      "fix sideways pdf",
+      "rearrange pdf"
+    ],
+    "features": [
+      "Real visual thumbnail grid for every page in your document",
+      "Rotate individual pages or rotate every page simultaneously (+90° / -90°)",
+      "Move pages left/right, reverse the entire document order, duplicate, or delete pages",
+      "Non-destructive vector page assembly powered by pdf-lib directly in-browser"
+    ],
+    "howToUse": [
+      "Upload your PDF file to generate instant visual page thumbnails.",
+      "Use the per-page controls to rotate, shift order, duplicate, or remove pages, or use the top bulk-action buttons.",
+      "Click \"Save & Download PDF\" to export your reorganized document."
+    ],
+    "faqs": [
+      {
+        "q": "Does rotating or reordering pages degrade PDF text or image quality?",
+        "a": "No. Page reordering and rotation modify the PDF page structure directly without re-encoding or blurring text and vector graphics."
+      },
+      {
+        "q": "Can I fix a single sideways page without rotating the rest of the PDF?",
+        "a": "Yes. Each page card has its own rotate button alongside top-bar bulk actions to rotate all pages at once."
+      },
+      {
+        "q": "Can I remove blank or unwanted pages before downloading?",
+        "a": "Yes. Click the trash icon on any thumbnail card to exclude that page from the exported PDF."
+      },
+      {
+        "q": "Are my uploaded documents saved anywhere online?",
+        "a": "Never. Both thumbnail rendering and final PDF assembly happen purely inside your local browser session."
+      }
+    ]
+  },
+  {
+    "id": "watermark-pdf",
+    "slug": "watermark-pdf",
+    "name": "Watermark PDF Stamping Tool",
+    "englishName": "Watermark PDF Stamping Tool",
+    "description": "Stamp custom text watermarks across every PDF page with opacity, rotation angle, color, and live preview.",
+    "englishDescription": "Stamp custom text watermarks across every PDF page with opacity, rotation angle, color, and live preview.",
+    "longDescription": "Protect drafts, proposals, and proprietary PDFs by stamping crisp centered, tiled, header, or footer watermarks across all pages locally in your browser with real-time Page 1 preview.",
+    "englishLongDescription": "Protect drafts, proposals, and proprietary PDFs by stamping crisp centered, tiled, header, or footer watermarks across all pages locally in your browser with real-time Page 1 preview.",
+    "category": "media",
+    "icon": "Stamp",
+    "badge": "New",
+    "keywords": [
+      "watermark pdf",
+      "add watermark to pdf",
+      "stamp confidential pdf",
+      "pdf watermark free",
+      "draft stamp pdf"
+    ],
+    "features": [
+      "Four layout presets: Centered Diagonal Stamp, Tiled Grid, Top Header, and Bottom Footer",
+      "Fine sliders for font size (16-80pt), opacity (10-95%), rotation (-60° to +60°), and custom color",
+      "Live Page 1 overlay preview before processing the entire document",
+      "Zero server uploads — stamps apply locally to unlimited pages"
+    ],
+    "howToUse": [
+      "Upload your PDF document to load the live Page 1 preview.",
+      "Type your watermark text (e.g., CONFIDENTIAL, DRAFT, or company name).",
+      "Choose Centered, Tiled Grid, Header, or Footer layout and tweak size, angle, color, and opacity.",
+      "Click \"Apply Watermark & Download\" to export your stamped PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Will the watermark apply to every page of a multi-page PDF?",
+        "a": "Yes. Your chosen text, opacity, angle, and layout are stamped consistently across every page in the document."
+      },
+      {
+        "q": "What opacity level works best so the underlying document remains readable?",
+        "a": "An opacity between 20% and 35% provides a clearly visible mark without obscuring important body text."
+      },
+      {
+        "q": "Does adding a watermark rasterize selectable text in my PDF?",
+        "a": "No. The watermark is drawn cleanly on top of existing PDF vector layers, preserving original text selectability."
+      },
+      {
+        "q": "Can I use Tiled Grid mode for stronger leak deterrence?",
+        "a": "Yes. Tiled Grid repeats the angled stamp evenly across each page from corner to corner."
+      }
+    ]
+  },
+  {
+    "id": "pdf-page-numbers",
+    "slug": "pdf-page-numbers",
+    "name": "PDF Page Numbers Adder",
+    "englishName": "PDF Page Numbers Adder",
+    "description": "Insert clean page numbers into PDF documents with custom position, format, margin, and starting page.",
+    "englishDescription": "Insert clean page numbers into PDF documents with custom position, format, margin, and starting page.",
+    "longDescription": "Add structured page numbering (e.g., 1, 1 / 10, Page 1 of 10) to reports, contracts, and merged PDFs with flexible corner placement, cover-page skip support, color options, and instant preview.",
+    "englishLongDescription": "Add structured page numbering (e.g., 1, 1 / 10, Page 1 of 10) to reports, contracts, and merged PDFs with flexible corner placement, cover-page skip support, color options, and instant preview.",
+    "category": "media",
+    "icon": "Hash",
+    "badge": "New",
+    "keywords": [
+      "pdf page numbers",
+      "add page numbers to pdf",
+      "number pdf pages",
+      "paginate pdf free",
+      "bates numbering basic"
+    ],
+    "features": [
+      "6 placement presets: Top/Bottom Left, Center, or Right",
+      "4 numbering formats: Number Only, Fraction (1 / N), Page N, and Page N of Total",
+      "Skip cover sheets by specifying \"Apply From Page #\" and custom starting number",
+      "Custom font size, edge margin (pt), color picker, and live placement badge preview"
+    ],
+    "howToUse": [
+      "Upload your PDF document from your device.",
+      "Pick one of the 6 margin positions and select your preferred numbering format.",
+      "Optionally skip the cover page by setting \"Apply From Page #\" to 2.",
+      "Click \"Add Page Numbers & Download PDF\" to save the paginated document."
+    ],
+    "faqs": [
+      {
+        "q": "Can I skip the title or cover page when numbering my PDF?",
+        "a": "Yes. Set \"Apply From Page #\" to 2 (or any page number) and keep \"First Displayed Number\" at 1 so numbering starts cleanly after your cover page."
+      },
+      {
+        "q": "How do I avoid overlapping existing footer text on my PDF?",
+        "a": "Lower the Edge Margin slider toward 16pt-20pt or place page numbers in a clear top header or opposite corner."
+      },
+      {
+        "q": "Does pagination support PDFs created by Merge PDF?",
+        "a": "Yes. Combined documents from Merge PDF often lack unified numbering, making this tool ideal as a final finishing step."
+      },
+      {
+        "q": "Are page numbers added as crisp vector text?",
+        "a": "Yes. Standard Helvetica PDF vector glyphs are drawn cleanly on each selected page."
+      }
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "slug": "sign-pdf",
+    "name": "Sign PDF (Electronic Signature)",
+    "englishName": "Sign PDF (Electronic Signature)",
+    "description": "Draw, type, or upload an electronic signature, preview placement on any page, and download your signed PDF.",
+    "englishDescription": "Draw, type, or upload an electronic signature, preview placement on any page, and download your signed PDF.",
+    "longDescription": "Sign contracts, offer letters, and PDF forms privately in your browser. Draw directly on the interactive signature pad, generate an ink-styled typed signature, or upload a transparent PNG stamp and place it precisely on any page.",
+    "englishLongDescription": "Sign contracts, offer letters, and PDF forms privately in your browser. Draw directly on the interactive signature pad, generate an ink-styled typed signature, or upload a transparent PNG stamp and place it precisely on any page.",
+    "category": "media",
+    "icon": "PenTool",
+    "badge": "Popular",
+    "keywords": [
+      "sign pdf",
+      "electronic signature pdf",
+      "e-sign pdf free",
+      "draw signature on pdf",
+      "fill and sign pdf client side"
+    ],
+    "features": [
+      "Three signature creation modes: Interactive Draw Pad (mouse/touch), Ink-Styled Typed Name, or PNG Stamp Upload",
+      "Pick any target page in multi-page PDFs with live visual page rendering",
+      "Quick position presets (Bottom Right, Bottom Left, Center) plus Horizontal X, Vertical Y, and Width sliders",
+      "100% confidential offline signing — confidential agreements never leave your device"
+    ],
+    "howToUse": [
+      "Draw your signature on the pad, type your name, or upload a transparent PNG signature.",
+      "Upload your PDF document to display the live page preview.",
+      "Select the target page and adjust X/Y coordinates or quick position presets until the dashed overlay aligns with your signature line.",
+      "Click \"Sign & Download PDF\" to embed the signature and save the signed file."
+    ],
+    "faqs": [
+      {
+        "q": "Can I sign PDFs directly on a smartphone touchscreen or tablet?",
+        "a": "Yes. The drawing canvas uses touch-friendly Pointer Events so signatures feel smooth with a finger, stylus, or mouse."
+      },
+      {
+        "q": "How do I sign a specific page at the end of a long contract?",
+        "a": "Use the Page selector input under \"Position & Page\" to switch to the signature page before adjusting placement and exporting."
+      },
+      {
+        "q": "Is my signed contract or personal signature stored on HakaTools servers?",
+        "a": "Never. Both the signature image and final PDF embedding run strictly in local browser memory with zero network uploads."
+      },
+      {
+        "q": "Can I upload my own scanned transparent PNG signature instead of drawing?",
+        "a": "Yes. Switch to the \"Upload Image\" tab to import an existing PNG or JPG signature scan."
+      }
+    ]
   }
 ];
 
