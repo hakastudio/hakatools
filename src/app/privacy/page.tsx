@@ -6,6 +6,21 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — HakaTools.net',
   description:
     'Official Privacy Policy of HakaTools.net. We uphold GDPR and international personal data protection standards with a 100% Client-Side zero-retention architecture.',
+  alternates: { canonical: 'https://hakatools.net/privacy' },
+  openGraph: {
+    title: 'Privacy Policy — HakaTools.net',
+    description:
+      'Official Privacy Policy of HakaTools.net with a 100% Client-Side zero-retention architecture.',
+    url: 'https://hakatools.net/privacy',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'HakaTools.net Privacy Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy — HakaTools.net',
+    description: 'Official Privacy Policy of HakaTools.net.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function PrivacyPage() {

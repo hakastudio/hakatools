@@ -5,6 +5,20 @@ import { Scale } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Terms of Service — HakaTools.net',
   description: 'Official Terms of Service governing the use of utilities and services provided on HakaTools.net.',
+  alternates: { canonical: 'https://hakatools.net/terms' },
+  openGraph: {
+    title: 'Terms of Service — HakaTools.net',
+    description: 'Official Terms of Service governing the use of utilities and services provided on HakaTools.net.',
+    url: 'https://hakatools.net/terms',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'HakaTools.net Terms of Service' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service — HakaTools.net',
+    description: 'Official Terms of Service governing the use of utilities and services provided on HakaTools.net.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function TermsPage() {

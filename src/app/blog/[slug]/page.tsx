@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const ogImageUrl = `/og/blog/${post.slug}.png`;
+
   return {
     title: `${post.title} — HakaTools.net`,
     description: post.excerpt,
@@ -34,15 +36,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.title,
       description: post.excerpt,
       url: `https://hakatools.net/blog/${post.slug}`,
+      siteName: 'HakaTools.net',
       type: 'article',
       publishedTime: post.date,
       authors: [post.author.name],
       tags: post.tags,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
+      site: '@hakatools',
       title: post.title,
       description: post.excerpt,
+      images: [ogImageUrl],
     },
   };
 }

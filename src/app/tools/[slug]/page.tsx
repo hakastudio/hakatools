@@ -24,15 +24,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const toolTitle = `${tool.englishName} — HakaTools.net`;
+  const toolDesc = tool.englishDescription || tool.description;
+  const ogImageUrl = `/og/tools/${tool.slug}.png`;
+
   return {
     title: `${tool.englishName} — Free Online Tool | HakaTools.net`,
-    description: tool.englishDescription || tool.description,
+    description: toolDesc,
     keywords: tool.keywords,
+    alternates: {
+      canonical: `https://hakatools.net/tools/${tool.slug}`,
+    },
     openGraph: {
-      title: `${tool.englishName} — HakaTools.net`,
-      description: tool.description,
+      title: toolTitle,
+      description: toolDesc,
       type: 'website',
       url: `https://hakatools.net/tools/${tool.slug}`,
+      siteName: 'HakaTools.net',
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: toolTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: '@hakatools',
+      title: toolTitle,
+      description: toolDesc,
+      images: [ogImageUrl],
     },
   };
 }

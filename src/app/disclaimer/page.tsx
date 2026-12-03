@@ -5,6 +5,20 @@ import { AlertCircle } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Disclaimer & Limitation of Liability — HakaTools.net',
   description: 'Official legal notice, limitation of liability, and tool accuracy disclaimer for HakaTools.net.',
+  alternates: { canonical: 'https://hakatools.net/disclaimer' },
+  openGraph: {
+    title: 'Disclaimer & Limitation of Liability — HakaTools.net',
+    description: 'Official legal notice, limitation of liability, and tool accuracy disclaimer for HakaTools.net.',
+    url: 'https://hakatools.net/disclaimer',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'HakaTools.net Disclaimer' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Disclaimer & Limitation of Liability — HakaTools.net',
+    description: 'Official legal notice, limitation of liability, and tool accuracy disclaimer for HakaTools.net.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function DisclaimerPage() {

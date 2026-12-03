@@ -12,9 +12,27 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Blog & Digital Productivity Guides — HakaTools.net',
     description:
-      'Educational articles, PDF handling guides, QRIS merchant tips, web performance optimization, and digital privacy tutorials.',
+      'Educational articles, PDF handling guides, QRIS merchant tips, web performance optimization, and practical digital privacy tutorials.',
     url: 'https://hakatools.net/blog',
+    siteName: 'HakaTools.net',
     type: 'website',
+    images: [
+      {
+        url: '/og/blog.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'HakaTools.net — Blog & Digital Productivity Guides',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@hakatools',
+    title: 'Blog & Digital Productivity Guides — HakaTools.net',
+    description:
+      'Educational articles, PDF handling guides, QRIS merchant tips, web performance optimization, and practical digital privacy tutorials.',
+    images: ['/og/blog.png'],
   },
 };
 
