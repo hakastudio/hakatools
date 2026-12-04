@@ -123,10 +123,10 @@ function ToolsCatalogContent() {
 
       {/* Recently Used Strip */}
       {recentTools.length > 0 && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 shadow-2xs space-y-3">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.09] shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-              <History className="w-3.5 h-3.5 text-orange-500" />
+              <History className="w-3.5 h-3.5 text-red-500" />
               Recently Used Tools
             </div>
             <button
@@ -142,17 +142,17 @@ function ToolsCatalogContent() {
               <Link
                 key={tool.id}
                 href={`/tools/${tool.slug}`}
-                className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-850/60 hover:border-orange-500/50 hover:bg-orange-50/40 dark:hover:bg-orange-950/20 transition-all group"
+                className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/70 dark:bg-white/[0.03] hover:border-red-500/45 transition-all group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                     <DynamicIcon name={tool.icon} className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-orange-600 dark:group-hover:text-orange-400">
+                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-red-500">
                     {tool.englishName || tool.name}
                   </span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-orange-500 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-red-500 shrink-0" />
               </Link>
             ))}
           </div>
@@ -160,7 +160,7 @@ function ToolsCatalogContent() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xs">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.09] shadow-2xs">
         {/* Search */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -169,17 +169,17 @@ function ToolsCatalogContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('tools.search_placeholder')}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-white/[0.04] text-sm text-zinc-800 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
           />
         </div>
 
         {/* Favorite toggle */}
         <button
           onClick={() => setFavoritesOnly(!favoritesOnly)}
-          className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+          className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border transition-colors ${
             favoritesOnly
               ? 'bg-amber-500 text-white border-amber-600 shadow-2xs'
-              : 'bg-zinc-50 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-750'
+              : 'bg-zinc-50 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.1] hover:border-zinc-400 dark:hover:border-white/25'
           }`}
         >
           <Star className={`w-4 h-4 ${favoritesOnly ? 'fill-white' : ''}`} />
@@ -191,10 +191,10 @@ function ToolsCatalogContent() {
       <div className="flex items-center gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap no-scrollbar">
         <button
           onClick={() => handleCategoryChange('all')}
-          className={`shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+          className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
             selectedCategory === 'all'
-              ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
-              : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+              ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-2xs'
+              : 'bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
           }`}
         >
           {t('tools.all')} ({TOOLS_LIST.length})
@@ -205,10 +205,10 @@ function ToolsCatalogContent() {
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                 selectedCategory === cat.id
-                  ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
-                  : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-2xs'
+                  : 'bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
               }`}
             >
               <DynamicIcon name={cat.icon} className="w-3.5 h-3.5" />

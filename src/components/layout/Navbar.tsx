@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Wrench,
   Sun,
   Moon,
   Search,
@@ -13,11 +12,11 @@ import {
   ShieldCheck,
   HelpCircle,
   FolderKanban,
-  Star,
   ExternalLink,
-  Command,
   Sparkles,
   BookOpen,
+  ArrowRight,
+  Zap,
 } from 'lucide-react';
 import { TOOLS_LIST, CATEGORIES } from '@/lib/tools-data';
 import { DynamicIcon } from '@/components/ui/DynamicIcon';
@@ -27,7 +26,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -36,21 +35,22 @@ export function Navbar() {
   useEffect(() => {
     setMounted(true);
     const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setIsDark(true);
-      document.documentElement.classList.add('dark');
-    } else {
+    if (savedTheme === 'light') {
       setIsDark(false);
       document.documentElement.classList.remove('dark');
+    } else {
+      setIsDark(true);
+      document.documentElement.classList.add('dark');
     }
 
     // Ctrl+K / Cmd+K shortcut listener
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        searchInputRef.current?.focus();
         setIsSearchOpen(true);
+        setTimeout(() => searchInputRef.current?.focus(), 40);
+      } else if (e.key === 'Escape') {
+        setIsSearchOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -71,198 +71,136 @@ export function Navbar() {
 
   const filteredTools = searchQuery.trim()
     ? TOOLS_LIST.filter(
-        (t) =>
-          t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          t.englishName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          t.keywords.some((k) => k.toLowerCase().includes(searchQuery.toLowerCase()))
-      ).slice(0, 6)
-    : [];
+        (tool) =>
+          tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          tool.englishName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          tool.keywords.some((k) => k.toLowerCase().includes(searchQuery.toLowerCase()))
+      ).slice(0, 7)
+    : TOOLS_LIST.filter((tool) => tool.badge === 'Popular' || tool.badge === 'New').slice(0, 6);
+
+  const navItems = [
+    { href: '/', label: 'Home', active: pathname === '/' },
+    { href: '/tools', label: 'Tools Catalog', active: pathname.startsWith('/tools') },
+    { href: '/blog', label: 'Blog', active: pathname.startsWith('/blog') },
+    { href: '/about', label: 'About', active: pathname === '/about' },
+    { href: '/faq', label: 'FAQ', active: pathname === '/faq' },
+  ];
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-[#090d14]/90 border-b border-zinc-200/80 dark:border-zinc-800 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Logo Brand */}
-          <Link href="/" className="flex items-center gap-2 group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="HAKATOOLS"
-              className="h-6 sm:h-7 w-auto object-contain dark:invert transition-transform group-hover:scale-[1.02]"
-            />
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
-              .net
-            </span>
+      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/85 dark:bg-[#050507]/85 border-b border-zinc-200/80 dark:border-white/[0.08] transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+          {/* Geometric Emblem + Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <svg
+              viewBox="0 0 36 36"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-8 h-8 transition-transform group-hover:scale-105"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 3L20.5 13L30 7.5L23.5 16L33 18L23.5 20L30 28.5L20.5 23L18 33L15.5 23L6 28.5L12.5 20L3 18L12.5 16L6 7.5L15.5 13L18 3Z"
+                className="fill-zinc-950 dark:fill-white"
+              />
+              <circle cx="18" cy="18" r="4" className="fill-red-600" />
+            </svg>
+            <div className="leading-none">
+              <span className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white block">
+                HakaTools
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
+                CLIENT-SIDE SUITE
+              </span>
+            </div>
           </Link>
 
-          {/* Quick Search Bar (Desktop) */}
-          <div className="hidden md:flex relative flex-1 max-w-md">
-            <div className="relative w-full">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder={t('nav.search_placeholder')}
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setIsSearchOpen(true);
-                }}
-                onFocus={() => setIsSearchOpen(true)}
-                className="w-full pl-9 pr-14 py-2 text-xs bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all placeholder:text-zinc-400"
-              />
-              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-0.5 text-[10px] text-zinc-400 bg-white dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono">
-                <span>⌘</span>K
-              </div>
-            </div>
-
-            {/* Instant Search Dropdown */}
-            {isSearchOpen && filteredTools.length > 0 && (
-              <div
-                className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden z-50 p-2"
-                onMouseLeave={() => setIsSearchOpen(false)}
+          {/* Center Floating Pill Nav Rail (Desktop) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200/90 dark:border-white/[0.09]"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-4 py-1.5 rounded-full text-xs transition-all ${
+                  item.active
+                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-medium'
+                }`}
               >
-                <div className="text-[10px] font-semibold text-zinc-400 px-3 py-1 uppercase tracking-wider">
-                  {t('nav.search_results')}
-                </div>
-                {filteredTools.map((tool) => (
-                  <Link
-                    key={tool.id}
-                    href={`/tools/${tool.slug}`}
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      setSearchQuery('');
-                    }}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-colors group"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-xs shrink-0">
-                      ⚡
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-orange-600 dark:group-hover:text-orange-400">
-                        {tool.englishName || tool.name}
-                      </div>
-                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                        {tool.englishDescription || tool.description}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-            {/* Nav Links Desktop */}
-          <nav className="hidden lg:flex items-center gap-1 font-medium text-xs text-zinc-600 dark:text-zinc-300">
-            <Link
-              href="/tools"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname.startsWith('/tools') ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.tools')}
-            </Link>
-            <Link
-              href="/blog"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname.startsWith('/blog') ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.blog')}
-            </Link>
-            <Link
-              href="/about"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname === '/about' ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.about')}
-            </Link>
-            <Link
-              href="/faq"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname === '/faq' ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.faq')}
-            </Link>
-            <Link
-              href="/privacy"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname === '/privacy' ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.privacy')}
-            </Link>
-            <Link
-              href="/contact"
-              className={`px-3 py-2 rounded-xl transition-colors hover:text-orange-600 dark:hover:text-orange-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-                pathname === '/contact' ? 'text-orange-600 dark:text-orange-400 font-semibold bg-orange-50/50 dark:bg-orange-950/30' : ''
-              }`}
-            >
-              {t('nav.contact')}
-            </Link>
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          {/* Action Buttons: Dark Mode & Mobile Menu */}
-          <div className="flex items-center gap-2">
+          {/* Right Action Pills */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchOpen(true);
+                setTimeout(() => searchInputRef.current?.focus(), 40);
+              }}
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-zinc-100/80 dark:bg-white/[0.04] hover:border-zinc-300 dark:hover:border-white/25 text-xs font-medium text-zinc-700 dark:text-zinc-300 transition-colors"
+            >
+              <Search className="w-3.5 h-3.5 text-zinc-400" />
+              <span>Search Tools</span>
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-zinc-500 dark:text-zinc-400 font-mono">
+                ⌘K
+              </kbd>
+            </button>
+
+            <Link
+              href="/tools"
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 text-xs font-bold transition-opacity shadow-sm"
+            >
+              <span>All Tools</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
             <button
               onClick={toggleTheme}
+              type="button"
               aria-label="Toggle Light/Dark Mode"
-              className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-xs"
+              className="p-2 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-zinc-100/80 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-white/25 transition-colors"
             >
               {mounted && isDark ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-4 h-4 text-zinc-200" />
               ) : (
-                <Moon className="w-4 h-4 text-orange-600" />
+                <Moon className="w-4 h-4 text-zinc-800" />
               )}
+            </button>
+
+            {/* Mobile Search Button */}
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchOpen(true);
+                setTimeout(() => searchInputRef.current?.focus(), 40);
+              }}
+              aria-label="Search Tools"
+              className="sm:hidden p-2 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-zinc-100/80 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-200"
+            >
+              <Search className="w-4 h-4" />
             </button>
 
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              type="button"
+              className="lg:hidden p-2 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-zinc-100/80 dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-200 transition-colors"
               aria-label="Menu"
             >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#090d14]/95 backdrop-blur-md px-4 pt-3 pb-6 space-y-4 max-h-[85vh] overflow-y-auto">
-            {/* Mobile Search */}
-            <div className="relative w-full">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={t('nav.search_placeholder')}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-xs bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-              />
-            </div>
-
-            {searchQuery && filteredTools.length > 0 && (
-              <div className="space-y-1 bg-zinc-50 dark:bg-zinc-900/60 p-2 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                {filteredTools.map((t) => (
-                  <Link
-                    key={t.id}
-                    href={`/tools/${t.slug}`}
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      setSearchQuery('');
-                    }}
-                    className="flex items-center min-h-[40px] text-xs py-2 px-3 rounded-lg font-medium text-zinc-800 dark:text-zinc-200 hover:text-orange-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                  >
-                    {t.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            {/* Quick Categories Navigation on Mobile */}
+          <div className="lg:hidden border-t border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-[#050507]/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2 px-1">
                 {t('nav.shortcuts')}
@@ -273,70 +211,138 @@ export function Navbar() {
                     key={cat.id}
                     href={`/tools?category=${cat.id}`}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 hover:bg-orange-500/10 hover:text-orange-600 dark:hover:text-orange-400 border border-zinc-200/80 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 transition-colors"
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-white/[0.04] hover:border-red-500/40 border border-zinc-200/80 dark:border-white/[0.08] text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors"
                   >
-                    <DynamicIcon name={cat.icon} className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                    <DynamicIcon name={cat.icon} className="w-3.5 h-3.5 text-red-500 shrink-0" />
                     <span className="truncate">{t('cat.' + cat.id)}</span>
                   </Link>
                 ))}
               </div>
             </div>
 
-            {/* General Navigation Links */}
-            <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 grid grid-cols-2 gap-2 text-xs font-medium">
+            <div className="pt-3 border-t border-zinc-100 dark:border-white/10 grid grid-cols-2 gap-2 text-xs font-medium">
               <Link
                 href="/tools"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <FolderKanban className="w-4 h-4 text-orange-500 shrink-0" />
+                <FolderKanban className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.tools')}</span>
               </Link>
               <Link
                 href="/blog"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors font-medium text-orange-600 dark:text-orange-400"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <BookOpen className="w-4 h-4 text-orange-500 shrink-0" />
+                <BookOpen className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.blog')}</span>
               </Link>
               <Link
                 href="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <Sparkles className="w-4 h-4 text-orange-500 shrink-0" />
+                <Sparkles className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.about')}</span>
               </Link>
               <Link
                 href="/faq"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <HelpCircle className="w-4 h-4 text-teal-500 shrink-0" />
+                <HelpCircle className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.faq')}</span>
               </Link>
               <Link
                 href="/privacy"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <ShieldCheck className="w-4 h-4 text-orange-500 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.privacy')}</span>
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors"
+                className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-xl bg-zinc-50 dark:bg-white/[0.04] text-zinc-800 dark:text-zinc-100 border border-zinc-200/60 dark:border-white/[0.08]"
               >
-                <ExternalLink className="w-4 h-4 text-cyan-500 shrink-0" />
+                <ExternalLink className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{t('nav.contact')}</span>
               </Link>
             </div>
           </div>
         )}
       </header>
+
+      {/* Command Search Palette Modal (Ctrl+K) */}
+      {isSearchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4"
+          onClick={() => setIsSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl rounded-2xl border border-zinc-200 dark:border-white/15 bg-white dark:bg-[#0c0c10] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-white/10">
+              <Search className="w-4 h-4 text-zinc-400 shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                placeholder={t('nav.search_placeholder')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="flex-1 bg-transparent text-sm text-zinc-950 dark:text-white placeholder:text-zinc-500 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(false)}
+                className="text-[11px] px-2 py-0.5 rounded-md border border-zinc-200 dark:border-white/15 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+              >
+                ESC
+              </button>
+            </div>
+
+            <div className="p-2 max-h-80 overflow-y-auto divide-y divide-zinc-100 dark:divide-white/[0.05]">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                {searchQuery.trim() ? t('nav.search_results') : 'Quick Access Tools'}
+              </div>
+              {filteredTools.length > 0 ? (
+                filteredTools.map((tool) => (
+                  <Link
+                    key={tool.id}
+                    href={`/tools/${tool.slug}`}
+                    onClick={() => {
+                      setIsSearchOpen(false);
+                      setSearchQuery('');
+                    }}
+                    className="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center shrink-0">
+                        <Zap className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-zinc-900 dark:text-white truncate">
+                          {tool.englishName || tool.name}
+                        </div>
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                          {tool.englishDescription || tool.description}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white shrink-0" />
+                  </Link>
+                ))
+              ) : (
+                <div className="p-6 text-center text-xs text-zinc-500">
+                  No matching tools found for &ldquo;{searchQuery}&rdquo;.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
-

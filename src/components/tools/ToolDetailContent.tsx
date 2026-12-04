@@ -121,7 +121,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
       <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-orange-600 dark:text-orange-400 flex items-center justify-center shadow-2xs border border-zinc-200 dark:border-zinc-700">
+            <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-white/[0.06] text-red-600 dark:text-red-400 flex items-center justify-center shadow-2xs border border-zinc-200 dark:border-white/[0.1]">
               <DynamicIcon name={tool.icon} className="w-6 h-6" />
             </div>
             <div>
@@ -130,7 +130,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
                   {tool.englishName}
                 </h1>
                 {tool.badge && (
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md uppercase tracking-wider bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/25">
                     {tool.badge === 'Populer'
                       ? 'POPULAR'
                       : tool.badge === 'Baru'
@@ -139,7 +139,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
                   </span>
                 )}
               </div>
-              <p className="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-0.5 capitalize">
+              <p className="text-xs font-semibold text-red-600 dark:text-red-400 mt-0.5 capitalize">
                 {t('cat.' + tool.category)} Tool
               </p>
             </div>
@@ -150,10 +150,10 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
             <button
               type="button"
               onClick={toggleFavorite}
-              className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
                 isFavorite
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-amber-400'
+                  ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30'
+                  : 'bg-white dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.1] hover:border-amber-400'
               }`}
               aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
             >
@@ -163,7 +163,7 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
             <button
               type="button"
               onClick={handleShare}
-              className="px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-orange-500 transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-full text-xs font-semibold border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-zinc-600 dark:text-zinc-300 hover:border-red-500/40 transition-colors flex items-center gap-1.5"
               aria-label="Share tool link"
             >
               <Share2 className="w-3.5 h-3.5" />
@@ -177,14 +177,14 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
         </p>
 
         {/* Client-side guarantee banner */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/20 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/25 text-xs font-semibold">
           <Lock className="w-3.5 h-3.5 shrink-0" />
           <span>{t('detail.privacy_banner')}</span>
         </div>
       </div>
 
       {/* Interactive Tool Component Area */}
-      <section className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-2xs">
+      <section className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-[#0b0b0f] shadow-2xs">
         <React.Suspense fallback={<div className="p-12 text-center text-zinc-400">Loading tool...</div>}>
           <ToolRenderer slug={tool.slug} />
         </React.Suspense>
@@ -192,26 +192,24 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
 
       {/* Features & How To Use */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Fitur Utama */}
-        <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-3">
+        <div className="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0b0b0f] shadow-2xs space-y-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-orange-500" />
+            <CheckCircle2 className="w-4 h-4 text-red-500" />
             {t('detail.features')}
           </h3>
           <ul className="space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
             {features.map((feature, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-orange-500 font-bold">•</span>
+                <span className="text-red-500 font-bold">•</span>
                 <span>{feature}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Cara Menggunakan */}
-        <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-3">
+        <div className="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0b0b0f] shadow-2xs space-y-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-orange-500" />
+            <BookOpen className="w-4 h-4 text-red-500" />
             {t('detail.how_to_use')}
           </h3>
           <ol className="space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 list-decimal list-inside">
@@ -226,12 +224,12 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
 
       {/* Specific Tool FAQs */}
       {faqs.length > 0 && (
-        <section className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-2xs space-y-4">
+        <section className="p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0b0b0f] shadow-2xs space-y-4">
           <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-orange-500" />
+            <HelpCircle className="w-4 h-4 text-red-500" />
             {t('detail.faq_title')} {tool.englishName || tool.name}
           </h3>
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800 space-y-3">
+          <div className="divide-y divide-zinc-100 dark:divide-white/[0.06] space-y-3">
             {faqs.map((faq, i) => (
               <div key={i} className="pt-3 first:pt-0 space-y-1">
                 <h4 className="font-semibold text-sm text-zinc-800 dark:text-zinc-200">
@@ -251,12 +249,12 @@ export function ToolDetailContent({ tool }: ToolDetailContentProps) {
         <section className="space-y-4 pt-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-orange-500" />
+              <Sparkles className="w-4 h-4 text-red-500" />
               Related {t('cat.' + tool.category)} Tools
             </h3>
             <Link
               href={`/tools?category=${tool.category}`}
-              className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center gap-1"
             >
               View All
               <ArrowRight className="w-3.5 h-3.5" />

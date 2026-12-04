@@ -48,24 +48,24 @@ export function BlogPostDetailContent({
   const localizedRelated = relatedPosts.map((p) => getLocalizedBlogPost(p, lang));
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d14] text-zinc-900 dark:text-zinc-100 transition-colors">
+    <div className="min-h-screen text-zinc-900 dark:text-zinc-100 transition-colors">
       {/* Sticky Reading Progress Bar */}
       <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
         <div
-          className="h-full bg-orange-600 transition-[width] duration-75"
+          className="h-full bg-red-600 transition-[width] duration-75"
           style={{ width: `${readProgress}%` }}
         />
       </div>
       {/* Article Header & Breadcrumbs */}
-      <div className="border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md py-8 sm:py-12 px-4">
+      <div className="border-b border-zinc-200 dark:border-white/[0.08] bg-white/70 dark:bg-[#050507]/70 backdrop-blur-md py-8 sm:py-12 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Breadcrumb Navigation */}
           <nav className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-6">
-            <Link href="/" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+            <Link href="/" className="hover:text-red-600 dark:hover:text-white transition-colors">
               {t('blog.home')}
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/blog" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+            <Link href="/blog" className="hover:text-red-600 dark:hover:text-white transition-colors">
               {t('blog.title')}
             </Link>
             <ChevronRight className="w-3 h-3" />
@@ -76,7 +76,7 @@ export function BlogPostDetailContent({
 
           {/* Category & Metadata */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200 dark:border-orange-900/40">
+            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/20">
               {localizedPost.category}
             </span>
             <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
@@ -98,9 +98,9 @@ export function BlogPostDetailContent({
           </h1>
 
           {/* Author bar */}
-          <div className="flex items-center justify-between gap-4 pt-4 border-t border-zinc-200 dark:border-zinc-800/80">
+          <div className="flex items-center justify-between gap-4 pt-4 border-t border-zinc-200 dark:border-white/[0.08]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-red-600 to-zinc-800 text-white font-bold flex items-center justify-center text-sm shadow-sm">
                 HT
               </div>
               <div>
@@ -115,7 +115,7 @@ export function BlogPostDetailContent({
 
             <Link
               href="/blog"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-orange-600 dark:text-zinc-400 dark:hover:text-orange-400 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-red-600 dark:text-zinc-400 dark:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               {t('blog.all_articles')}
@@ -130,7 +130,7 @@ export function BlogPostDetailContent({
           {/* Main content col */}
           <main className="lg:col-span-8">
             {/* Lead paragraph */}
-            <div className="text-base sm:text-lg font-medium leading-relaxed text-zinc-700 dark:text-zinc-300 p-5 rounded-2xl bg-orange-50/60 dark:bg-orange-950/20 border-l-4 border-orange-500 mb-8">
+            <div className="text-base sm:text-lg font-medium leading-relaxed text-zinc-700 dark:text-zinc-300 p-5 rounded-2xl bg-red-500/[0.06] border-l-4 border-red-600 mb-8">
               {localizedPost.content.lead}
             </div>
 
@@ -218,12 +218,12 @@ export function BlogPostDetailContent({
           {/* Sidebar Col */}
           <aside className="lg:col-span-4 space-y-6">
             {/* Related Tool Card Widget */}
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent border border-orange-500/20 sticky top-24">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-2">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-red-500/10 via-zinc-900/5 to-transparent border border-red-500/20 sticky top-24">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-2">
                 <Wrench className="w-4 h-4" />
                 {t('blog.related_tool')}
               </div>
-              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+              <h3 className="text-base font-bold text-zinc-900 dark:text-white mb-2">
                 {localizedPost.relatedTool.name}
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4 leading-relaxed">
@@ -231,20 +231,20 @@ export function BlogPostDetailContent({
               </p>
               <Link
                 href={`/tools/${localizedPost.relatedTool.slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 font-bold text-xs transition-opacity shadow-sm"
               >
                 {t('blog.open_tool')}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
-              <div className="mt-4 pt-4 border-t border-orange-500/15 text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+              <div className="mt-4 pt-4 border-t border-red-500/15 text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 {t('blog.client_safe')}
               </div>
             </div>
 
             {/* Other Articles widget */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.09]">
               <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-200 mb-4">
                 {t('blog.other_articles')}
               </h4>
@@ -255,10 +255,10 @@ export function BlogPostDetailContent({
                     href={`/blog/${r.slug}`}
                     className="group block space-y-1"
                   >
-                    <div className="text-xs text-orange-600 dark:text-orange-400 font-semibold">
+                    <div className="text-xs text-red-600 dark:text-red-400 font-semibold">
                       {r.category}
                     </div>
-                    <div className="text-xs font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-2">
+                    <div className="text-xs font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-red-600 dark:group-hover:text-white transition-colors line-clamp-2">
                       {r.title}
                     </div>
                     <div className="text-[11px] text-zinc-400">

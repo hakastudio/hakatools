@@ -21,8 +21,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#090d14' },
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#050507' },
   ],
 };
 
@@ -143,8 +143,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={fontSans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${fontSans.variable} dark`} suppressHydrationWarning>
       <head>
+        {/* Initialize obsidian dark theme before paint unless explicitly set to light */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+          }}
+        />
         {/* Google AdSense */}
         <script
           async
@@ -159,7 +165,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${fontSans.className} antialiased min-h-screen flex flex-col bg-slate-50 text-zinc-900 dark:bg-[#090d14] dark:text-zinc-100 selection:bg-orange-500 selection:text-white transition-colors duration-200 overflow-x-hidden`}
+        className={`${fontSans.className} antialiased min-h-screen flex flex-col bg-[#fafafa] text-zinc-900 dark:bg-[#050507] dark:text-zinc-100 bg-obsidian-grid selection:bg-red-600 selection:text-white transition-colors duration-200 overflow-x-hidden`}
       >
         <LanguageProvider>
           <ToastProvider>

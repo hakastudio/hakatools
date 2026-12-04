@@ -3,21 +3,21 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #fafafa;
+  --foreground: #09090b;
   --card-bg: #ffffff;
-  --card-border: #e2e8f0;
-  --accent: #ea580c;
-  --accent-light: #fff7ed;
+  --card-border: #e4e4e7;
+  --accent: #dc2626;
+  --accent-light: #fef2f2;
 }
 
 .dark {
-  --background: #090d14;
-  --foreground: #f1f5f9;
-  --card-bg: #0f1623;
-  --card-border: #1e293b;
-  --accent: #f97316;
-  --accent-light: #431407;
+  --background: #050507;
+  --foreground: #f4f4f5;
+  --card-bg: #0b0b0f;
+  --card-border: rgba(255, 255, 255, 0.1);
+  --accent: #ef4444;
+  --accent-light: rgba(220, 38, 38, 0.14);
 }
 
 body {
@@ -31,12 +31,29 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Architectural Grid + Ambient Top-Left Crimson Glow matching reference UI */
+.bg-obsidian-grid {
+  background-image:
+    radial-gradient(700px circle at 10% 4%, rgba(220, 38, 38, 0.08), transparent 65%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+}
+
+.dark .bg-obsidian-grid {
+  background-image:
+    radial-gradient(760px circle at 12% 4%, rgba(220, 38, 38, 0.16), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+}
+
 ::selection {
-  background-color: #f97316;
+  background-color: #dc2626;
   color: #ffffff;
 }
 
-/* Custom modern scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -47,18 +64,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d4d4d8;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #27272a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a1aa;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3f3f46;
 }

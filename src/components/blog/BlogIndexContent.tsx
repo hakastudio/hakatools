@@ -42,27 +42,29 @@ export function BlogIndexContent() {
   }, [localizedPosts, selectedCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d14] text-zinc-900 dark:text-zinc-100 transition-colors">
+    <div className="min-h-screen text-zinc-900 dark:text-zinc-100 transition-colors">
       {/* Header Hero */}
-      <div className="relative border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md py-12 sm:py-16 px-4">
+      <div className="relative border-b border-zinc-200 dark:border-white/[0.08] bg-white/70 dark:bg-[#050507]/70 backdrop-blur-md py-12 sm:py-16 px-4">
         <div className="max-w-5xl mx-auto">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-6">
-            <Link href="/" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+            <Link href="/" className="hover:text-red-600 dark:hover:text-white transition-colors">
               {t('blog.home')}
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-zinc-800 dark:text-zinc-200 font-medium">{t('blog.title')}</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/25 mb-4">
             <BookOpen className="w-3.5 h-3.5" />
             {t('blog.badge')}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white mb-4">
             {t('blog.title')}{' '}
-            <span className="text-orange-600 dark:text-orange-500">{t('blog.title_accent')}</span>
+            <span className="bg-gradient-to-r from-zinc-500 via-zinc-400 to-red-500 dark:from-zinc-200 dark:via-zinc-400 dark:to-red-500 bg-clip-text text-transparent">
+              {t('blog.title_accent')}
+            </span>
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
@@ -82,7 +84,7 @@ export function BlogIndexContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles, topics, or keywords..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-zinc-200 dark:border-white/[0.1] bg-white dark:bg-[#0b0b0f] text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
             />
           </div>
 
@@ -90,10 +92,10 @@ export function BlogIndexContent() {
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                 selectedCategory === 'all'
-                  ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
-                  : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-2xs'
+                  : 'bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
               }`}
             >
               All ({localizedPosts.length})
@@ -103,10 +105,10 @@ export function BlogIndexContent() {
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                   selectedCategory === cat.slug
-                    ? 'bg-zinc-900 dark:bg-orange-600 text-white shadow-2xs'
-                    : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shadow-2xs'
+                    : 'bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.1] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
                 }`}
               >
                 {cat.label}
@@ -121,15 +123,15 @@ export function BlogIndexContent() {
             {filteredPosts.map((post, idx) => (
               <article
                 key={post.slug}
-                className={`group flex flex-col justify-between bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-6 hover:border-orange-500/50 dark:hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5 transition-all duration-200 ${
+                className={`group flex flex-col justify-between bg-white dark:bg-[#0b0b0f] border border-zinc-200 dark:border-white/[0.09] rounded-2xl p-6 hover:border-red-500/45 dark:hover:border-red-500/45 transition-all duration-200 ${
                   idx === 0 && selectedCategory === 'all' && !searchQuery.trim()
-                    ? 'md:col-span-2 bg-gradient-to-br from-white to-orange-50/20 dark:from-zinc-900 dark:to-orange-950/10'
+                    ? 'md:col-span-2 bg-gradient-to-br from-white to-red-50/20 dark:from-[#0f0f15] dark:to-[#08080a]'
                     : ''
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/20">
                       {post.category}
                     </span>
                     <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
@@ -147,7 +149,7 @@ export function BlogIndexContent() {
 
                   <Link href={`/blog/${post.slug}`}>
                     <h2
-                      className={`font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors leading-snug mb-3 ${
+                      className={`font-bold text-zinc-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-3 ${
                         idx === 0 && selectedCategory === 'all' && !searchQuery.trim()
                           ? 'text-xl sm:text-2xl'
                           : 'text-lg'
@@ -162,7 +164,7 @@ export function BlogIndexContent() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between">
+                <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between">
                   <div className="text-xs">
                     <span className="font-semibold text-zinc-800 dark:text-zinc-200 block">
                       {post.author.name}
@@ -174,17 +176,17 @@ export function BlogIndexContent() {
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-orange-600 dark:text-orange-400 group-hover:translate-x-0.5 transition-transform"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-white group-hover:translate-x-0.5 transition-transform"
                   >
                     {t('blog.read_more')}
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 text-red-500" />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="p-12 text-center rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-3">
+          <div className="p-12 text-center rounded-2xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0b0b0f] space-y-3">
             <FolderKanban className="w-10 h-10 mx-auto text-zinc-400" />
             <h3 className="text-base font-bold text-zinc-800 dark:text-zinc-200">
               No matching articles found
@@ -198,7 +200,7 @@ export function BlogIndexContent() {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-4 py-2 text-xs font-semibold rounded-xl bg-orange-600 text-white hover:bg-orange-500 transition-colors"
+              className="px-5 py-2 text-xs font-bold rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
             >
               Reset Filter
             </button>
@@ -206,13 +208,13 @@ export function BlogIndexContent() {
         )}
 
         {/* Bottom Banner: Privacy Guarantee */}
-        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent border border-orange-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-500/10 via-zinc-900/5 to-transparent border border-red-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-orange-500/20">
+            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
                 {t('blog.cta_title')}
               </h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -222,7 +224,7 @@ export function BlogIndexContent() {
           </div>
           <Link
             href="/tools"
-            className="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs transition-colors shrink-0 shadow-sm"
+            className="px-5 py-2.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 font-bold text-xs transition-opacity shrink-0 shadow-sm"
           >
             {t('blog.cta_btn')}
           </Link>

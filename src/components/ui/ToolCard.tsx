@@ -50,25 +50,25 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
     <div
       className={`group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden ${
         featured
-          ? 'bg-white dark:bg-[#0f1623] border-orange-500/30 dark:border-orange-500/30 shadow-xs hover:border-orange-500 hover:shadow-md hover:shadow-orange-500/5'
-          : 'bg-white dark:bg-[#0f1623] border-zinc-200/90 dark:border-zinc-800 hover:border-orange-500/50 dark:hover:border-orange-500/40 hover:shadow-sm'
+          ? 'bg-white dark:bg-[#0b0b0f] border-red-500/35 dark:border-red-500/30 shadow-xs hover:border-red-500/60'
+          : 'bg-white dark:bg-[#0b0b0f] border-zinc-200/90 dark:border-white/[0.09] hover:border-red-500/45 dark:hover:border-white/25 hover:shadow-sm'
       }`}
     >
       <div className="p-5 sm:p-6">
         {/* Top Badges & Actions */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 group-hover:bg-orange-500/10 group-hover:text-orange-600 dark:group-hover:text-orange-400 flex items-center justify-center transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-200 group-hover:bg-red-500/15 group-hover:text-red-600 dark:group-hover:text-red-400 flex items-center justify-center transition-colors">
               <DynamicIcon name={tool.icon} className="w-5 h-5" />
             </div>
             {tool.badge && (
               <span
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
                   tool.badge === 'Popular' || tool.badge === 'Populer'
-                    ? 'bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/80'
+                    ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 border border-red-200/80 dark:border-red-500/30'
                     : tool.badge === 'Pro'
-                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/80'
-                    : 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80'
+                    ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30'
+                    : 'bg-zinc-100 dark:bg-white/[0.08] text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-white/15'
                 }`}
               >
                 {tool.badge === 'Populer'
@@ -84,7 +84,7 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
             onClick={toggleFavorite}
             type="button"
             aria-label={mounted && isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors"
           >
             <Star
               className={`w-4 h-4 ${
@@ -96,7 +96,7 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
 
         {/* Title & Description */}
         <Link href={`/tools/${tool.slug}`} className="block focus:outline-none">
-          <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors tracking-tight">
+          <h3 className="font-bold text-base sm:text-lg text-zinc-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors tracking-tight">
             {tool.englishName}
           </h3>
           <div className="h-1 mb-1" />
@@ -107,7 +107,7 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
       </div>
 
       {/* Footer Link */}
-      <div className="px-5 sm:px-6 py-3 bg-zinc-50/70 dark:bg-zinc-900/40 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
+      <div className="px-5 sm:px-6 py-3 bg-zinc-50/70 dark:bg-white/[0.02] border-t border-zinc-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-medium text-zinc-500 dark:text-zinc-400">
         <span className="capitalize text-[11px] tracking-wide text-zinc-500 dark:text-zinc-400">
           {tool.category === 'text'
             ? 'Text'
@@ -121,9 +121,9 @@ export function ToolCard({ tool, featured = false }: ToolCardProps) {
         </span>
         <Link
           href={`/tools/${tool.slug}`}
-          className="inline-flex items-center gap-1 text-orange-600 dark:text-orange-400 font-semibold group-hover:translate-x-0.5 transition-transform"
+          className="inline-flex items-center gap-1 text-red-600 dark:text-white font-semibold group-hover:translate-x-0.5 transition-transform"
         >
-          Open Tool <ArrowRight className="w-3.5 h-3.5" />
+          Open Tool <ArrowRight className="w-3.5 h-3.5 text-red-500" />
         </Link>
       </div>
     </div>
