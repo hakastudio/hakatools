@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ToastProvider } from '@/components/ui/Toast';
 import { LanguageProvider } from '@/lib/i18n';
 import { BackToTop } from '@/components/ui/BackToTop';
+import { ContextMenuGuard } from '@/components/layout/ContextMenuGuard';
 
 const fontSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -162,6 +163,7 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <ToastProvider>
+            <ContextMenuGuard />
             <Navbar />
             <main className="flex-1 w-full overflow-x-hidden">{children}</main>
             <Footer />
