@@ -105,14 +105,9 @@ export function Navbar() {
               />
               <circle cx="18" cy="18" r="4" className="fill-red-600" />
             </svg>
-            <div className="leading-none">
-              <span className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white block">
-                HakaTools
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
-                CLIENT-SIDE SUITE
-              </span>
-            </div>
+            <span className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white">
+              HakaTools<span className="text-red-500">.net</span>
+            </span>
           </Link>
 
           {/* Center Floating Pill Nav Rail (Desktop) */}
